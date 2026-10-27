@@ -61,7 +61,7 @@ def test_meny_og_standarduke(cache):
     assert tjenester.meny(cache, "Godtlevert", "neste")["uke"] == UKE
 
 
-@pytest.mark.parametrize("lev,uke,status", [("oda", UKE, 400), ("godtlevert", "45", 400),
+@pytest.mark.parametrize("lev,uke,status", [("finnesikke", UKE, 400), ("godtlevert", "45", 400),
                                             ("godtlevert", "2026-W44", 404)])
 def test_meny_feil(cache, lev, uke, status):
     with pytest.raises(tjenester.ApiFeil) as feil:

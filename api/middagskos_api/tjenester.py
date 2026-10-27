@@ -25,7 +25,7 @@ try:  # Kjernen bygges parallelt; API-et skal starte selv om den mangler.
     KJERNE_FEIL = ""
 except Exception as feil:  # pragma: no cover - avhenger av byggetrinnet
     middagskos = bibliotek = Partnerlenker = None
-    LEVERANDORER = {"godtlevert": None, "hellofresh": None}
+    LEVERANDORER = {"godtlevert": None, "hellofresh": None, "kokkeloren": None, "oda": None}
     KJERNE_FEIL = f"{type(feil).__name__}: {feil}"
 
 

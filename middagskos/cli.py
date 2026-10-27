@@ -98,9 +98,38 @@ def kommando_uker(args) -> int:
     return 0
 
 
+def menyer(args, regler: Regelsett | None = None, logg=None) -> list[Ukemeny]:
+    """Henter ukemenyene for valgt(e) leverandør(er).
+
+    Med «alle» hoppes en leverandør som feiler eller har tom meny over, med en advarsel –
+    én leverandør som er nede skal ikke stoppe hele kjøringen. Med én bestemt leverandør
+    blir feilen stående (brukeren ba om akkurat den).
+    """
+    logg = logg or sys.stderr
+    navneliste = _leverandorer(args, regler)
+    if len(navneliste) == 1 and (args.leverandor or (regler.leverandor if regler else ALLE)) != ALLE:
+        return [_meny(args, navneliste[0])]
+    resultat = []
+    for navn in navneliste:
+        visning = LEVERANDORER[navn].visningsnavn
+        try:
+            meny = _meny(args, navn)
+        except (Exception, SystemExit) as feil:  # noqa: BLE001 – alt som stopper én leverandør
+            print(f"Advarsel: hopper over {visning} – klarte ikke å hente menyen ({feil}).", file=logg)
+            continue
+        if not [r for r in meny.retter if r.navn]:
+            print(f"Advarsel: hopper over {visning} – menyen for {meny.uke} er tom eller ikke publisert ennå.",
+                  file=logg)
+            continue
+        resultat.append(meny)
+    if not resultat:
+        raise SystemExit("Fant ingen leverandør med meny for denne uken.")
+    return resultat
+
+
 def kommando_meny(args) -> int:
-    for navn in _leverandorer(args):
-        _vis_meny(args, _meny(args, navn))
+    for meny in menyer(args):
+        _vis_meny(args, meny)
     return 0
 
 
@@ -164,13 +193,22 @@ def kommando_velg(args) -> int:
     if args.porsjoner:
         regler.porsjoner = args.porsjoner
     resultater = []
-    for navn in _leverandorer(args, regler):
-        meny = _meny(args, navn)
+    for meny in menyer(args, regler):
         res = velg(meny.retter, regler, leverandor=meny.leverandor, uke=str(meny.uke))
-        res.advarsler = meny.merknader + res.advarsler
+        res.advarsler = meny.merknader + liten_meny_advarsel(meny, regler.antall) + res.advarsler
         resultater.append(res)
     _skriv_resultater(args, resultater)
-    return 0 if all(len(r.valgt) == regler.antall for r in resultater) else 2
+    # Med flere leverandører holder det at minst én ga et fullt forslag.
+    return 0 if any(len(r.valgt) == regler.antall for r in resultater) else 2
+
+
+def liten_meny_advarsel(meny: Ukemeny, antall: int) -> list[str]:
+    """Kokkeløren har 3 faste retter, Oda 4 tips – si fra når menyen er mindre enn ønsket antall."""
+    n = len([r for r in meny.retter if r.navn])
+    if n >= antall:
+        return []
+    return [f"{LEVERANDORER[meny.leverandor].visningsnavn} har bare {n} retter denne uken – du ønsket "
+            f"{antall}. Viser de som består reglene."]
 
 
 def kommando_ki(args) -> int:
@@ -189,8 +227,7 @@ def kommando_ki(args) -> int:
     resultater = []
     try:
         klient = klient_fra_miljo(args.ki_leverandor)
-        for navn in _leverandorer(args, regler):
-            meny = _meny(args, navn)
+        for meny in menyer(args, regler):
             resultater.append(ki_velg(meny.retter, onsker, klient, regler=regler, leverandor=meny.leverandor,
                                       uke=str(meny.uke), buffer=buffer, kvote=kvote, bruker=args.bruker,
                                       kombiner_regelpoeng=args.kombiner))
@@ -205,11 +242,43 @@ def kommando_oppdater(args) -> int:
     from middagskos.database import oppdater
 
     rapport = oppdater(args.database, leverandorer=args.leverandor or None, fra_uke=args.fra_uke,
-                       antall_uker=args.antall_uker, bufferkatalog=args.buffer)
+                       antall_uker=args.antall_uker, bufferkatalog=args.buffer, historikk=args.historikk,
+                       til_uke=args.til_uke, maks_uker=args.maks_uker,
+                       maks_detaljkall=None if args.maks_detaljkall < 0 else args.maks_detaljkall,
+                       beregn_naering=not args.uten_beregning, tving=args.tving)
     feil = [u for u in rapport["uker"] if u["status"].startswith("feil")]
-    print(f"Database: {rapport['database']} – {len(rapport['uker']) - len(feil)} uker ok, {len(feil)} feil, "
+    ok = [u for u in rapport["uker"] if u["status"] == "ok"]
+    print(f"Database: {rapport['database']} – {len(ok)} uker lagret, {len(feil)} feil, "
           f"{rapport['nettkall']} nettkall.")
     return 1 if feil else 0
+
+
+def kommando_dekning(args) -> int:
+    from middagskos.database import dekning, koble_til
+
+    tall = dekning(koble_til(args.database))
+    if args.format == "json":
+        import json
+
+        print(json.dumps(tall, ensure_ascii=False, indent=2))
+        return 0
+    for lev, t in tall.items():
+        r = t["retter"] or 1
+        print(f"{LEVERANDORER[lev].visningsnavn if lev in LEVERANDORER else lev}: {t['uker']} uker "
+              f"({t['forste_uke']}–{t['siste_uke']}), {t['retter']} unike retter")
+        print(f"  næring fra leverandør {t['naering_fra_leverandor']} ({t['naering_fra_leverandor'] / r:.0%}), "
+              f"beregnet {t['naering_beregnet']} ({t['naering_beregnet'] / r:.0%}), "
+              f"mangler {t['uten_naering']} ({t['uten_naering'] / r:.0%}); "
+              f"allergener kjent {t['allergener_kjent']} ({t['allergener_kjent'] / r:.0%})")
+    return 0
+
+
+def kommando_matvaretabellen(args) -> int:
+    from middagskos.matvaretabellen import last_ned
+
+    sti = last_ned()
+    print(f"Lastet ned Matvaretabellen til {sti}. Kilde: Matvaretabellen (Mattilsynet), matvaretabellen.no.")
+    return 0
 
 
 def kommando_tom_buffer(args) -> int:
@@ -264,8 +333,24 @@ def lag_parser() -> argparse.ArgumentParser:
     p.add_argument("--database", help="SQLite-fil (standard: ~/.cache/middagskos/middagskos.sqlite)")
     p.add_argument("-l", "--leverandor", action="append", choices=sorted(LEVERANDORER))
     p.add_argument("--fra-uke", help="første uke (standard: neste uke som kan bestilles)")
-    p.add_argument("--antall-uker", type=int, default=3)
+    p.add_argument("--antall-uker", type=int, default=3, help="antall kommende uker (standard 3)")
+    p.add_argument("--historikk", action="store_true",
+                   help="hent også tidligere uker, så langt tilbake som hver leverandørs API gir data")
+    p.add_argument("--til-uke", help="siste historiske uke (standard: uken før neste salgsuke)")
+    p.add_argument("--maks-uker", type=int, help="maks antall nye historiske uker per leverandør i denne kjøringen")
+    p.add_argument("--maks-detaljkall", type=int, default=60,
+                   help="maks ekstra kall for oppskriftsdetaljer per leverandør (−1 = ingen grense, standard 60)")
+    p.add_argument("--uten-beregning", action="store_true", help="ikke beregn næring via Matvaretabellen")
+    p.add_argument("--tving", action="store_true", help="hent historiske uker på nytt selv om de finnes")
     p.set_defaults(funksjon=kommando_oppdater)
+
+    p = under.add_parser("dekning", help="vis hvor mange uker og hvor mye næringsdata databasen har")
+    p.add_argument("--database", help="SQLite-fil (standard: ~/.cache/middagskos/middagskos.sqlite)")
+    p.add_argument("-f", "--format", choices=["tekst", "json"], default="tekst")
+    p.set_defaults(funksjon=kommando_dekning)
+
+    p = under.add_parser("matvaretabellen", help="last ned Matvaretabellen på nytt (oppdateres årlig)")
+    p.set_defaults(funksjon=kommando_matvaretabellen)
 
     p = under.add_parser("tom-buffer", parents=[felles], help="slett bufrede svar")
     p.add_argument("-l", "--leverandor", choices=sorted(LEVERANDORER))

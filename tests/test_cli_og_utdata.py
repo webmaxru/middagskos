@@ -39,7 +39,8 @@ class TestCLI(unittest.TestCase):
     def test_velg_alle_leverandorer_med_samlet_anbefaling(self):
         kode, ut, _ = kjor("velg", *self.felles, "-r", str(ROT / "eksempler/regler.toml"), "-f", "json")
         data = json.loads(ut)
-        self.assertEqual({d["leverandor"] for d in data["per_leverandor"]}, {"godtlevert", "hellofresh"})
+        # Nye leverandører kan komme til; de to store skal alltid være med.
+        self.assertLessEqual({"godtlevert", "hellofresh"}, {d["leverandor"] for d in data["per_leverandor"]})
         self.assertIn("SAMLET ANBEFALING", data["samlet_anbefaling"])
 
     def test_ki_med_mock(self):
