@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middagskos – ukens middager, valgt i ro og mak</title>
+  <meta name="description" content="Velg ukens middager fra Godtlevert og HelloFresh – med egne regler eller KI. Gratis.">
+  <link rel="stylesheet" href="stil.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Middagskos</h1>
+    <p class="slagord">Kos deg med middagen – vi tar oss av velgingen.</p>
+  </header>
+
+  <main>
+    <section class="kort" aria-labelledby="valg-tittel">
+      <h2 id="valg-tittel">Hva skal vi velge fra?</h2>
+      <div class="rad">
+        <label>Matkasse
+          <select id="leverandor">
+            <option value="godtlevert">Godtlevert</option>
+            <option value="hellofresh">HelloFresh</option>
+          </select>
+        </label>
+        <label>Uke
+          <select id="uke"><option value="neste">Neste uke</option></select>
+        </label>
+        <label>Porsjoner
+          <select id="porsjoner">
+            <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="kort" aria-labelledby="modus-tittel">
+      <h2 id="modus-tittel">Hvordan vil dere velge?</h2>
+      <div class="faner" role="tablist">
+        <button role="tab" id="fane-regler" aria-selected="true">Med regler (uten KI)</button>
+        <button role="tab" id="fane-ki" aria-selected="false">Med KI</button>
+      </div>
+
+      <div id="panel-regler" role="tabpanel">
+        <p>Tomt felt = eksempelreglene (ingen tillegg, ingen vegetar, én laks, én pasta …).
+          Lim inn deres egen regelfil i TOML-format for å bruke egne regler.</p>
+        <textarea id="regler" rows="6" placeholder="[husholdning]&#10;porsjoner = 4&#10;antall_retter = 5"></textarea>
+        <button class="hoved" id="knapp-regler">Velg middager</button>
+      </div>
+
+      <div id="panel-ki" role="tabpanel" hidden>
+        <p>Beskriv med egne ord hva dere liker og ikke liker.</p>
+        <textarea id="onsker" rows="5" maxlength="2000"
+          placeholder="Vi spiser ikke vegetar, vil ha laks én gang i uka, gjerne pasta og burger, ingen couscous …"></textarea>
+        <p class="liten" id="kvote"></p>
+        <button class="hoved" id="knapp-ki">Velg med KI</button>
+      </div>
+    </section>
+
+    <section id="resultat" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p class="liten">Middagskos er et uavhengig hobbyprosjekt og er ikke tilknyttet Godtlevert eller HelloFresh.
+      Sjekk alltid pris og meny hos leverandøren før du bestiller.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+:root {
+  --bakgrunn: #fbf7f1;
+  --kort: #ffffff;
+  --tekst: #2b2420;
+  --dempet: #6f645c;
+  --aksent: #c4572d;
+  --aksent-mork: #9e4220;
+  --kant: #eadfd3;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--tekst);
+  background: var(--bakgrunn);
+}
+body { margin: 0 auto; max-width: 760px; padding: 1rem; line-height: 1.5; }
+header h1 { margin: .5rem 0 0; color: var(--aksent); font-size: 2.2rem; }
+.slagord { margin: 0 0 1rem; color: var(--dempet); }
+.kort { background: var(--kort); border: 1px solid var(--kant); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.15rem; margin-top: 0; }
+.rad { display: flex; flex-wrap: wrap; gap: .8rem; }
+label { display: flex; flex-direction: column; font-size: .9rem; color: var(--dempet); }
+select, textarea { font: inherit; padding: .45rem; border: 1px solid var(--kant); border-radius: 8px; background: #fff; }
+textarea { width: 100%; box-sizing: border-box; margin: .3rem 0 .6rem; }
+.faner { display: flex; gap: .4rem; margin-bottom: .8rem; }
+.faner button { font: inherit; border: 1px solid var(--kant); background: #fff; border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+.faner button[aria-selected="true"] { background: var(--aksent); border-color: var(--aksent); color: #fff; }
+button.hoved { font: inherit; font-weight: 600; background: var(--aksent); color: #fff; border: 0; border-radius: 10px; padding: .6rem 1.2rem; cursor: pointer; }
+button.hoved:hover { background: var(--aksent-mork); }
+button:disabled { opacity: .6; cursor: wait; }
+.retter { padding-left: 0; list-style: none; counter-reset: rett; }
+.retter > li { display: flex; gap: .8rem; padding: .7rem 0; border-top: 1px solid var(--kant); }
+.retter img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.retter h3 { font-size: 1rem; margin: 0; }
+.retter a { color: var(--tekst); }
+.hvorfor { margin: .2rem 0 0; padding-left: 1.1rem; font-size: .88rem; color: var(--dempet); }
+.merke { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; margin-left: .4rem; padding: .05rem .35rem; border: 1px solid var(--dempet); border-radius: 4px; color: var(--dempet); }
+.liten { font-size: .85rem; color: var(--dempet); }
+.feil { color: #a3261b; font-weight: 600; }
+.advarsel { color: #8a5a00; }
+footer { margin-top: 2rem; }

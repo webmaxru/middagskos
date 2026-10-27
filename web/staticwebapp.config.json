@@ -1,0 +1,16 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/*.{css,js,json,png,jpg,svg,ico,toml}"]
+  },
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.azurewebsites.net http://localhost:7071; style-src 'self'; script-src 'self'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  },
+  "routes": [
+    { "route": "/config.js", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/*.{css,js}", "headers": { "Cache-Control": "public, max-age=86400" } }
+  ],
+  "mimeTypes": { ".toml": "text/plain" }
+}
