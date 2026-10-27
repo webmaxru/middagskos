@@ -1,0 +1,176 @@
+"""Tester for HTTP-laget uten Azure: lokalt datalager, minnetellere og mock-KI."""
+
+import datetime as dt
+import json
+
+import pytest
+
+from middagskos_api import konfig, tjenester
+from middagskos_api.datalager import INDEKS, LokaltLager, Minnecache, menynavn
+from middagskos_api.kvote import KvoteOverskredet, KvoteVakt, Minnetellere
+
+kjerne = pytest.importorskip("middagskos.modell")
+from middagskos.modell import Rett  # noqa: E402
+
+UKE = "2026-W45"
+
+
+def _rett(i, navn, protein, **kw):
+    return Rett(leverandor="godtlevert", id=f"GL-{i}", navn=navn, uke=UKE, hovedprotein=protein,
+                tillegg={4: 0.0, 2: 0.0}, porsjoner=[2, 4], lenke=f"https://www.godtlevert.no/r/{i}", **kw)
+
+
+RETTER = [
+    _rett(1, "Ovnsbakt laksefilet med potet", "laks", tilbehor=["potet"], stikkord=["laksefilet"]),
+    _rett(2, "Pasta med biffstrimler", "storfe", rettstyper=["pasta"], tilbehor=["pasta"]),
+    _rett(3, "Burger med cheddar", "storfe", rettstyper=["burger"], stikkord=["kjottdeig"]),
+    _rett(4, "Taco med kylling", "kylling", rettstyper=["taco"]),
+    _rett(5, "Karbonader med potetmos", "storfe", rettstyper=["karbonader"], tilbehor=["potet"],
+          stikkord=["kjottdeig"]),
+    _rett(6, "Indrefilet av svin med ris", "svin", tilbehor=["ris"]),
+    _rett(7, "Kyllinggryte med ris", "kylling", tilbehor=["ris"]),
+    _rett(8, "Vegetarlasagne", "vegetar", rettstyper=["pasta"]),
+    _rett(9, "Entrecôte med potet (tillegg)", "storfe", tilbehor=["potet"]),
+]
+RETTER[-1].tillegg = {4: 129.0, 2: 69.0}
+
+
+@pytest.fixture
+def lager(tmp_path):
+    lager = LokaltLager(tmp_path)
+    lager.skriv_json(menynavn("godtlevert", UKE),
+                     {"leverandor": "godtlevert", "uke": UKE, "retter": [r.til_dict() for r in RETTER]})
+    lager.skriv_json(INDEKS, {"leverandorer": {"godtlevert": {"navn": "Godtlevert", "uker": {UKE: {}},
+                                                               "standard": UKE}}})
+    return lager
+
+
+@pytest.fixture
+def cache(lager):
+    return Minnecache(lager)
+
+
+def test_helse():
+    h = tjenester.helse()
+    assert h["status"] == "ok"
+    assert h["ki_leverandor"] == "mock"
+
+
+def test_meny_og_standarduke(cache):
+    assert len(tjenester.meny(cache, "godtlevert", UKE)["retter"]) == len(RETTER)
+    assert tjenester.meny(cache, "Godtlevert", "neste")["uke"] == UKE
+
+
+@pytest.mark.parametrize("lev,uke,status", [("oda", UKE, 400), ("godtlevert", "45", 400),
+                                            ("godtlevert", "2026-W44", 404)])
+def test_meny_feil(cache, lev, uke, status):
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.meny(cache, lev, uke)
+    assert feil.value.status == status
+
+
+def test_tomt_lager_gir_404(tmp_path):
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.meny(Minnecache(LokaltLager(tmp_path)), "hellofresh", "neste")
+    assert feil.value.status == 404
+
+
+def test_velg_regler_med_eksempelregler(cache):
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "porsjoner": 4})
+    assert res["modus"] == "regler"
+    valgte = {v["id"] for v in res["valgt"]}
+    assert "GL-8" not in valgte  # vegetar
+    assert "GL-9" not in valgte  # tillegg @4p
+    json.dumps(res, ensure_ascii=False)  # må kunne serialiseres
+
+
+def test_velg_regler_med_egen_toml(cache):
+    toml = '[husholdning]\nantall_retter = 2\nporsjoner = 2\n'
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": toml})
+    assert res["porsjoner"] == 2
+    assert len(res["valgt"]) <= 2
+
+
+def test_velg_regler_ugyldig_toml(cache):
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": "antall = ["})
+    assert feil.value.status == 400
+
+
+def _mock():
+    from middagskos.ki.klient import MockKlient
+
+    return MockKlient()
+
+
+def test_velg_ki_kvote_og_buffer(cache, tmp_path, monkeypatch):
+    monkeypatch.setenv("MIDDAGSKOS_BUFFER", str(tmp_path / "buffer"))
+    tellere = Minnetellere()
+    kropp = {"leverandor": "godtlevert", "uke": UKE, "onsker": "Vi liker laks og storfe.", "bruker": "test-bruker-1"}
+    vakt = KvoteVakt(tellere, "10.0.0.1", gratis_per_uke=1, maks_per_ip=10, maks_per_dogn=100)
+    res = tjenester.velg_ki(cache, kropp, vakt, _mock)
+    assert res["modus"] == "ki"
+    assert all(v["id"] != "GL-9" for v in res["valgt"])
+    # Samme meny + samme ønsker = bufret svar, teller ikke mot kvoten.
+    tjenester.velg_ki(cache, kropp, vakt, _mock)
+    # Nye ønsker = nytt kall – kvoten (1) er brukt opp.
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_ki(cache, dict(kropp, onsker="Mye pasta, takk."), vakt, _mock)
+    assert feil.value.status == 429
+
+
+def test_velg_ki_validerer_input(cache):
+    vakt = KvoteVakt(Minnetellere(), gratis_per_uke=3, maks_per_ip=0, maks_per_dogn=0)
+    for kropp, status in [({"leverandor": "godtlevert", "onsker": "", "bruker": "abcdefgh"}, 400),
+                          ({"leverandor": "godtlevert", "onsker": "x" * 5000, "bruker": "abcdefgh"}, 413),
+                          ({"leverandor": "godtlevert", "onsker": "laks", "bruker": "x"}, 400)]:
+        with pytest.raises(tjenester.ApiFeil) as feil:
+            tjenester.velg_ki(cache, kropp, vakt, _mock)
+        assert feil.value.status == status
+
+
+def test_kvote_ip_og_dogn():
+    tellere = Minnetellere()
+    idag = dt.date(2026, 11, 2)
+    a = KvoteVakt(tellere, "1.2.3.4", gratis_per_uke=5, maks_per_ip=2, maks_per_dogn=3, idag=idag)
+    a.registrer("bruker-a", UKE)
+    a.registrer("bruker-b", UKE)
+    with pytest.raises(KvoteOverskredet):  # samme IP, ny «bruker»
+        a.sjekk("bruker-c", UKE)
+    b = KvoteVakt(tellere, "5.6.7.8", gratis_per_uke=5, maks_per_ip=2, maks_per_dogn=3, idag=idag)
+    b.registrer("bruker-d", UKE)
+    with pytest.raises(KvoteOverskredet):  # globalt døgntak nådd (3)
+        b.sjekk("bruker-e", UKE)
+    assert a.gjenstaar("bruker-a", UKE) == 4
+
+
+def test_ip_lagres_ikke_i_klartekst():
+    tellere = Minnetellere()
+    KvoteVakt(tellere, "1.2.3.4", gratis_per_uke=1).registrer("bruker-a", UKE)
+    assert not any("1.2.3.4" in rad for (_, rad) in tellere._d)
+
+
+def test_uloste_key_vault_referanser_fjernes(monkeypatch):
+    monkeypatch.setenv("TYPESAFE_API_KEY", "@Microsoft.KeyVault(VaultName=x;SecretName=typesafe-api-key)")
+    monkeypatch.setenv("MIDDAGSKOS_AZURE_NOKKEL", "")
+    fjernet = konfig.rydd_uloste_kv_referanser()
+    assert set(fjernet) == {"TYPESAFE_API_KEY", "MIDDAGSKOS_AZURE_NOKKEL"}
+
+
+def test_oppdatering_publiserer_json(tmp_path, monkeypatch):
+    from middagskos import bibliotek
+    from middagskos_api import oppdatering
+
+    monkeypatch.setenv("MIDDAGSKOS_BUFFER", str(tmp_path / "buffer"))
+    monkeypatch.setattr(bibliotek, "oppdater", lambda db, **kw: (open(db, "wb").write(b"SQLite"), {"uker": [
+        {"leverandor": "godtlevert", "uke": "2099-W01", "status": "ok", "retter": 1},
+        {"leverandor": "hellofresh", "uke": "2099-W01", "status": "feil: 403"}]})[1])
+    monkeypatch.setattr(bibliotek, "hent_meny", lambda lev, uke, **kw: {
+        "leverandor": lev, "uke": uke, "retter": [RETTER[0].til_dict()]})
+    lager = LokaltLager(tmp_path / "data")
+    rapport = oppdatering.kjor(lager, antall_uker=1)
+    assert rapport["publisert"] == ["godtlevert/2099-W01"]
+    indeks = lager.les_json(INDEKS)
+    assert indeks["leverandorer"]["godtlevert"]["standard"] == "2099-W01"
+    assert lager.les_json(menynavn("godtlevert", "2099-W01"))["retter"][0]["id"] == "GL-1"
+    assert (tmp_path / "data" / "db" / "middagskos.sqlite").read_bytes() == b"SQLite"

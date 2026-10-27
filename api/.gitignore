@@ -1,0 +1,6 @@
+local.settings.json
+.python_packages/
+# Kopieres inn av deploy-arbeidsflyten – kilden ligger i repoets rot.
+/middagskos/
+/eksempler/
+.lokal-data/

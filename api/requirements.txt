@@ -1,0 +1,6 @@
+# Avhengigheter for Azure Functions-appen. Kjernepakken «middagskos» kopieres inn i api/
+# av deploy-arbeidsflyten (se .github/workflows/deploy-api.yml) og bruker bare standardbiblioteket.
+azure-functions>=1.21,<2
+azure-identity>=1.17,<2
+azure-storage-blob>=12.22,<13
+azure-data-tables>=12.5,<13
