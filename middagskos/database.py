@@ -260,6 +260,7 @@ def oppdater(databasefil: str | Path | None = None, *, leverandorer: list[str] |
                     if historisk:
                         lagre_uke(db, navn, lev.visningsnavn, str(uke), [])  # husk at uken er tom
                     rapport["uker"].append({"leverandor": navn, "uke": str(uke), "status": "tom (ikke publisert)"})
+                    _logg_uke(logg, rapport)
                     continue
                 igjen = None if maks_detaljkall is None else max(0, maks_detaljkall - detaljkall)
                 detaljkall += lev.berik(retter, igjen)
@@ -276,12 +277,16 @@ def oppdater(databasefil: str | Path | None = None, *, leverandorer: list[str] |
                                         "historisk": historisk, "beregnet_naering": beregnet})
             except Exception as feil:  # én feilende uke skal ikke stoppe resten
                 rapport["uker"].append({"leverandor": navn, "uke": str(uke), "status": f"feil: {feil}"[:200]})
-            if logg:
-                siste_rad = rapport["uker"][-1]
-                print(f"[oppdater] {navn} {uke}: {siste_rad['status']} {siste_rad.get('retter', '')}", file=logg)
+            _logg_uke(logg, rapport)
     rapport["nettkall"] = klient.antall_kall
     db.close()
     return rapport
+
+
+def _logg_uke(logg, rapport: dict) -> None:
+    if logg:
+        rad = rapport["uker"][-1]
+        print(f"[oppdater] {rad['leverandor']} {rad['uke']}: {rad['status']} {rad.get('retter', '')}", file=logg)
 
 
 def dekning(db: sqlite3.Connection) -> dict:
