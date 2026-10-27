@@ -33,6 +33,9 @@ class Leverandor:
 
     navn: str = ""
     visningsnavn: str = ""
+    # Første ISO-uke leverandørens API gir data for (brukes av «oppdater --historikk»).
+    # None = API-et viser bare kommende/aktuelle uker.
+    tidligste_uke: str | None = None
 
     def __init__(self, buffer: Hurtigbuffer | None = None, klient: HoefligKlient | None = None):
         from middagskos.nett import standard_bufferkatalog
@@ -45,6 +48,14 @@ class Leverandor:
 
     def tolk(self, raa: dict, uke: IsoUke) -> Ukemeny:
         raise NotImplementedError
+
+    def berik(self, retter: list[Rett], maks_kall: int | None = None) -> int:
+        """Hent ekstra detaljer (ingredienser med mengder, allergener) for rettene.
+
+        Standard: ingenting å gjøre – de fleste adaptere får alt i menykallet. Returnerer
+        antall nettkall som ble brukt (bufrede svar teller ikke).
+        """
+        return 0
 
     def ukemeny(self, uke: IsoUke) -> Ukemeny:
         return self.tolk(self.hent_raa(uke), uke)

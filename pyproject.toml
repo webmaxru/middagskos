@@ -19,3 +19,6 @@ middagskos = "middagskos.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["middagskos*"]
+
+[tool.setuptools.package-data]
+middagskos = ["data/*.json"]  # Matvaretabellen-uttrekket følger med pakken

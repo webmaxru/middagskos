@@ -24,9 +24,11 @@ def buffer_med_fixturer(katalog: str | None = None) -> Hurtigbuffer:
     """En buffer forhåndsfylt med de lagrede svarene, så testene aldri går mot nettet."""
     buffer = Hurtigbuffer(Path(katalog or tempfile.mkdtemp(prefix="middagskos-test-")), ttl_timer=24 * 365 * 100)
     gl = les_fixtur("godtlevert_2026-W45.json.gz")
-    buffer.skriv("godtlevert", str(UKE45), "meny", gl["meny"])
-    buffer.skriv("godtlevert", str(UKE45), "ingredienser", gl["ingredienser"])
+    buffer.skriv("godtlevert", str(UKE45), "meny-v2", gl["meny"])
+    buffer.skriv("godtlevert", str(UKE45), "ingredienser-v2", gl["ingredienser"])
     buffer.skriv("hellofresh", str(UKE45), "meny", les_fixtur("hellofresh_2026-W45.json.gz"))
+    with open(FIXTURER / "kokkeloren" / "2026-W45.json", encoding="utf-8") as f:
+        buffer.skriv("kokkeloren", str(UKE45), "meny", json.load(f))
     return buffer
 
 

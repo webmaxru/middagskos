@@ -30,6 +30,9 @@ from middagskos.uker import IsoUke
 
 MENY_SIDE = "https://www.hellofresh.no/menus"
 MENY_API = "https://www.hellofresh.no/gw/menus-service/menus"
+# Oppskriftsdetaljer (ingredienser med mengder per antall porsjoner, allergener).
+# Undersøkt 27.10.2026: svarer for publiserte oppskrifter, også fra gamle uker.
+OPPSKRIFT_API = "https://www.hellofresh.no/gw/recipes/recipes/{id}"
 LAND = "NO"
 SPRAAK = "nb-NO"
 HOVEDPRODUKT = "classic-box"
@@ -50,9 +53,70 @@ def les_next_data(html: str) -> dict:
     return json.loads(m.group(1))
 
 
+def tolk_oppskrift(rett: Rett, data: dict) -> None:
+    """Fyller ingredienser, mengder og allergener fra et oppskriftssvar (``OPPSKRIFT_API``)."""
+    ingredienser = {i.get("id"): i for i in data.get("ingredients") or [] if i.get("id")}
+    if not ingredienser:
+        return
+    utbytte = [y for y in data.get("yields") or [] if y.get("yields")]
+    if utbytte:
+        valgt = min(utbytte, key=lambda y: abs(int(y["yields"]) - 4))
+        mengder = []
+        for linje in valgt.get("ingredients") or []:
+            ing = ingredienser.get(linje.get("id"))
+            if not ing or linje.get("amount") is None:
+                continue
+            mengder.append({"navn": ing.get("name", ""), "mengde": float(linje["amount"]),
+                            "enhet": linje.get("unit") or "", "porsjoner": int(valgt["yields"]),
+                            "basis": not ing.get("shipped", True)})
+        rett.ingrediens_mengder = mengder
+    navn = [i.get("name", "") for i in data.get("ingredients") or [] if i.get("name")]
+    if navn and not rett.ingredienser:
+        rett.ingredienser = navn
+        rett.merknader = [m for m in rett.merknader if not m.startswith("ingredienser ikke publisert")
+                          and not m.startswith("oppskriftslenken virker først")]
+    allergener = data.get("allergens")
+    if isinstance(allergener, list):
+        rett.allergener = sorted({a.get("name", "") for a in allergener if isinstance(a, dict) and a.get("name")
+                                  and not a.get("triggersTracesOf")
+                                  and not str(a.get("type", "")).startswith("traces")})
+        rett.allergener_kjent = True
+
+
 class HelloFresh(Leverandor):
     navn = "hellofresh"
     visningsnavn = "HelloFresh"
+    # Undersøkt 27.10.2026: menyAPI-et svarer med full meny og næring tilbake til 2024-W40
+    # (eldre uker er ikke testet systematisk).
+    tidligste_uke = "2024-W40"
+
+    def berik(self, retter: list[Rett], maks_kall: int | None = None) -> int:
+        """Henter oppskriftsdetaljer (ingredienser, mengder, allergener) én oppskrift om gangen.
+
+        Menysvaret har tomme ingredienslister, så dette er eneste kilde til mengder og
+        allergener. Svarene bufres per oppskrift (uten utløp – en publisert oppskrift endres
+        sjelden). ``maks_kall`` begrenser antall nye nettkall per kjøring.
+        """
+        kall = 0
+        for rett in retter:
+            if rett.leverandor != self.navn or not rett.id.startswith("HF-") or rett.ingrediens_mengder:
+                continue
+            oppskrift_id = rett.id[3:]
+            data = self.buffer.les(self.navn, "oppskrifter", oppskrift_id, ignorer_ttl=True)
+            if data is None:
+                if maks_kall is not None and kall >= maks_kall:
+                    continue
+                kall += 1
+                try:
+                    data = self.klient.hent_json(
+                        OPPSKRIFT_API.format(id=oppskrift_id) + f"?country={LAND}&locale={SPRAAK}",
+                        headere={"Authorization": f"Bearer {self._token()}"})
+                except Exception:  # ikke publisert ennå (404) eller nettfeil – prøv igjen neste gang
+                    continue
+                if data.get("ingredients"):
+                    self.buffer.skriv(self.navn, "oppskrifter", oppskrift_id, data, kilde=self.visningsnavn)
+            tolk_oppskrift(rett, data)
+        return kall
 
     def _token(self) -> str:
         """Anonymt token fra /menus-siden (bufres; fornyes når det nærmer seg utløp)."""
@@ -163,6 +227,7 @@ class HelloFresh(Leverandor):
             naering=naering,
             naering_kilde=("fra leverandør" + (" (salt beregnet fra natrium)" if beregnet_salt else "")) if naering else "",
             allergener=allergener,
+            allergener_kjent=bool(ingredienser),
         )
         if kurs.get("isSoldOut"):
             rett.merknader.append("utsolgt")

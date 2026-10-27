@@ -84,6 +84,11 @@ def slank_oppskrift(o: dict) -> dict:
             }
             for i in o.get("ingredients") or []
         ],
+        # Mengder for hele oppskriften (default_num_portions), slik de vises på oppskriftssiden.
+        "mengder": [
+            {"navn": d.get("title"), "mengde": d.get("display_quantity"), "enhet": d.get("display_unit")}
+            for d in o.get("ingredients_display_list") or [] if d.get("title")
+        ],
     }
 
 
@@ -130,7 +135,8 @@ class Oda(Leverandor):
                 "oppskrifter": oppskrifter,
             }
 
-        return self.bufret(uke, "ukens_tips", hent)
+        # «-v2»: bufferen har også ingrediensmengder (27.10.2026).
+        return self.bufret(uke, "ukens_tips-v2", hent)
 
     def tolk(self, raa: dict, uke: IsoUke) -> Ukemeny:
         merknader = [
@@ -152,6 +158,14 @@ class Oda(Leverandor):
         if any("ingredient" in i for i in o.get("ingredients") or []):
             o = slank_oppskrift(o)  # rått API-svar (f.eks. i tester) → samme form som bufferen
         ingredienser = [i["title"] for i in o.get("ingredients") or [] if i.get("title")]
+        porsjoner_oppskrift = int(o.get("default_num_portions") or 4)
+        mengder = []
+        for m in o.get("mengder") or []:
+            try:
+                mengder.append({"navn": m["navn"], "mengde": float(m["mengde"]), "enhet": m.get("enhet") or "",
+                                "porsjoner": porsjoner_oppskrift})
+            except (TypeError, ValueError, KeyError):
+                pass
         basis = [i["title"] for i in o.get("ingredients") or [] if i.get("title") and i.get("is_basic")]
         merknader = []
         if o.get("provider_name"):
@@ -184,6 +198,7 @@ class Oda(Leverandor):
             antall_vurderinger=None,
             tid_min=minutter(o.get("cooking_duration_iso8601") or o.get("total_duration_iso8601")),
             merknader=merknader,
+            ingrediens_mengder=mengder,
         )
         klassifiser(rett)
         return rett

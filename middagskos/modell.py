@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 
 # Kanoniske verdier for hovedprotein.
 PROTEINER = [
@@ -49,7 +49,14 @@ class Rett:
     # Næringsinnhold per porsjon: kcal, protein, fett, karbohydrater, fiber, salt (gram).
     naering: dict[str, float] = field(default_factory=dict)
     naering_kilde: str = ""  # «fra leverandør» eller «beregnet»
-    allergener: list[str] = field(default_factory=list)  # HelloFresh: proteinvariant av en annen rett
+    # Ved beregnet næring: andel av ingrediensene (etter vekt) som ble funnet i Matvaretabellen (0–1).
+    naering_dekning: float | None = None
+    allergener: list[str] = field(default_factory=list)  # allergener leverandøren oppgir (ikke «spor av»)
+    # True når leverandøren faktisk har oppgitt allergeninformasjon (også når lista er tom).
+    allergener_kjent: bool = False
+    # Ingrediensmengder for hele oppskriften: [{"navn", "mengde", "enhet", "porsjoner"}].
+    # Brukes til å beregne næring via Matvaretabellen når leverandøren ikke oppgir den.
+    ingrediens_mengder: list[dict] = field(default_factory=list)
 
     def tillegg_for(self, porsjoner: int) -> float | None:
         """Tillegg i kr for gitt porsjonsstørrelse; ``None`` hvis ukjent."""
@@ -73,7 +80,8 @@ class Rett:
 
     @classmethod
     def fra_dict(cls, d: dict) -> "Rett":
-        d = dict(d)
+        kjente = {f.name for f in fields(cls)}
+        d = {k: v for k, v in d.items() if k in kjente}  # tål eldre/nyere JSON med andre felt
         d["tillegg"] = {int(k): float(v) for k, v in (d.get("tillegg") or {}).items()}
         return cls(**d)
 

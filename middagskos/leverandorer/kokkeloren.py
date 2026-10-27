@@ -73,6 +73,8 @@ def sanity_url(sporring: str, parametre: dict) -> str:
 class Kokkeloren(Leverandor):
     navn = "kokkeloren"
     visningsnavn = "Kokkeløren"
+    # Undersøkt 27.10.2026: Sanity-datasettet har uker fra 2025-W50 (48 uker totalt).
+    tidligste_uke = "2025-W50"
 
     def hent_raa(self, uke: IsoUke) -> dict:
         url = sanity_url(UKE_SPORRING, {"aar": uke.aar, "uke": uke.uke})
@@ -125,6 +127,14 @@ class Kokkeloren(Leverandor):
             tid_min=int(tid) if isinstance(tid, (int, float)) else None,
             merknader=merknader,
         )
+        for ing in o.get("ingredienser") or []:
+            navn = (ing.get("navn") or "").strip()
+            mengde = ing.get("amount_4") if ing.get("amount_4") is not None else ing.get("amount")
+            if navn and isinstance(mengde, (int, float)):
+                rett.ingrediens_mengder.append({
+                    "navn": navn, "mengde": float(mengde), "enhet": (ing.get("enhet") or "").strip(),
+                    "porsjoner": 4 if ing.get("amount_4") is not None else 2, "basis": bool(ing.get("home")),
+                })
         beskrivelse = (o.get("listDescription") or "").strip()
         klassifiser(rett)
         if rett.hovedprotein == "ukjent" and beskrivelse:

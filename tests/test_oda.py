@@ -33,7 +33,7 @@ def adapter_med_buffer() -> Oda:
         "oppskrifter": [slank_oppskrift(oppskrifter[str(i)]) for i in ider],
     }
     buffer = Hurtigbuffer(Path(tempfile.mkdtemp(prefix="middagskos-test-")), ttl_timer=24 * 365 * 100)
-    buffer.skriv("oda", str(UKE), "ukens_tips", raa)
+    buffer.skriv("oda", str(UKE), "ukens_tips-v2", raa)
     return Oda(buffer=buffer, klient=HoefligKlient(frakoblet=True))
 
 

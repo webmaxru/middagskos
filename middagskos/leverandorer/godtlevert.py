@@ -32,6 +32,9 @@ COMPANY_ID = "09ECD4F0-AE58-4539-8E8F-9275B1859A19"
 PRODUKTTYPE_VELG_OG_VRAK = "cac333ea-ec15-4eea-9d8d-2b9ef60ec0c1"
 SPRAAK = "no"
 BASIS_URL = "https://www.godtlevert.no"
+# Økes når spørringene får nye felt, så gamle bufrede svar (uten feltene) ikke brukes.
+# v2 (27.10.2026): fett, fiber og salt per porsjon + ingrediensmengder.
+BUFFERVERSJON = "v2"
 
 # En slank versjon av appens egen pickAndMix-spørring: bare feltene vi bruker.
 MENY_SPORRING = """
@@ -53,7 +56,7 @@ query pickAndMix($companyId: ID!, $productTypeId: ID!, $week: Int!, $year: Int!,
       numberOfRatings
       images { isFeatured urls { size url } }
       taxonomies { taxonomyId name type }
-      portions { size energyKcal nutritionFacts { recipeNutritionPerPortion { protein carbs } } }
+      portions { size energyKcal nutritionFacts { recipeNutritionPerPortion { protein carbs fat carbsFiber salt } } }
     }
     product {
       productId
@@ -74,7 +77,7 @@ INGREDIENS_SPORRING = """
 query recipesByIds($recipeIds: [Int]!, $language: String) {
   recipesByIds(recipeIds: $recipeIds, language: $language) {
     recipeId
-    instructions { portions { size allergies { name showAllergy hasTraceOf } ingredientSections { ingredients { name } } } }
+    instructions { portions { size allergies { name showAllergy hasTraceOf } ingredientSections { ingredients { name amount ingredientAmountType isBasis } } } }
   }
 }
 """.strip()
@@ -90,6 +93,8 @@ def slug(tekst: str) -> str:
 class Godtlevert(Leverandor):
     navn = "godtlevert"
     visningsnavn = "Godtlevert"
+    # Undersøkt 27.10.2026: pickAndMix svarer også for gamle uker (testet 2023-W40, 2024-W02).
+    tidligste_uke = "2024-W01"
 
     def _graphql(self, sporring: str, variabler: dict) -> dict:
         svar = self.klient.post_json(
@@ -103,7 +108,7 @@ class Godtlevert(Leverandor):
         return svar["data"]
 
     def hent_raa(self, uke: IsoUke) -> dict:
-        meny = self.bufret(uke, "meny", lambda: self._graphql(MENY_SPORRING, {
+        meny = self.bufret(uke, f"meny-{BUFFERVERSJON}", lambda: self._graphql(MENY_SPORRING, {
             "companyId": COMPANY_ID, "productTypeId": PRODUKTTYPE_VELG_OG_VRAK,
             "week": uke.uke, "year": uke.aar, "language": SPRAAK,
         }))
@@ -112,16 +117,18 @@ class Godtlevert(Leverandor):
         })
         ingredienser = {"recipesByIds": []}
         if oppskrift_ider:
-            ingredienser = self.bufret(uke, "ingredienser", lambda: self._graphql(
+            ingredienser = self.bufret(uke, f"ingredienser-{BUFFERVERSJON}", lambda: self._graphql(
                 INGREDIENS_SPORRING, {"recipeIds": oppskrift_ider, "language": SPRAAK}
             ))
         return {"meny": meny, "ingredienser": ingredienser}
 
     def tolk(self, raa: dict, uke: IsoUke) -> Ukemeny:
-        ingredienser, allergener = {}, {}
+        ingredienser, allergener, mengder = {}, {}, {}
         for oppskrift in (raa.get("ingredienser") or {}).get("recipesByIds") or []:
             navn, allergi = [], []
-            for porsjon in (oppskrift.get("instructions") or {}).get("portions") or []:
+            porsjoner = (oppskrift.get("instructions") or {}).get("portions") or []
+            mengder[oppskrift["recipeId"]] = self._mengder(porsjoner)
+            for porsjon in porsjoner:
                 for a in porsjon.get("allergies") or []:
                     if a.get("showAllergy") and not a.get("hasTraceOf") and a.get("name") not in allergi:
                         allergi.append(a["name"])
@@ -140,9 +147,38 @@ class Godtlevert(Leverandor):
                 continue  # samme regel som appen: produkter uten oppskrift vises ikke
             o = oppskrifter[0]
             rett = self._til_rett(produkt, o, ingredienser.get(o["recipeId"], []), uke)
-            rett.allergener = allergener.get(o["recipeId"], [])
+            if o["recipeId"] in allergener:
+                rett.allergener = allergener[o["recipeId"]]
+                rett.allergener_kjent = True
+            rett.ingrediens_mengder = mengder.get(o["recipeId"], [])
             retter.append(rett)
         return Ukemeny(self.navn, uke, retter, kilde=GRAPHQL_URL)
+
+    @staticmethod
+    def _mengder(porsjoner: list[dict]) -> list[dict]:
+        """Ingrediensmengder for porsjonsstørrelsen nærmest 4 (``amount`` + ``ingredientAmountType``)."""
+        def storrelse(p):
+            try:
+                return int(p.get("size") or 0)
+            except (TypeError, ValueError):
+                return 0
+        kandidater = [p for p in porsjoner if storrelse(p) > 0]
+        if not kandidater:
+            return []
+        valgt = min(kandidater, key=lambda p: abs(storrelse(p) - 4))
+        ut = []
+        for seksjon in valgt.get("ingredientSections") or []:
+            for ing in seksjon.get("ingredients") or []:
+                navn = (ing.get("name") or "").strip()
+                if not navn or ing.get("amount") is None:
+                    continue
+                try:
+                    mengde = float(str(ing["amount"]).replace(",", "."))
+                except ValueError:
+                    continue
+                ut.append({"navn": navn, "mengde": mengde, "enhet": (ing.get("ingredientAmountType") or "").strip(),
+                           "porsjoner": storrelse(valgt), "basis": bool(ing.get("isBasis"))})
+        return ut
 
     def _til_rett(self, produkt: dict, o: dict, ingredienser: list[str], uke: IsoUke) -> Rett:
         tillegg: dict[int, float] = {}
@@ -172,8 +208,10 @@ class Godtlevert(Leverandor):
             per = ((p0.get("nutritionFacts") or {}).get("recipeNutritionPerPortion") or {})
             if per.get("protein") is not None:
                 naering["protein"] = float(per["protein"])
-            if per.get("carbs") is not None:
-                naering["karbohydrater"] = float(per["carbs"])
+            for felt, navn in (("carbs", "karbohydrater"), ("fat", "fett"), ("carbsFiber", "fiber"),
+                               ("salt", "salt")):
+                if per.get(felt) is not None:
+                    naering[navn] = float(per[felt])
 
         bilde = ""
         for b in [o.get("images")] if isinstance(o.get("images"), dict) else (o.get("images") or []):
