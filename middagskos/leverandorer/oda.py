@@ -28,6 +28,7 @@ import re
 from middagskos.klassifisering import klassifiser
 from middagskos.leverandorer.base import Leverandor, Ukemeny
 from middagskos.modell import Rett
+from middagskos.nett import kontaktinfo
 from middagskos.uker import IsoUke
 
 BASIS_URL = "https://oda.com"
@@ -37,7 +38,7 @@ OVERSKRIFT = "Ukens middagstips"
 # Odas robots.txt krever «bot» i User-Agent, et programnavn og kontaktinfo.
 ODA_USER_AGENT = (
     "middagskos-bot/0.1 (hobbyprosjekt med apen kildekode; henter Ukens middagstips "
-    "en gang i uka; kontakt: se prosjektets README)"
+    f"en gang i uka; kontakt: {kontaktinfo()})"
 )
 MAKS_OPPSKRIFTER = 12
 PORSJONER = (2, 3, 4, 5, 6)

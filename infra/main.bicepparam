@@ -12,6 +12,9 @@ param maksInstanser = 10
 // Eget domene: la stå tomt til DNS er satt opp i Cloudflare (se docs/DOMENE.md), deretter 'middagskos.no'.
 param egetDomene = ''
 
+// Kontaktadresse i User-Agent (Odas robots.txt krever kontaktinfo). Fyll inn før publisering.
+param kontakt = ''
+
 // typesafe | azure | mock – start med mock til nøkkelen ligger i Key Vault.
 param kiLeverandor = 'mock'
 param kiGratisPerUke = 3

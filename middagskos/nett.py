@@ -28,9 +28,19 @@ from middagskos import PAKKE, __version__
 
 # NB: HTTP-headere bør være ren ASCII. En User-Agent med «å» ble avvist (403) av
 # hellofresh.no sin brannmur under testing 27.10.2026, så vi skriver uten særnorske tegn.
+def kontaktinfo() -> str:
+    """Kontaktinfo til User-Agent: miljøvariabelen MIDDAGSKOS_KONTAKT (e-post/URL), ellers README.
+
+    Sett MIDDAGSKOS_KONTAKT før publisering (Odas robots.txt krever kontaktinfo fra roboter).
+    """
+    verdi = os.environ.get("MIDDAGSKOS_KONTAKT", "").strip()
+    verdi = verdi.encode("ascii", "ignore").decode()  # headere må være ASCII
+    return verdi or "se github.com/Vibeprogrammer/middagskos"
+
+
 STANDARD_USER_AGENT = (
     f"{PAKKE}/{__version__} (hobbyprosjekt med apen kildekode; "
-    "henter ukemenyen et par ganger i dognet)"
+    f"henter ukemenyen et par ganger i dognet; kontakt: {kontaktinfo()})"
 )
 
 

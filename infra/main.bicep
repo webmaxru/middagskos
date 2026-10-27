@@ -50,6 +50,9 @@ param maksInstanser int = 10
 @description('Ekstra tillatte CORS-opphav, f.eks. eget domene: [ \'https://middagskos.no\' ].')
 param ekstraCorsOpphav array = []
 
+@description('Kontaktadresse (e-post eller URL) som sendes i User-Agent mot leverandørene. Fyll inn før publisering.')
+param kontakt string = ''
+
 @description('Eget domene for nettsiden, f.eks. «middagskos.no». Tomt = bare standardadressen (*.azurestaticapps.net). Se docs/DOMENE.md: sett opp DNS i Cloudflare FØR du fyller inn denne, ellers feiler valideringen av www.')
 param egetDomene string = ''
 
@@ -405,6 +408,7 @@ var appInnstillinger = [
   { name: 'MIDDAGSKOS_BUFFER', value: '/tmp/middagskos-buffer' }
   { name: 'MIDDAGSKOS_OPPDATER_CRON', value: oppdaterCron }
   { name: 'MIDDAGSKOS_KI_LEVERANDOR', value: kiLeverandor }
+  { name: 'MIDDAGSKOS_KONTAKT', value: kontakt }
   { name: 'MIDDAGSKOS_KI_GRATIS_PER_UKE', value: string(kiGratisPerUke) }
   { name: 'MIDDAGSKOS_KI_MAKS_PER_IP_PER_UKE', value: string(kiMaksPerIpPerUke) }
   { name: 'MIDDAGSKOS_KI_MAKS_PER_DOGN', value: string(kiMaksPerDogn) }
