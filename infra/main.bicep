@@ -50,6 +50,9 @@ param maksInstanser int = 10
 @description('Ekstra tillatte CORS-opphav, f.eks. eget domene: [ \'https://middagskos.no\' ].')
 param ekstraCorsOpphav array = []
 
+@description('Eget domene for nettsiden, f.eks. «middagskos.no». Tomt = bare standardadressen (*.azurestaticapps.net). Se docs/DOMENE.md: sett opp DNS i Cloudflare FØR du fyller inn denne, ellers feiler valideringen av www.')
+param egetDomene string = ''
+
 @description('KI-leverandør: typesafe (Jev), azure (Microsoft-Decision-1 i Foundry) eller mock (ingen kall).')
 @allowed([ 'typesafe', 'azure', 'mock' ])
 param kiLeverandor string = 'mock'
@@ -358,6 +361,25 @@ resource frontend 'Microsoft.Web/staticSites@2024-04-01' = {
 
 // ---------------------------------------------------------------- Functions Flex Consumption
 
+// Eget domene (valgfritt, se docs/DOMENE.md):
+// * www.<domene> valideres med CNAME (www → <navn>.azurestaticapps.net må finnes i DNS først).
+// * <domene> (apex) valideres med TXT-token: tokenet kommer ut som «apexValideringstoken»
+//   og legges inn som TXT-post på @ i Cloudflare. Gratis sertifikater lages automatisk.
+resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene)) {
+  parent: frontend
+  name: 'www.${egetDomene}'
+  properties: { validationMethod: 'cname-delegation' }
+}
+
+resource domeneApex 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene)) {
+  parent: frontend
+  name: egetDomene
+  properties: { validationMethod: 'dns-txt-token' }
+  dependsOn: [ domeneWww ] // SWA tar ett domene om gangen
+}
+
+var domeneOpphav = empty(egetDomene) ? [] : [ 'https://${egetDomene}', 'https://www.${egetDomene}' ]
+
 resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
   name: '${navnBase}-plan'
   location: lokasjon
@@ -428,7 +450,7 @@ resource funksjon 'Microsoft.Web/sites@2024-04-01' = {
       minTlsVersion: '1.2'
       ftpsState: 'Disabled'
       cors: {
-        allowedOrigins: concat([ 'https://${frontend.properties.defaultHostname}' ], ekstraCorsOpphav)
+        allowedOrigins: concat([ 'https://${frontend.properties.defaultHostname}' ], domeneOpphav, ekstraCorsOpphav)
         supportCredentials: false
       }
       appSettings: appInnstillinger
@@ -480,6 +502,10 @@ output funksjonsappNavn string = funksjon.name
 output apiUrl string = 'https://${funksjon.properties.defaultHostName}/api'
 output frontendNavn string = frontend.name
 output frontendUrl string = 'https://${frontend.properties.defaultHostname}'
+output frontendStandardvert string = frontend.properties.defaultHostname
+output egenNettadresse string = empty(egetDomene) ? '' : 'https://${egetDomene}'
+#disable-next-line outputs-should-not-contain-secrets // ikke en hemmelighet: offentlig DNS-valideringstoken
+output apexValideringstoken string = empty(egetDomene) ? '' : domeneApex!.properties.validationToken
 output lagringskonto string = lagring.name
 output nokkelhvelv string = hvelv.name
 output identitetClientId string = identitet.properties.clientId
