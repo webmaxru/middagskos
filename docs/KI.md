@@ -1,0 +1,65 @@
+# KI-modus
+
+## Idé
+
+Brukeren skriver ønskene med vanlige ord (se [`eksempler/prompt.txt`](../eksempler/prompt.txt)).
+I stedet for en tekstgenererende språkmodell bruker Middagskos en **beslutningsmodell** – en ny type
+modell som svarer på typede spørsmål med kalibrerte sannsynligheter, uten å skrive fritekst.
+To leverandører har samme API-form («System One»):
+
+| Leverandør | Modell | Endepunkt | Autentisering | Pris (input) |
+|---|---|---|---|---|
+| TypeSafe AI | Jev (`jev-latest`, målt: `jev-1.14.0`) | `https://api.typesafe.ai/v1/systemone` | `Authorization: Bearer …` | 0,042 USD per million tokens, output gratis¹ |
+| Microsoft Foundry | Microsoft-Decision-1 | `<foundry-endpoint>/providers/microsoft/v1/systemone` | `api-key: …` | 0,042 USD per million tokens, output gratis² |
+
+¹ docs.typesafe.ai/models.md (lest 27.10.2026). ² Microsofts kunngjøring 9.10.2026 (commandline.microsoft.com).
+Microsoft-oppsettet er implementert etter dokumentasjonen, men **ikke testet** mot en ekte deployment.
+
+## Flyt
+
+1. **Harde filtre i koden:** tillegg for porsjonsstørrelsen, vegetar, panering osv. (regelfilen hvis
+   oppgitt, ellers bare «ingen tillegg» og variasjonskvoter).
+2. **Én forespørsel:** `state` = instruks + husholdningens ønsker; ett `noul`-spørsmål per gjenværende
+   rett: «Passer denne middagen husholdningens ønsker? <navn> | hovedprotein | tilbehør | type».
+   Spørsmålene heter `r1`, `r2`, … for å spare tokens.
+3. **Valg i koden:** sannsynlighet × 10 er poengsummen. Krav og kvoter fra regelfilen gjelder fortsatt
+   (laksefilet med reserver, maks én pasta/burger/taco, maks én svinerett).
+4. **Forklaringer** lages av koden fra rettens egenskaper, reglene og sannsynligheten
+   («KI: 88 % sannsynlig at den passer ønskene»).
+5. **Validering:** svar på spørsmål vi ikke stilte ignoreres og rapporteres; manglende svar gir 0; alle
+   valgte ID-er sjekkes mot ukemenyen og de harde filtrene før resultatet vises.
+
+## Konfigurasjon (kun på serveren)
+
+| Variabel | Betydning |
+|---|---|
+| `MIDDAGSKOS_KI_LEVERANDOR` | `typesafe`, `azure` eller `mock` |
+| `TYPESAFE_API_KEY` | nøkkel for TypeSafe |
+| `MIDDAGSKOS_KI_MODELL` | modell for TypeSafe (standard `jev-latest`) |
+| `MIDDAGSKOS_AZURE_ENDPOINT`, `MIDDAGSKOS_AZURE_NOKKEL`, `MIDDAGSKOS_AZURE_DEPLOYMENT` | Microsoft Foundry |
+| `MIDDAGSKOS_KI_PRIS_USD_PER_MILLION` | pris for kostnadsestimat (standard 0,042) |
+| `MIDDAGSKOS_KI_GRATIS_PER_UKE` | gratiskvote per bruker og uke (standard 3) |
+
+Nøkler skal aldri inn i repoet (`.gitignore` utelater `*.env`, `secrets/` m.m.), og klienten skriver
+aldri nøkkelen til logg.
+
+## Buffer og kvote
+
+Svaret bufres per (leverandør, uke, modell, nøyaktig forespørsel). Samme ønsker mot samme meny koster
+derfor ingenting andre gang, og teller ikke mot kvoten. Kvoten telles per bruker og ISO-uke i en JSON-fil
+(byttes mot en database i en større tjeneste).
+
+## Målinger (ekte kjøringer 27.10.2026, uke 45, `jev-1.14.0`)
+
+| Kjøring | Retter vurdert | Input-tokens | Output-tokens | Kostnad | Tid |
+|---|---|---|---|---|---|
+| Godtlevert, regelfil + prompt | 78 | 5 488 | 1 399 | 0,000230 USD | 0,2 s |
+| HelloFresh, regelfil + prompt | 23 | 1 946 | 409 | 0,000082 USD | 0,1 s |
+| Godtlevert, bare prompt (kun «ingen tillegg») | 126 | 8 424 | 2 290 | 0,000354 USD | 0,2 s |
+
+Omtrent 65–70 input-tokens per rett. Kostnaden er beregnet med 0,042 USD per million input-tokens
+(output er gratis ifølge leverandøren). Full utskrift ligger i `eksempler/utdata/ki-*.txt`.
+
+**Kvalitet:** Valgene var fornuftige (laks med poteter, biffpasta, biffgryte, reker), og modellen rangerte
+retter som bryter med ønskene lavt. TypeSafe oppgir at engelsk fungerer best; norsk er ikke systematisk
+evaluert – tre kjøringer er ikke en evaluering.

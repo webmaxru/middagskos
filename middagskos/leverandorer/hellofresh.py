@@ -168,5 +168,7 @@ class HelloFresh(Leverandor):
             rett.merknader.append("utsolgt")
         if not ingredienser:
             rett.merknader.append("ingredienser ikke publisert ennå – klassifisert ut fra navnet")
+            # Observert 27.10.2026: oppskriftssider for kommende uker gir 404 til de publiseres.
+            rett.merknader.append("oppskriftslenken virker først når oppskriften er publisert")
         klassifiser(rett)
         return rett

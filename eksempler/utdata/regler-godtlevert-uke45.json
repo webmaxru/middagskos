@@ -1,0 +1,4586 @@
+{
+  "leverandor": "godtlevert",
+  "uke": "2026-W45",
+  "porsjoner": 4,
+  "modus": "regler",
+  "valgt": [
+    {
+      "id": "GL-133928",
+      "navn": "Laks med ovnsbakte poteter og blomkål, urteyoghurt og løksalat med persille",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133928/laks-med-ovnsbakte-poteter-og-blomkal-urteyoghurt-og-loksalat-med-persille",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/85e22a2d-6cfd-443e-b043-1b6fd6f9f47e.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 544.0,
+        "protein": 35.92,
+        "karbohydrater": 41.3
+      },
+      "allergener": [
+        "Fisk",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_valgt": [
+        "oppfyller kravet «en rett med laksefilet»",
+        "foretrukket tilbehør (potet, ris eller ratatouille) (+1)"
+      ],
+      "ki_sannsynlighet": null
+    },
+    {
+      "id": "GL-133880",
+      "navn": "Kremet pasta linguine med biffstrimler og karamellisert paprika",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133880/kremet-pasta-linguine-med-biffstrimler-og-karamellisert-paprika",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c8fffb9b-d999-42f3-8223-640e652b59fb.jpg",
+      "poeng": 5.16,
+      "naering": {
+        "kcal": 769.0,
+        "protein": 40.56,
+        "karbohydrater": 83.03
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg",
+        "Sulfitt"
+      ],
+      "hvorfor_valgt": [
+        "oppfyller kravet «én pasta hver uke»",
+        "storfe prioriteres (+3)",
+        "pasta er prioritert (+2)",
+        "kundevurdering 4.3/5 (+0.16)"
+      ],
+      "ki_sannsynlighet": null
+    },
+    {
+      "id": "GL-133865",
+      "navn": "Elgburger med rørte tyttebær og bløtstekt løk, steinsoppmajones og potetstaver",
+      "hovedprotein": "vilt",
+      "tilbehor": [
+        "potet",
+        "brød"
+      ],
+      "rettstyper": [
+        "burger"
+      ],
+      "stikkord": [
+        "inneholder_svin",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133865/elgburger-med-rorte-tyttebaer-og-blotstekt-lok-steinsoppmajones-og-potetstaver",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/09c6897e-6a8c-46ff-84d1-f05f9c9a614b.jpg",
+      "poeng": 3.1,
+      "naering": {
+        "kcal": 839.0,
+        "protein": 37.96,
+        "karbohydrater": 80.59
+      },
+      "allergener": [
+        "Sennep",
+        "Melk",
+        "Sulfitt",
+        "Egg",
+        "Soya",
+        "Hvete",
+        "Spelthvete",
+        "Laktose"
+      ],
+      "hvorfor_valgt": [
+        "burger er prioritert (+2)",
+        "foretrukket tilbehør (potet, ris eller ratatouille) (+1)",
+        "kundevurdering 4.2/5 (+0.1)"
+      ],
+      "ki_sannsynlighet": null
+    },
+    {
+      "id": "GL-133824",
+      "navn": "Kremet biffgryte med sopp, grønnsaker og jasminris",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133824/kremet-biffgryte-med-sopp-gronnsaker-og-jasminris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/1d0c4794-1669-45de-8aa5-f1e55cdaf400.jpg",
+      "poeng": 4.06,
+      "naering": {
+        "kcal": 684.0,
+        "protein": 32.02,
+        "karbohydrater": 70.62
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete"
+      ],
+      "hvorfor_valgt": [
+        "storfe prioriteres (+3)",
+        "foretrukket tilbehør (potet, ris eller ratatouille) (+1)",
+        "kundevurdering 4.1/5 (+0.06)"
+      ],
+      "ki_sannsynlighet": null
+    },
+    {
+      "id": "GL-133916",
+      "navn": "Chicken fajitas med rømmedressing",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "tortilla"
+      ],
+      "rettstyper": [
+        "taco"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133916/chicken-fajitas-med-rommedressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/efa4ebe2-d27f-4616-af3a-c8b79926f682.jpg",
+      "poeng": 2.0,
+      "naering": {
+        "kcal": 767.0,
+        "protein": 46.9,
+        "karbohydrater": 57.71
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Hvete",
+        "Gluten"
+      ],
+      "hvorfor_valgt": [
+        "taco er prioritert (+2)"
+      ],
+      "ki_sannsynlighet": null
+    }
+  ],
+  "ikke_valgt": [
+    {
+      "id": "GL-133782",
+      "navn": "Ferdiglaget pasta bolognese med frisk salat og revet ost",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "bolognese"
+      ],
+      "stikkord": [
+        "ferdiglaget",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133782/ferdiglaget-pasta-bolognese-med-frisk-salat-og-revet-ost",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b8a28042-3ccc-441d-b39a-fe1b9ba87865.jpg",
+      "poeng": 5.08,
+      "naering": {
+        "kcal": 621.0,
+        "protein": 29.81,
+        "karbohydrater": 84.72
+      },
+      "allergener": [
+        "Hvete",
+        "Selleri",
+        "Sulfitt",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133906",
+      "navn": "Glutenfri pasta med ferdiglaget bolognesesaus, frisk salat og revet ost",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "bolognese"
+      ],
+      "stikkord": [
+        "ferdiglaget",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133906/glutenfri-pasta-med-ferdiglaget-bolognesesaus-frisk-salat-og-revet-ost",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ca02a348-ca57-4907-b54d-f2fda7847e0a.jpg",
+      "poeng": 5.0,
+      "naering": {
+        "kcal": 617.0,
+        "protein": 21.08,
+        "karbohydrater": 93.01
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Selleri"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133881",
+      "navn": "Hakkebøf med kremet pannesaus, ovnsbakte grønnsaker og kokte poteter",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133881/hakkebof-med-kremet-pannesaus-ovnsbakte-gronnsaker-og-kokte-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/fc3bb620-7f86-492f-8409-2f072b35620a.jpg",
+      "poeng": 4.0,
+      "naering": {
+        "kcal": 632.0,
+        "protein": 35.3,
+        "karbohydrater": 41.91
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Laktose",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133900",
+      "navn": "Pannebiff med sellerirotpuré, soppsjy og grønnkålsstekte poteter",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet",
+        "brød",
+        "puré",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133900/pannebiff-med-sellerirotpure-soppsjy-og-gronnkalsstekte-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ef68bdbb-4f78-42fa-93d2-170ef532578c.jpg",
+      "poeng": 4.0,
+      "naering": {
+        "kcal": 548.0,
+        "protein": 33.63,
+        "karbohydrater": 44.69
+      },
+      "allergener": [
+        "Selleri",
+        "Melk",
+        "Hvete",
+        "Gluten",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133908",
+      "navn": "Sennepsbiffer med løksjy, persille og agurk",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet",
+        "brød"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133908/sennepsbiffer-med-loksjy-persille-og-agurk",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2ae3d6a9-d4d1-46b3-b5dc-60819c687607.jpg",
+      "poeng": 4.0,
+      "naering": {
+        "kcal": 554.0,
+        "protein": 34.59,
+        "karbohydrater": 44.44
+      },
+      "allergener": [
+        "Hvete",
+        "Gluten",
+        "Melk",
+        "Egg",
+        "Sulfitt",
+        "Sennep",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133830",
+      "navn": "Biff Chop Suey med paprika, gulrøtter og nudler",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133830/biff-chop-suey-med-paprika-gulrotter-og-nudler",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/951cba31-c4fa-4ee3-8743-b8ddabed95a7.jpg",
+      "poeng": 3.08,
+      "naering": {
+        "kcal": 563.0,
+        "protein": 30.92,
+        "karbohydrater": 64.65
+      },
+      "allergener": [
+        "Egg",
+        "Hvete",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133892",
+      "navn": "Marry me kyllingkjøttboller med linguine og blandet salat",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133892/marry-me-kyllingkjottboller-med-linguine-og-blandet-salat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c96d9313-0725-493b-b19e-e3642a0bb67c.jpg",
+      "poeng": 2.12,
+      "naering": {
+        "kcal": 922.0,
+        "protein": 43.93,
+        "karbohydrater": 95.84
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133814",
+      "navn": "Linguine med kyllingfilet og tomat, hvitløksbakt brokkoli og Grana Padano",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133814/linguine-med-kyllingfilet-og-tomat-hvitloksbakt-brokkoli-og-grana-padano",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/810130fe-c258-45a9-a72c-58d2b011c4cb.jpg",
+      "poeng": 2.08,
+      "naering": {
+        "kcal": 739.0,
+        "protein": 43.13,
+        "karbohydrater": 75.36
+      },
+      "allergener": [
+        "Sulfitt",
+        "Hvete",
+        "Melk",
+        "Egg"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133787",
+      "navn": "Paprikakremet pasta med kylling og spinat",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133787/paprikakremet-pasta-med-kylling-og-spinat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/00f70395-0668-4a17-be22-092712bc7e95.jpg",
+      "poeng": 2.02,
+      "naering": {
+        "kcal": 764.0,
+        "protein": 44.15,
+        "karbohydrater": 81.83
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133912",
+      "navn": "One pot pasta Alfredo med kylling og ovnsbakte grønnsaker",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133912/one-pot-pasta-alfredo-med-kylling-og-ovnsbakte-gronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2f833656-09d6-4902-88af-c3e38bf44bab.jpg",
+      "poeng": 2.0,
+      "naering": {
+        "kcal": 774.0,
+        "protein": 55.82,
+        "karbohydrater": 85.49
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133844",
+      "navn": "Pasta i hjemmelaget tomatsaus med sprø gremolata og hvitløksmarinerte reker",
+      "hovedprotein": "reker",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133844/pasta-i-hjemmelaget-tomatsaus-med-spro-gremolata-og-hvitloksmarinerte-reker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9faf1b84-6228-4099-9656-da5c88e64851.jpg",
+      "poeng": 2.0,
+      "naering": {
+        "kcal": 629.0,
+        "protein": 36.01,
+        "karbohydrater": 89.83
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Skalldyr"
+      ],
+      "hvorfor_ikke_valgt": "maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)"
+    },
+    {
+      "id": "GL-133859",
+      "navn": "Kylling i mangochutneysaus med tomatsalat og ris, servert med yoghurt",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133859/kylling-i-mangochutneysaus-med-tomatsalat-og-ris-servert-med-yoghurt",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/fe9db467-38d8-4822-9dc0-c78293c34c24.jpg",
+      "poeng": 1.28,
+      "naering": {
+        "kcal": 774.0,
+        "protein": 34.86,
+        "karbohydrater": 89.36
+      },
+      "allergener": [
+        "Soya",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133816",
+      "navn": "Hoisinglasert kylling med frisk kålsalat og sesamris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133816/hoisinglasert-kylling-med-frisk-kalsalat-og-sesamris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/bb2f6227-b6e0-40c7-a100-71ea398628bc.jpg",
+      "poeng": 1.13,
+      "naering": {
+        "kcal": 686.0,
+        "protein": 37.34,
+        "karbohydrater": 74.77
+      },
+      "allergener": [
+        "Sesamfrø",
+        "Sulfitt",
+        "Soya",
+        "Peanøtter"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133802",
+      "navn": "Sitronmarinert kyllingfilet med ovnsbakte poteter, grønnkål og rødvinssaus",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133802/sitronmarinert-kyllingfilet-med-ovnsbakte-poteter-gronnkal-og-rodvinssaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/198bd8d0-0791-4e7e-bc19-663ed81a052e.jpg",
+      "poeng": 1.12,
+      "naering": {
+        "kcal": 540.0,
+        "protein": 30.29,
+        "karbohydrater": 38.49
+      },
+      "allergener": [
+        "Selleri",
+        "Melk"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133803",
+      "navn": "Stekt kyllingbryst med ovnsbakt gresskarrisotto, crispy grønnkål og stekesjy",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133803/stekt-kyllingbryst-med-ovnsbakt-gresskarrisotto-crispy-gronnkal-og-stekesjy",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c1572ea9-7127-4b4f-a08d-dfd6569c3719.jpg",
+      "poeng": 1.12,
+      "naering": {
+        "kcal": 674.0,
+        "protein": 41.9,
+        "karbohydrater": 82.43
+      },
+      "allergener": [
+        "Egg",
+        "Melk",
+        "Sulfitt",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133821",
+      "navn": "Kyllinggryte i sitronsaus med rotgrønnsaker, poteter og dill",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133821/kyllinggryte-i-sitronsaus-med-rotgronnsaker-poteter-og-dill",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5c135ffb-0c77-4a95-92ec-b39a17c1c427.jpg",
+      "poeng": 1.1,
+      "naering": {
+        "kcal": 610.0,
+        "protein": 33.71,
+        "karbohydrater": 52.16
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133840",
+      "navn": "Kyllingkaker med bakte beter, gressløkspoteter, sennepssjy og rørte tyttebær",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133840/kyllingkaker-med-bakte-beter-gresslokspoteter-sennepssjy-og-rorte-tyttebaer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ada94c63-60fb-460d-8ce3-a5b8c17565c1.jpg",
+      "poeng": 1.09,
+      "naering": {
+        "kcal": 752.0,
+        "protein": 27.43,
+        "karbohydrater": 58.18
+      },
+      "allergener": [
+        "Sennep",
+        "Melk",
+        "Sulfitt"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133822",
+      "navn": "Kylling i appelsinsaus med wokkede grønnsaker og chilimajones",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "wok"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133822/kylling-i-appelsinsaus-med-wokkede-gronnsaker-og-chilimajones",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ce039277-dfc8-48ff-a180-da44e9504dea.jpg",
+      "poeng": 1.05,
+      "naering": {
+        "kcal": 716.0,
+        "protein": 36.34,
+        "karbohydrater": 75.16
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Hvete",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133861",
+      "navn": "Eggestekt ris med reker, chili og vårløk og peanøtter",
+      "hovedprotein": "reker",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133861/eggestekt-ris-med-reker-chili-og-varlok-og-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/0c9ba9fc-45b5-4c2d-9498-4c5f66c44e8f.jpg",
+      "poeng": 1.04,
+      "naering": {
+        "kcal": 560.0,
+        "protein": 30.05,
+        "karbohydrater": 69.96
+      },
+      "allergener": [
+        "Egg",
+        "Soya",
+        "Skalldyr",
+        "Peanøtter"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133835",
+      "navn": "Sitrusbakt kyllinglårfilet med ris, gulrotkrem og sesamstekt brokkoli",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133835/sitrusbakt-kyllinglarfilet-med-ris-gulrotkrem-og-sesamstekt-brokkoli",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/931e6e9d-eff5-4c43-92ac-b0eca4f69e55.jpg",
+      "poeng": 1.04,
+      "naering": {
+        "kcal": 601.0,
+        "protein": 37.71,
+        "karbohydrater": 62.38
+      },
+      "allergener": [
+        "Sulfitt",
+        "Soya",
+        "Melk",
+        "Sesamfrø"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133804",
+      "navn": "Kylling teriyaki med syrlig råkost og ris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133804/kylling-teriyaki-med-syrlig-rakost-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/be463813-ae5c-4f1f-85d9-d4c034a76bb8.jpg",
+      "poeng": 1.03,
+      "naering": {
+        "kcal": 600.0,
+        "protein": 36.62,
+        "karbohydrater": 78.91
+      },
+      "allergener": [
+        "Sulfitt",
+        "Soya",
+        "Sesamfrø",
+        "Hvete"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133926",
+      "navn": "Elgkarbonader i brun saus med kokte poteter, gulrøtter, ertestuing og rørte tyttebær",
+      "hovedprotein": "vilt",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "karbonader",
+        "gryte"
+      ],
+      "stikkord": [
+        "inneholder_svin",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133926/elgkarbonader-i-brun-saus-med-kokte-poteter-gulrotter-ertestuing-og-rorte-tyttebaer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7e093275-2931-4e83-86c0-c1c2400c6aab.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 700.0,
+        "protein": 34.83,
+        "karbohydrater": 74.03
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133887",
+      "navn": "Elgkarbonader med tyttebærglasert eple, brun saus og potet- og purreløksmos",
+      "hovedprotein": "vilt",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [
+        "inneholder_svin",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133887/elgkarbonader-med-tyttebaerglasert-eple-brun-saus-og-potet-og-purreloksmos",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b8ac314c-9cfb-408a-b746-68bae86d9657.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 623.0,
+        "protein": 33.44,
+        "karbohydrater": 61.35
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133914",
+      "navn": "Fransk kyllinggryte med sopp, kokte poteter og persille",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "puré",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133914/fransk-kyllinggryte-med-sopp-kokte-poteter-og-persille",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/49b80541-a26a-4a8e-92fa-3cdc56f1141e.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 481.0,
+        "protein": 33.8,
+        "karbohydrater": 47.44
+      },
+      "allergener": [
+        "Sulfitt",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133919",
+      "navn": "Glasert kylling- og grønnsakswok med soya- og ingefærsaus og fullkornsris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133919/glasert-kylling-og-gronnsakswok-med-soya-og-ingefaersaus-og-fullkornsris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/635e126a-01c8-4ae2-a0be-1006236d931d.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 579.0,
+        "protein": 35.5,
+        "karbohydrater": 70.53
+      },
+      "allergener": [
+        "Soya",
+        "Hvete"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133810",
+      "navn": "Grillede kyllinglår med ovnsbakt tomat og sopprisotto",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133810/grillede-kyllinglar-med-ovnsbakt-tomat-og-sopprisotto",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8a95c275-4b8f-4669-b2cd-401b24be5fce.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 670.0,
+        "protein": 34.03,
+        "karbohydrater": 66.84
+      },
+      "allergener": [
+        "Melk"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133832",
+      "navn": "Grillede kyllinglår og grønnsaker i fløtesaus med ris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133832/grillede-kyllinglar-og-gronnsaker-i-flotesaus-med-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8e7eada3-1e23-46d7-98e9-17659f4420d0.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 662.0,
+        "protein": 35.6,
+        "karbohydrater": 66.25
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133828",
+      "navn": "Hoisinstekte kyllingkaker med appelsinsalat og ris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133828/hoisinstekte-kyllingkaker-med-appelsinsalat-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/27da8fc6-d1bd-4ebe-b87c-bad0d31862f5.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 885.0,
+        "protein": 29.53,
+        "karbohydrater": 78.86
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133903",
+      "navn": "Koreansk kyllingbowl med ris, friske grønnsaker og hjemmelaget umamisaus",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "bowl"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133903/koreansk-kyllingbowl-med-ris-friske-gronnsaker-og-hjemmelaget-umamisaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9c18aee2-acc1-450a-a7e7-c24d3ad99e9d.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 608.0,
+        "protein": 37.21,
+        "karbohydrater": 71.67
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Hvete",
+        "Sulfitt"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133924",
+      "navn": "Kylling i form med krydrede kikerter, squash, poteter og karridressing",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133924/kylling-i-form-med-krydrede-kikerter-squash-poteter-og-karridressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/db2f6f34-bca6-4dfe-bd8e-2c268f11eec0.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 596.0,
+        "protein": 42.26,
+        "karbohydrater": 47.93
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Selleri",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133917",
+      "navn": "Kylling i sopp- og estragonsaus med timianbakte rotgrønnsaker og poteter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133917/kylling-i-sopp-og-estragonsaus-med-timianbakte-rotgronnsaker-og-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8be50d32-b19c-4729-9aaf-91b78bf8e758.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 502.0,
+        "protein": 29.85,
+        "karbohydrater": 44.96
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133846",
+      "navn": "Kyllingbryst med knuste poteter, sitronsjy, bakt rødbete og jordskokk",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133846/kyllingbryst-med-knuste-poteter-sitronsjy-bakt-rodbete-og-jordskokk",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b9865d66-00c4-4340-87db-97b180830120.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 523.0,
+        "protein": 38.07,
+        "karbohydrater": 47.63
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Soya"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133905",
+      "navn": "Ovnsbakte kyllinglår i asiatisk tomatsaus, servert med jasminris, koriander og peanøtter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133905/ovnsbakte-kyllinglar-i-asiatisk-tomatsaus-servert-med-jasminris-koriander-og-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/a2d62c71-99f1-4b85-8c2f-c25e79dfedff.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 674.0,
+        "protein": 37.35,
+        "karbohydrater": 70.02
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Peanøtter"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133884",
+      "navn": "Pannestekt kyllinglårfilet med kremet purre, ovnsbakte gulrøtter og poteter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133884/pannestekt-kyllinglarfilet-med-kremet-purre-ovnsbakte-gulrotter-og-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/e9f64959-4fe0-4fe4-80a8-14576d25f6e2.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 576.0,
+        "protein": 33.51,
+        "karbohydrater": 44.88
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Sennep"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133921",
+      "navn": "Sous vide-kyllingfilet med miso- og løksaus, bakt spisskål og ris",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133921/sous-vide-kyllingfilet-med-miso-og-loksaus-bakt-spisskal-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2d250af5-0dad-40c0-8324-9424afd5acf3.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 735.0,
+        "protein": 41.31,
+        "karbohydrater": 68.21
+      },
+      "allergener": [
+        "Sesamfrø",
+        "Soya",
+        "Melk",
+        "Laktose",
+        "Peanøtter",
+        "Hvete"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133911",
+      "navn": "Sprøstekt kyllingbryst med ovnsbakte rotgrønnsaker og sjysaus",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133911/sprostekt-kyllingbryst-med-ovnsbakte-rotgronnsaker-og-sjysaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/f92c5a34-97ca-440f-a5b7-9a732f86a8b4.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 487.0,
+        "protein": 36.16,
+        "karbohydrater": 41.09
+      },
+      "allergener": [
+        "Melk",
+        "Selleri"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133907",
+      "navn": "Tray bake med kyllingvingeklubber og green goddess dressing",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133907/tray-bake-med-kyllingvingeklubber-og-green-goddess-dressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/419c9e2e-f4d9-40e7-8298-cb45d7e3e09a.jpg",
+      "poeng": 1.0,
+      "naering": {
+        "kcal": 616.0,
+        "protein": 35.66,
+        "karbohydrater": 41.69
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Egg"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133805",
+      "navn": "Koreanske kyllingvingeklubber i spicy ingefærsaus med jasminris og mango- og pak choysalat",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133805/koreanske-kyllingvingeklubber-i-spicy-ingefaersaus-med-jasminris-og-mango-og-pak-choysalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/61aff3d6-8b7a-4a7d-98bc-9eafce125636.jpg",
+      "poeng": 0.99,
+      "naering": {
+        "kcal": 776.0,
+        "protein": 42.12,
+        "karbohydrater": 76.15
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Hvete",
+        "Peanøtter"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133809",
+      "navn": "Hjemmelaget fiskesuppe med laks, dill og grove bagetter",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "brød"
+      ],
+      "rettstyper": [
+        "suppe"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133809/hjemmelaget-fiskesuppe-med-laks-dill-og-grove-bagetter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/1ac602ac-2926-4ec1-a6e7-4892272f4074.jpg",
+      "poeng": 0.17,
+      "naering": {
+        "kcal": 643.0,
+        "protein": 33.56,
+        "karbohydrater": 48.62
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Laktose",
+        "Fisk",
+        "Sesamfrø",
+        "Bygg",
+        "Havre"
+      ],
+      "hvorfor_ikke_valgt": "maks én laksrett (allerede valgt: Laks med ovnsbakte poteter og blomkål, urteyoghurt og løksalat med persille)"
+    },
+    {
+      "id": "GL-133817",
+      "navn": "Indisk wrap med butter chicken, kålsalat og tomatraita",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "tortilla"
+      ],
+      "rettstyper": [
+        "wrap"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133817/indisk-wrap-med-butter-chicken-kalsalat-og-tomatraita",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2899a089-fb0f-49ef-b5c8-92a68a46274e.jpg",
+      "poeng": 0.06,
+      "naering": {
+        "kcal": 686.0,
+        "protein": 37.97,
+        "karbohydrater": 60.97
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Gluten",
+        "Sulfitt"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133878",
+      "navn": "Chilistekt kyllinglårfilet med sprøstekt ingefær og hvitløk, servert med brokkoli og eggenudler",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133878/chilistekt-kyllinglarfilet-med-sprostekt-ingefaer-og-hvitlok-servert-med-brokkoli-og-eggenudler",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2547fc55-03f7-49c9-adfd-798a25b5cf27.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 672.0,
+        "protein": 43.57,
+        "karbohydrater": 65.15
+      },
+      "allergener": [
+        "Egg",
+        "Hvete",
+        "Soya",
+        "Peanøtter"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133836",
+      "navn": "Kyllingbryst og risoni med krydret smør, syltet knutekål, ovnsbakt eple og grønnkål",
+      "hovedprotein": "kylling",
+      "tilbehor": [],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133836/kyllingbryst-og-risoni-med-krydret-smor-syltet-knutekal-ovnsbakt-eple-og-gronnkal",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/0671ac33-a06f-4ba4-9e6c-0a39cc88ef85.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 671.0,
+        "protein": 42.72,
+        "karbohydrater": 68.78
+      },
+      "allergener": [
+        "Melk",
+        "Sulfitt",
+        "Hvete",
+        "Gluten",
+        "Sennep"
+      ],
+      "hvorfor_ikke_valgt": "lavere poeng enn de valgte"
+    },
+    {
+      "id": "GL-133823",
+      "navn": "Wraps med bakte grønnsaker og laks, frisk salat og curry- og mangodressing",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "tortilla"
+      ],
+      "rettstyper": [
+        "gryte",
+        "wrap"
+      ],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133823/wraps-med-bakte-gronnsaker-og-laks-frisk-salat-og-curry-og-mangodressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/f3bbfe33-693c-4aa0-9c72-7b35b2597d28.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 707.0,
+        "protein": 35.95,
+        "karbohydrater": 54.98
+      },
+      "allergener": [
+        "Fisk",
+        "Sulfitt",
+        "Egg",
+        "Sennep",
+        "Hvete",
+        "Gluten"
+      ],
+      "hvorfor_ikke_valgt": "maks én laksrett (allerede valgt: Laks med ovnsbakte poteter og blomkål, urteyoghurt og løksalat med persille)"
+    }
+  ],
+  "forkastet": [
+    {
+      "id": "GL-133829",
+      "navn": "Pizza Margherita med ruccola",
+      "hovedprotein": "vegetar",
+      "tilbehor": [],
+      "rettstyper": [
+        "pizza"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133829/pizza-margherita-med-ruccola",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/37fe753a-f8fd-42cc-818e-338c58ef025c.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 748.0,
+        "protein": 32.52,
+        "karbohydrater": 87.94
+      },
+      "allergener": [
+        "Hvete",
+        "Rug",
+        "Melk",
+        "Laktose",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133929",
+      "navn": "Sprøpanert lysing med koriander-wokkede grønnsaker, ris og swicy kokosdressing",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "wok"
+      ],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133929/spropanert-lysing-med-koriander-wokkede-gronnsaker-ris-og-swicy-kokosdressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/f8c12801-4297-47c9-9603-9a9483c271dc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 735.0,
+        "protein": 27.39,
+        "karbohydrater": 97.32
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Soya",
+        "Sesamfrø"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133843",
+      "navn": "Hvitløkskremet pasta med chevrebakte grønnsaker og spinat",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133843/hvitlokskremet-pasta-med-chevrebakte-gronnsaker-og-spinat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b4b76a61-8db9-4347-ab77-324dc67381ce.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 683.0,
+        "protein": 25.87,
+        "karbohydrater": 79.5
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133882",
+      "navn": "Stekt lyrfilet med ovnsbakte rotgrønnsaker, stekte eplebåter og rødvinssaus",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133882/stekt-lyrfilet-med-ovnsbakte-rotgronnsaker-stekte-eplebater-og-rodvinssaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/32214e79-6c63-4b50-a699-2a1b2c448558.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 427.0,
+        "protein": 29.26,
+        "karbohydrater": 46.63
+      },
+      "allergener": [
+        "Melk",
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133889",
+      "navn": "Fish & chips med ertepuré og revet gulrot",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet",
+        "puré"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133889/fish-chips-med-ertepure-og-revet-gulrot",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5d2a4f9b-91e8-4dc1-a2a0-946f486d30a1.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 736.0,
+        "protein": 24.93,
+        "karbohydrater": 70.67
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133875",
+      "navn": "Stekt laksefilet med couscous, paprika og grønnkål, servert med tyrkisk yoghurt og ruccola",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "couscous"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133875/stekt-laksefilet-med-couscous-paprika-og-gronnkal-servert-med-tyrkisk-yoghurt-og-ruccola",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ce241d90-e2b1-4d6a-bc68-c0328b5f74f8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 636.0,
+        "protein": 37.82,
+        "karbohydrater": 53.19
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer",
+        "ingen bulgur eller couscous"
+      ]
+    },
+    {
+      "id": "GL-133869",
+      "navn": "Pasta og kremet kjøttsaus med smak av steinsopp",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133869/pasta-og-kremet-kjottsaus-med-smak-av-steinsopp",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/e5bf55dc-1ba1-4855-b6d3-1b6682bb2388.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 909.0,
+        "protein": 45.3,
+        "karbohydrater": 84.67
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Valnøtter",
+        "Nøtter",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133784",
+      "navn": "Fiskeboller i karrisaus toppet med reker, servert med kokte poteter og råkost",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133784/fiskeboller-i-karrisaus-toppet-med-reker-servert-med-kokte-poteter-og-rakost",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/82af8971-85ff-4231-9fb9-0fac68c84e32.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 683.0,
+        "protein": 36.54,
+        "karbohydrater": 72.82
+      },
+      "allergener": [
+        "Fisk",
+        "Melk",
+        "Laktose",
+        "Skalldyr"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133812",
+      "navn": "Hjemmelaget pastinakksuppe med persille og krispy ostekrutonger",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "brød",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "suppe"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133812/hjemmelaget-pastinakksuppe-med-persille-og-krispy-ostekrutonger",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/94766376-7de8-4955-a643-24f558c1d8e8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 600.0,
+        "protein": 24.21,
+        "karbohydrater": 72.41
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133860",
+      "navn": "Fiskekaker med sprøstekt bacon, råkostsalat og smørsaus",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133860/fiskekaker-med-sprostekt-bacon-rakostsalat-og-smorsaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ace00e8d-d08e-4743-ad8a-dfe2c78c9d62.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 590.0,
+        "protein": 32.54,
+        "karbohydrater": 55.54
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk",
+        "Laktose",
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133834",
+      "navn": "Gratinert pastaform med kyllingkjøttdeig og paprika",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "grateng"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133834/gratinert-pastaform-med-kyllingkjottdeig-og-paprika",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/a288e91a-a65b-4728-85fd-45fc9f0047c4.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 670.0,
+        "protein": 40.25,
+        "karbohydrater": 79.36
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133831",
+      "navn": "Vegetarlasagne med ruccola- og tomatsalat",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "lasagne"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133831/vegetarlasagne-med-ruccola-og-tomatsalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7899374c-819b-4ade-93ef-522250bcaf95.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 775.0,
+        "protein": 42.09,
+        "karbohydrater": 62.53
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133864",
+      "navn": "Wok med marinerte storfestrimler, sort ris, kinakål og søt sesam- og chilisaus",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "wok"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133864/wok-med-marinerte-storfestrimler-sort-ris-kinakal-og-sot-sesam-og-chilisaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5f979c81-478e-4b80-80f1-da521b0c16bb.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 623.0,
+        "protein": 30.6,
+        "karbohydrater": 67.47
+      },
+      "allergener": [
+        "Sesamfrø",
+        "Fisk",
+        "Soya"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133796",
+      "navn": "Fiskegrateng og råkostsalat med appelsin",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [],
+      "rettstyper": [
+        "grateng"
+      ],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133796/fiskegrateng-og-rakostsalat-med-appelsin",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5d2b57a1-73e4-447e-b8d9-d3da5d75deec.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 525.0,
+        "protein": 30.2,
+        "karbohydrater": 57.7
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133808",
+      "navn": "Sprø fiskeburger med mangosalat, soya- og ingefæraioli og ovnsbakte potetskiver",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet",
+        "brød"
+      ],
+      "rettstyper": [
+        "burger"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133808/spro-fiskeburger-med-mangosalat-soya-og-ingefaeraioli-og-ovnsbakte-potetskiver",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/1edb52a0-a841-4f85-b82d-95bc6dedd919.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 758.0,
+        "protein": 30.87,
+        "karbohydrater": 95.51
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg",
+        "Spelthvete",
+        "Sulfitt",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133849",
+      "navn": "Lune piadinabrød fylt med vegetardeig, friske grønnsaker og urtedressing",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "brød"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133849/lune-piadinabrod-fylt-med-vegetardeig-friske-gronnsaker-og-urtedressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/02bdd090-2c70-440d-91c2-e3b9c4c9e4cf.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 685.0,
+        "protein": 34.2,
+        "karbohydrater": 63.8
+      },
+      "allergener": [
+        "Egg",
+        "Sennep",
+        "Melk",
+        "Laktose",
+        "Soya",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133885",
+      "navn": "Black garlic pølser i piadina med spicy fries, syltede grønnsaker, hoisin og peanøtter",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133885/black-garlic-polser-i-piadina-med-spicy-fries-syltede-gronnsaker-hoisin-og-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/cb3842d2-d877-4b99-952e-355479bb57b9.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 991.0,
+        "protein": 38.49,
+        "karbohydrater": 97.3
+      },
+      "allergener": [
+        "Sulfitt",
+        "Hvete",
+        "Rug",
+        "Soya",
+        "Sesamfrø",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133785",
+      "navn": "Nachos med kyllingkjøttdeig og svarte bønner, tomatsalsa, guacamole og rømme",
+      "hovedprotein": "kylling",
+      "tilbehor": [],
+      "rettstyper": [
+        "taco"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133785/nachos-med-kyllingkjottdeig-og-svarte-bonner-tomatsalsa-guacamole-og-romme",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/4640b77b-0643-4613-88ee-e60b957a83c2.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 762.0,
+        "protein": 44.34,
+        "karbohydrater": 57.95
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133888",
+      "navn": "Fiskekaker med agurk- og eplesalat, ovnsbakte søtpoteter og sennep- og dilldressing",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "søtpotet"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133888/fiskekaker-med-agurk-og-eplesalat-ovnsbakte-sotpoteter-og-sennep-og-dilldressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/1992d5e6-47ad-45d5-b516-4179ae9649cc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 576.0,
+        "protein": 26.22,
+        "karbohydrater": 65.05
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sennep",
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133922",
+      "navn": "Indisk alt-i-ett-gryte med kjøttdeig, ris, lettsyltet rødløk og koriander",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133922/indisk-alt-i-ett-gryte-med-kjottdeig-ris-lettsyltet-rodlok-og-koriander",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/214ab6a3-b0d9-48ba-b92c-a03cb65b78d4.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 704.0,
+        "protein": 37.26,
+        "karbohydrater": 74.06
+      },
+      "allergener": [],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133899",
+      "navn": "Sticky storfedeig med grønn paprika, reddiker og ris",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133899/sticky-storfedeig-med-gronn-paprika-reddiker-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c37febb7-8eac-4dbe-8145-486b31a941d5.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 632.0,
+        "protein": 34.42,
+        "karbohydrater": 62.74
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Sulfitt",
+        "Sesamfrø"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133870",
+      "navn": "Svinefilet med ovnsbakte poteter, smørstekte grønnsaker og sitrussaus",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133870/svinefilet-med-ovnsbakte-poteter-smorstekte-gronnsaker-og-sitrussaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ff99089d-1309-42c7-97f6-51cb2c745b87.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 473.0,
+        "protein": 41.46,
+        "karbohydrater": 35.78
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133872",
+      "navn": "Hjorteskav med potetmos og rørte tyttebær",
+      "hovedprotein": "vilt",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 179.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133872/hjorteskav-med-potetmos-og-rorte-tyttebaer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/1a2b79b1-d800-49a3-8249-7b4b6581a209.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 622.0,
+        "protein": 42.41,
+        "karbohydrater": 54.1
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +179 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133930",
+      "navn": "Ovnsbakt laks med rotgrønnsaker og estragondressing",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133930/ovnsbakt-laks-med-rotgronnsaker-og-estragondressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/96a038a2-33a7-4934-9aad-f919c12663ca.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 561.0,
+        "protein": 34.33,
+        "karbohydrater": 49.4
+      },
+      "allergener": [
+        "Fisk",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133842",
+      "navn": "Kremet kylling- og grønnsaksgryte med smørglaserte småpoteter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133842/kremet-kylling-og-gronnsaksgryte-med-smorglaserte-smapoteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/6f1a759d-e148-4aca-b2dc-b7a1fa2d7f47.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 547.0,
+        "protein": 34.53,
+        "karbohydrater": 35.19
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133850",
+      "navn": "Bakt søtpotet med frijoles refritos, pico de gallo, tortillachips og sprø mais",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "søtpotet",
+        "tortilla"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133850/bakt-sotpotet-med-frijoles-refritos-pico-de-gallo-tortillachips-og-spro-mais",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ed54ecfd-d8b7-416e-b4f0-271cb58e21aa.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 751.0,
+        "protein": 19.96,
+        "karbohydrater": 105.65
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133786",
+      "navn": "Lasagne med ferdiglaget bolognese- og bechamelsaus",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "lasagne",
+        "bolognese"
+      ],
+      "stikkord": [
+        "ferdiglaget",
+        "kjottdeig"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133786/lasagne-med-ferdiglaget-bolognese-og-bechamelsaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/f5869b1f-82ca-42ec-9521-c2477974d378.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 556.0,
+        "protein": 27.78,
+        "karbohydrater": 52.24
+      },
+      "allergener": [
+        "Selleri",
+        "Egg",
+        "Hvete",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133793",
+      "navn": "Sopp Stroganoff med kremet tomatsaus og ovnsbakte poteter",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "potet",
+        "puré"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133793/sopp-stroganoff-med-kremet-tomatsaus-og-ovnsbakte-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/521dbdc3-2f17-4c82-82a3-6c4623f786b4.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 531.0,
+        "protein": 19.01,
+        "karbohydrater": 58.01
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133923",
+      "navn": "Sprøpanert sei med sitronris, ertedipp og glaserte gulrøtter",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133923/spropanert-sei-med-sitronris-ertedipp-og-glaserte-gulrotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/cc6c2b55-cdae-4f48-99fa-a30085c3ec35.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 712.0,
+        "protein": 33.02,
+        "karbohydrater": 96.85
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133863",
+      "navn": "Hvit pizza med villhjortskav, sopp og sprø grønnkål, toppet med rørte tyttebær og lagret ost",
+      "hovedprotein": "vilt",
+      "tilbehor": [],
+      "rettstyper": [
+        "pizza"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133863/hvit-pizza-med-villhjortskav-sopp-og-spro-gronnkal-toppet-med-rorte-tyttebaer-og-lagret-ost",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/4781e95b-dfd2-4209-99f5-85e5616f34fc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 763.0,
+        "protein": 35.72,
+        "karbohydrater": 86.2
+      },
+      "allergener": [
+        "Selleri",
+        "Egg",
+        "Sennep",
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133845",
+      "navn": "Birria tacos - Chilistekte fylte tortillalefser med pulled pork, mozzarella og mangosalsa",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "tortilla",
+        "puré"
+      ],
+      "rettstyper": [
+        "taco"
+      ],
+      "stikkord": [
+        "inneholder_svin"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133845/birria-tacos-chilistekte-fylte-tortillalefser-med-pulled-pork-mozzarella-og-mangosalsa",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/434f88f1-3257-4e46-a3c7-69478a5d5ecd.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 731.0,
+        "protein": 52.14,
+        "karbohydrater": 64.68
+      },
+      "allergener": [
+        "Hvete",
+        "Gluten",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133877",
+      "navn": "Plukkfisk med kokte poteter og sprøstekt bacon",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 129.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133877/plukkfisk-med-kokte-poteter-og-sprostekt-bacon",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b704db72-5c36-41ae-aeba-e6dea28084fa.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 464.0,
+        "protein": 44.83,
+        "karbohydrater": 44.92
+      },
+      "allergener": [
+        "Fisk",
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +129 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133801",
+      "navn": "Salsicciaruller med krydrede poteter, tomatsalsa og eplesalat",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133801/salsicciaruller-med-krydrede-poteter-tomatsalsa-og-eplesalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/71257de1-df10-4090-9058-979fae3ce122.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 643.0,
+        "protein": 29.19,
+        "karbohydrater": 50.56
+      },
+      "allergener": [
+        "Sulfitt",
+        "Egg",
+        "Sennep",
+        "Melk"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering"
+      ]
+    },
+    {
+      "id": "GL-133794",
+      "navn": "Hjemmelaget svineschnitzel med ovnsbakte gulrøtter og potetsalat",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133794/hjemmelaget-svineschnitzel-med-ovnsbakte-gulrotter-og-potetsalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/4ce471bf-dc2d-4a2d-b87a-1b609b054dbe.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 667.0,
+        "protein": 41.13,
+        "karbohydrater": 49.09
+      },
+      "allergener": [
+        "Sulfitt",
+        "Sennep",
+        "Egg",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering"
+      ]
+    },
+    {
+      "id": "GL-133862",
+      "navn": "Okonomiyaki - japanske pannekaker med stekt sopp, mangosalat, edamamebønner og crispy grønnkål",
+      "hovedprotein": "vegetar",
+      "tilbehor": [],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133862/okonomiyaki-japanske-pannekaker-med-stekt-sopp-mangosalat-edamamebonner-og-crispy-gronnkal",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/03144c0e-d691-4ee4-96cb-b77170c3562b.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 460.0,
+        "protein": 18.53,
+        "karbohydrater": 26.65
+      },
+      "allergener": [
+        "Egg",
+        "Hvete",
+        "Soya",
+        "Sesamfrø",
+        "Sulfitt",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133783",
+      "navn": "Cæsarsalat med kylling, bacon og nystekte bagetter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "brød"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133783/caesarsalat-med-kylling-bacon-og-nystekte-bagetter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/f296c061-a38f-4ffc-836a-f540586875b8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 614.0,
+        "protein": 48.99,
+        "karbohydrater": 36.01
+      },
+      "allergener": [
+        "Egg",
+        "Melk",
+        "Fisk",
+        "Sulfitt",
+        "Sennep",
+        "Sesamfrø",
+        "Bygg",
+        "Havre",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133897",
+      "navn": "Bulgogi med vegetardeig i hjertesalat med friske grønnsaker, koriander og ris",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133897/bulgogi-med-vegetardeig-i-hjertesalat-med-friske-gronnsaker-koriander-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9fbf6a62-f2ea-4b81-85eb-fc2142d24e14.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 650.0,
+        "protein": 28.83,
+        "karbohydrater": 73.54
+      },
+      "allergener": [
+        "Sesamfrø",
+        "Soya",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133826",
+      "navn": "Betesalat med sprø grønnkål, egg, fetaost og syltet rødløk",
+      "hovedprotein": "vegetar",
+      "tilbehor": [],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133826/betesalat-med-spro-gronnkal-egg-fetaost-og-syltet-rodlok",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/d9c94e4d-3000-4768-8a95-33997f379b6a.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 598.0,
+        "protein": 23.82,
+        "karbohydrater": 48.67
+      },
+      "allergener": [
+        "Valnøtter",
+        "Nøtter",
+        "Sulfitt",
+        "Hvete",
+        "Gluten",
+        "Egg",
+        "Sennep",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133931",
+      "navn": "Bakt potet med mørbrad, sopp- og løkfyll, syltet rødløk, estragonmajones og Grana Padano",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133931/bakt-potet-med-morbrad-sopp-og-lokfyll-syltet-rodlok-estragonmajones-og-grana-padano",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/3d010dfc-a47f-41ae-9931-3fda747e9cf2.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 657.0,
+        "protein": 34.59,
+        "karbohydrater": 57.2
+      },
+      "allergener": [
+        "Soya",
+        "Sulfitt",
+        "Melk",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133811",
+      "navn": "Sprøpanert seifilet med ovnsbakte gulrøtter, råkostsalat, dill og epleremulade",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133811/spropanert-seifilet-med-ovnsbakte-gulrotter-rakostsalat-dill-og-epleremulade",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c18d6417-21de-4c89-94a1-185d84d9463f.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 538.0,
+        "protein": 24.63,
+        "karbohydrater": 69.76
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133886",
+      "navn": "Misobakt laksefilet med aromasopp, pak choy, reddiker og ris",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133886/misobakt-laksefilet-med-aromasopp-pak-choy-reddiker-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/54c9a509-03ce-4b71-ac42-73b8a93b2fcc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 870.0,
+        "protein": 36.36,
+        "karbohydrater": 61.9
+      },
+      "allergener": [
+        "Fisk",
+        "Sesamfrø",
+        "Sulfitt",
+        "Soya",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133790",
+      "navn": "Thaiwok med kyllingkjøttdeig og soya- og ingefærsaus, koriander og hakkede peanøtter",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133790/thaiwok-med-kyllingkjottdeig-og-soya-og-ingefaersaus-koriander-og-hakkede-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/911dfcaf-3a14-4a0a-bcdf-5dfd4a4c45d0.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 600.0,
+        "protein": 40.76,
+        "karbohydrater": 63.86
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Egg",
+        "Peanøtter"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133913",
+      "navn": "Vegetarcurry med linser, tomater og varme brød",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "brød"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133913/vegetarcurry-med-linser-tomater-og-varme-brod",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/89c31fd6-b749-40ab-9cc2-6ccde7bd3fc8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 446.0,
+        "protein": 17.59,
+        "karbohydrater": 68.56
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133857",
+      "navn": "Fiskegrateng med kokte poteter og råkostsalat med eple, servert med eggesmør",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "grateng"
+      ],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133857/fiskegrateng-med-kokte-poteter-og-rakostsalat-med-eple-servert-med-eggesmor",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/180f4fe1-0369-47f0-8dce-deb76d30b7ec.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 883.0,
+        "protein": 35.73,
+        "karbohydrater": 77.97
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer",
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133798",
+      "navn": "Tabbouleh med couscous, falafler og bakte beter med røkt chili",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "couscous"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133798/tabbouleh-med-couscous-falafler-og-bakte-beter-med-rokt-chili",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9bc8a4f3-ab42-4c0a-bf58-d0a70a3bd127.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 704.0,
+        "protein": 23.91,
+        "karbohydrater": 103.67
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter",
+        "ingen bulgur eller couscous"
+      ]
+    },
+    {
+      "id": "GL-133866",
+      "navn": "Biffsnadder med mørbrad, sopp og grønne bønner, servert med krydrede poteter og chilibearnès",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133866/biffsnadder-med-morbrad-sopp-og-gronne-bonner-servert-med-krydrede-poteter-og-chilibearnes",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/d8ce4bbc-3937-4deb-8a70-d27e1e9f8bcb.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 407.0,
+        "protein": 31.1,
+        "karbohydrater": 39.11
+      },
+      "allergener": [
+        "Sulfitt",
+        "Egg",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133789",
+      "navn": "Kylling Kerala med agurksalsa, karripoteter og koriander",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133789/kylling-kerala-med-agurksalsa-karripoteter-og-koriander",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5acd23bf-2c64-40b7-8e84-8adc076456c8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 497.0,
+        "protein": 42.42,
+        "karbohydrater": 41.8
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133815",
+      "navn": "Butter chickpeas med eple- og koriandersalat, cashewnøtter og mangochutney",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "ris",
+        "brød"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133815/butter-chickpeas-med-eple-og-koriandersalat-cashewnotter-og-mangochutney",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8a3bac9c-7cda-41b7-9b8e-b48cf318dec0.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 890.0,
+        "protein": 26.1,
+        "karbohydrater": 130.11
+      },
+      "allergener": [
+        "Cashewnøtter",
+        "Sesamfrø",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133791",
+      "navn": "Pannestekte fiskekaker med ertepuré og revet gulrot",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet",
+        "puré"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133791/pannestekte-fiskekaker-med-ertepure-og-revet-gulrot",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/192858a6-a5b6-490d-a72a-0c7755e42bf3.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 697.0,
+        "protein": 27.88,
+        "karbohydrater": 53.83
+      },
+      "allergener": [
+        "Melk",
+        "Fisk",
+        "Laktose",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133827",
+      "navn": "Thai-inspirert stirfry med chilistekte egg, pak choy, nudler og bønnespirer",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133827/thai-inspirert-stirfry-med-chilistekte-egg-pak-choy-nudler-og-bonnespirer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ff9755a8-54b3-4a01-ae1e-d0be141e2477.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 614.0,
+        "protein": 22.88,
+        "karbohydrater": 80.56
+      },
+      "allergener": [
+        "Egg",
+        "Hvete",
+        "Soya",
+        "Peanøtter"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133901",
+      "navn": "Kremede miso nudler med edamamebønner, sopp og peanøtter",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133901/kremede-miso-nudler-med-edamamebonner-sopp-og-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/fd681700-8a42-4722-a996-917b9af82053.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 662.0,
+        "protein": 24.01,
+        "karbohydrater": 60.14
+      },
+      "allergener": [
+        "Soya",
+        "Melk",
+        "Egg",
+        "Hvete",
+        "Sesamfrø",
+        "Laktose",
+        "Peanøtter"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133841",
+      "navn": "Lyrfilet i rød currysaus med grønnkål og ris",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133841/lyrfilet-i-rod-currysaus-med-gronnkal-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c490e502-7b56-446b-8359-7a9149a757c9.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 504.0,
+        "protein": 33.07,
+        "karbohydrater": 65.02
+      },
+      "allergener": [
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133839",
+      "navn": "Sopprisotto med bakt squash og paprika, mozarella og trøffelolje",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133839/sopprisotto-med-bakt-squash-og-paprika-mozarella-og-troffelolje",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/a30cf618-ece5-407e-928a-c449ce70f081.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 620.0,
+        "protein": 21.36,
+        "karbohydrater": 67.99
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133856",
+      "navn": "Rice bowl med kvernet storfe, yakinikusaus, hurtigsyltet fennikel og chilimajones",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "bowl"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133856/rice-bowl-med-kvernet-storfe-yakinikusaus-hurtigsyltet-fennikel-og-chilimajones",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/042ea197-e5ad-499a-9253-5b50bde5ea9e.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 838.0,
+        "protein": 37.68,
+        "karbohydrater": 70.51
+      },
+      "allergener": [
+        "Soya",
+        "Peanøtter",
+        "Sulfitt",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133895",
+      "navn": "Kremet tomatsuppe med tacokrydret kyllingkjøttdeig, mais og bønner, servert med egg og varme brød",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "brød",
+        "tortilla",
+        "puré"
+      ],
+      "rettstyper": [
+        "taco",
+        "suppe"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133895/kremet-tomatsuppe-med-tacokrydret-kyllingkjottdeig-mais-og-bonner-servert-med-egg-og-varme-brod",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/925a015d-7265-4c8d-8617-303c316aded8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 727.0,
+        "protein": 43.17,
+        "karbohydrater": 68.48
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Egg",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133795",
+      "navn": "Høstgryte med storfe- og fårekjøttdeig, rotgrønnsaker, rødvinssaus og potetmos",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "potet",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133795/hostgryte-med-storfe-og-farekjottdeig-rotgronnsaker-rodvinssaus-og-potetmos",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7d22fcca-8ef7-466f-9a29-fcfd0eae93a8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 575.0,
+        "protein": 31.58,
+        "karbohydrater": 47.79
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Selleri"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133890",
+      "navn": "Panert lysing med couscous og chilistekte grønnsaker",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "couscous"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133890/panert-lysing-med-couscous-og-chilistekte-gronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9d50e722-1362-4f10-a385-97afa3450658.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 802.0,
+        "protein": 28.48,
+        "karbohydrater": 90.77
+      },
+      "allergener": [
+        "Hvete",
+        "Fisk",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen bulgur eller couscous",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133893",
+      "navn": "Rice bowl med spicy laks, agurk, mango og syltet rødløk, servert med limerømme og koriander",
+      "hovedprotein": "laks",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "bowl"
+      ],
+      "stikkord": [
+        "laksefilet"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133893/rice-bowl-med-spicy-laks-agurk-mango-og-syltet-rodlok-servert-med-limeromme-og-koriander",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/e6c89cfb-82d4-4474-b6df-14c408905ef9.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 725.0,
+        "protein": 35.93,
+        "karbohydrater": 76.42
+      },
+      "allergener": [
+        "Fisk",
+        "Soya",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133879",
+      "navn": "Steinsoppkremet risoni med honningglasserte jordskokker og beter, toppet med fetaost",
+      "hovedprotein": "vegetar",
+      "tilbehor": [],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133879/steinsoppkremet-risoni-med-honningglasserte-jordskokker-og-beter-toppet-med-fetaost",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/9b92d3c4-1f25-4e8d-bb8f-f29631a91c98.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 723.0,
+        "protein": 28.02,
+        "karbohydrater": 104.74
+      },
+      "allergener": [
+        "Hvete",
+        "Gluten",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133898",
+      "navn": "Pastitsio – Gresk ovnsbakt pastaform med kjøttdeig av storfe og får, servert med frisk salat",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "pasta",
+        "puré"
+      ],
+      "rettstyper": [
+        "pasta",
+        "grateng"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133898/pastitsio-gresk-ovnsbakt-pastaform-med-kjottdeig-av-storfe-og-far-servert-med-frisk-salat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/273e6817-557d-413d-869d-ca334a42ec3e.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 751.0,
+        "protein": 48.67,
+        "karbohydrater": 64.17
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer",
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133792",
+      "navn": "Poke bowl med sprø tofu, mango, edamamebønner og chilimajones",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "bowl"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133792/poke-bowl-med-spro-tofu-mango-edamamebonner-og-chilimajones",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/377bad73-12b5-4c98-b0c6-d1926f4785e8.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 740.0,
+        "protein": 32.95,
+        "karbohydrater": 78.03
+      },
+      "allergener": [
+        "Sulfitt",
+        "Soya",
+        "Hvete",
+        "Egg",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133807",
+      "navn": "Indisk vegetargryte med tomatraita, cashewnøtter og ris",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133807/indisk-vegetargryte-med-tomatraita-cashewnotter-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/0faa6e91-faa7-48ce-b26d-bce9e6ed8dff.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 639.0,
+        "protein": 18.59,
+        "karbohydrater": 89.39
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Cashewnøtter"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133825",
+      "navn": "Fiskeboller i karrisaus med poteter og revne gulrøtter med appelsin",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133825/fiskeboller-i-karrisaus-med-poteter-og-revne-gulrotter-med-appelsin",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/c67ca85c-5b5f-495a-bab6-6846ef7133b3.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 640.0,
+        "protein": 29.59,
+        "karbohydrater": 67.1
+      },
+      "allergener": [
+        "Fisk",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133871",
+      "navn": "Sprø tempurasei med agurk- og edamamesalat, ris og soya- og ingefærsaus",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "panert"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133871/spro-tempurasei-med-agurk-og-edamamesalat-ris-og-soya-og-ingefaersaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5a531eb5-f3f2-46a4-a020-ef5a3ff4c0ea.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 714.0,
+        "protein": 31.85,
+        "karbohydrater": 93.92
+      },
+      "allergener": [
+        "Fisk",
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Soya",
+        "Sulfitt",
+        "Egg",
+        "Sennep",
+        "Sesamfrø"
+      ],
+      "hvorfor_forkastet": [
+        "ingen panering",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133915",
+      "navn": "Mørbradbiff med bakte rotgrønnsaker og søtpotetpuré",
+      "hovedprotein": "storfe",
+      "tilbehor": [
+        "søtpotet",
+        "puré",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 129.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133915/morbradbiff-med-bakte-rotgronnsaker-og-sotpotetpure",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/5cde143d-3797-4770-a688-6fc11059aa82.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 415.0,
+        "protein": 41.7,
+        "karbohydrater": 44.57
+      },
+      "allergener": [],
+      "hvorfor_forkastet": [
+        "tillegg +129 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133920",
+      "navn": "Chili con chicken med ris, paprika, svarte bønner og marinert rødløk",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133920/chili-con-chicken-med-ris-paprika-svarte-bonner-og-marinert-rodlok",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/d0cbf105-406b-4e43-b49f-eb1171d162b2.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 716.0,
+        "protein": 42.66,
+        "karbohydrater": 87.15
+      },
+      "allergener": [
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+      ]
+    },
+    {
+      "id": "GL-133883",
+      "navn": "Pannestekt lyrfilet med stekt potet, misosmørsaus og blomkål",
+      "hovedprotein": "annen_fisk",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 129.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133883/pannestekt-lyrfilet-med-stekt-potet-misosmorsaus-og-blomkal",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/6da55567-2c1a-413a-b337-f68d16aa3469.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 423.0,
+        "protein": 34.29,
+        "karbohydrater": 38.27
+      },
+      "allergener": [
+        "Sesamfrø",
+        "Sulfitt",
+        "Melk",
+        "Laktose",
+        "Fisk"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +129 kr for 4 personer",
+        "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+      ]
+    },
+    {
+      "id": "GL-133797",
+      "navn": "Vegetarenchiladas med svarte bønner, koriander og nachochips",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "tortilla",
+        "puré"
+      ],
+      "rettstyper": [
+        "taco"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133797/vegetarenchiladas-med-svarte-bonner-koriander-og-nachochips",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b9109c57-49ae-4667-847d-a3e339ceb97e.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 842.0,
+        "protein": 28.07,
+        "karbohydrater": 100.37
+      },
+      "allergener": [
+        "Hvete",
+        "Gluten",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133852",
+      "navn": "Asiatisk suppe med kylling, pak choy og koriander, servert med rustikke multibrød",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "brød"
+      ],
+      "rettstyper": [
+        "suppe"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 129.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133852/asiatisk-suppe-med-kylling-pak-choy-og-koriander-servert-med-rustikke-multibrod",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/bb8c7f26-d2d2-4d92-9dba-41b1bf080931.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 636.0,
+        "protein": 37.03,
+        "karbohydrater": 63.3
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +129 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133848",
+      "navn": "Lune piadinabrød fylt med yoghurtmarinert kylling, potetfries og frisk kålsalat",
+      "hovedprotein": "kylling",
+      "tilbehor": [
+        "potet",
+        "brød"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 79.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133848/lune-piadinabrod-fylt-med-yoghurtmarinert-kylling-potetfries-og-frisk-kalsalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8ffc7fe9-73cb-409a-82c3-ee27a891e570.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 641.0,
+        "protein": 42.59,
+        "karbohydrater": 80.11
+      },
+      "allergener": [
+        "Hvete",
+        "Rug",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "tillegg +79 kr for 4 personer"
+      ]
+    },
+    {
+      "id": "GL-133909",
+      "navn": "Glutenfri hvitløkskremet pasta med chevrebakte grønnsaker og spinat",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133909/glutenfri-hvitlokskremet-pasta-med-chevrebakte-gronnsaker-og-spinat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/dabd5166-c319-4d4f-9f0f-b6a0e9a5b1b6.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 683.0,
+        "protein": 17.37,
+        "karbohydrater": 88.5
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133918",
+      "navn": "Spicy kålwok med eggnudler, sprøstekt tofu og peanøtter",
+      "hovedprotein": "vegetar",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133918/spicy-kalwok-med-eggnudler-sprostekt-tofu-og-peanotter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/180f804c-d863-4bf0-a073-c18faca9fb18.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 650.0,
+        "protein": 36.72,
+        "karbohydrater": 64.76
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Egg",
+        "Hvete",
+        "Peanøtter"
+      ],
+      "hvorfor_forkastet": [
+        "ingen vegetarretter"
+      ]
+    },
+    {
+      "id": "GL-133904",
+      "navn": "Krydret sellerisuppe med sprø spekeskinke, eple og lune multibrød",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "brød",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [
+        "suppe"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133904/krydret-sellerisuppe-med-spro-spekeskinke-eple-og-lune-multibrod",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/a5bf5823-8b3e-48fd-b9ff-fd1b001f17b1.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 528.0,
+        "protein": 19.24,
+        "karbohydrater": 79.4
+      },
+      "allergener": [
+        "Selleri",
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Rug"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133894",
+      "navn": "Linguine og sprøstekt pepperoni med spansk tomatsaus, ruccola og pinjekjerner",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133894/linguine-og-sprostekt-pepperoni-med-spansk-tomatsaus-ruccola-og-pinjekjerner",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/23620fb2-f2a4-4411-bf74-391588fe2812.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 628.0,
+        "protein": 28.63,
+        "karbohydrater": 79.01
+      },
+      "allergener": [
+        "Egg",
+        "Melk",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133847",
+      "navn": "Kinesisk-inspirert spicy karamellisert mørkokt svinebog med ris og smashet agurk",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133847/kinesisk-inspirert-spicy-karamellisert-morkokt-svinebog-med-ris-og-smashet-agurk",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/40eb5289-65e2-4ea4-ba5f-b33fdb2bdaba.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 622.0,
+        "protein": 40.62,
+        "karbohydrater": 73.2
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Sesamfrø"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133837",
+      "navn": "Kremet selleririsotto med svinefilet og bakte rotgrønnsaker",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133837/kremet-selleririsotto-med-svinefilet-og-bakte-rotgronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/0371b683-4be9-4c3d-bf18-fbc98da609ad.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 586.0,
+        "protein": 43.93,
+        "karbohydrater": 72.93
+      },
+      "allergener": [
+        "Selleri",
+        "Melk"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133853",
+      "navn": "Salsicciaburger med tomatkompott og ruccola, servert med potetbåter og aioli",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "brød"
+      ],
+      "rettstyper": [
+        "burger"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133853/salsicciaburger-med-tomatkompott-og-ruccola-servert-med-potetbater-og-aioli",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2714513a-3990-4f80-a39c-b434b8419f9f.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 861.0,
+        "protein": 34.85,
+        "karbohydrater": 69.91
+      },
+      "allergener": [
+        "Sulfitt",
+        "Egg",
+        "Hvete",
+        "Spelthvete",
+        "Melk",
+        "Laktose",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133874",
+      "navn": "Pasta alla Norcina - Kremet salsicciapasta med aromasopp og trøffelolje",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133874/pasta-alla-norcina-kremet-salsicciapasta-med-aromasopp-og-troffelolje",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/d336289c-dd44-45bd-9b3a-df2831637257.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 824.0,
+        "protein": 44.49,
+        "karbohydrater": 81.88
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt",
+        "Hvete",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133851",
+      "navn": "Pizza Diavola med mozzarella, pepperoni, rødløk og chili, servert med ruccola",
+      "hovedprotein": "svin",
+      "tilbehor": [],
+      "rettstyper": [
+        "pizza"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133851/pizza-diavola-med-mozzarella-pepperoni-rodlok-og-chili-servert-med-ruccola",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7b97084f-dc9d-4707-be2d-80c2fa888e0b.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 868.0,
+        "protein": 41.48,
+        "karbohydrater": 88.72
+      },
+      "allergener": [
+        "Hvete",
+        "Rug",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133927",
+      "navn": "Swicy grønnsaker med salsicciadeig og mynteyoghurt med ristede sesamfrø",
+      "hovedprotein": "svin",
+      "tilbehor": [],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133927/swicy-gronnsaker-med-salsicciadeig-og-mynteyoghurt-med-ristede-sesamfro",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b975ebea-0fcb-4d95-8e4b-ecaee43732dc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 522.0,
+        "protein": 35.43,
+        "karbohydrater": 30.2
+      },
+      "allergener": [
+        "Soya",
+        "Melk",
+        "Laktose",
+        "Sesamfrø"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133818",
+      "navn": "Meksikansk bowl med pulled pork, bønner og guacamole",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [
+        "bowl"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133818/meksikansk-bowl-med-pulled-pork-bonner-og-guacamole",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b4962cb2-d8fc-44b9-8db0-7d9ff9a67053.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 697.0,
+        "protein": 44.91,
+        "karbohydrater": 73.85
+      },
+      "allergener": [
+        "Selleri",
+        "Egg",
+        "Sennep",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133813",
+      "navn": "Ravioli med ricotta i pesto med bacon, brokkoli og tomatsalat",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133813/ravioli-med-ricotta-i-pesto-med-bacon-brokkoli-og-tomatsalat",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7f918e76-1fab-4926-8c75-ca7d32e90d23.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 551.0,
+        "protein": 26.28,
+        "karbohydrater": 46.89
+      },
+      "allergener": [
+        "Egg",
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133876",
+      "navn": "Svinebiff i peppersaus med potetmos og honningglaserte grønnsaker",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133876/svinebiff-i-peppersaus-med-potetmos-og-honningglaserte-gronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/3beb210b-088a-4e85-a8c1-9371c524c5f5.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 626.0,
+        "protein": 43.05,
+        "karbohydrater": 51.41
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sennep"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133854",
+      "navn": "Dillkjøtt av mørkokt svinebog servert med grønne erter, kokte gulrøtter og poteter",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133854/dillkjott-av-morkokt-svinebog-servert-med-gronne-erter-kokte-gulrotter-og-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/e2c43412-bf98-4b08-8cab-0e97b15b477a.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 575.0,
+        "protein": 39.37,
+        "karbohydrater": 50.31
+      },
+      "allergener": [
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133800",
+      "navn": "Mager svinekam og pasta med mild grønnsakssaus",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133800/mager-svinekam-og-pasta-med-mild-gronnsakssaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/92a4d301-cd20-4f49-b4cf-18917950c741.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 707.0,
+        "protein": 51.56,
+        "karbohydrater": 78.46
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk",
+        "Laktose",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133867",
+      "navn": "Mørkokt svinebog i soppsjy med stekt brokkoli og rødkål, servert med kokte poteter",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133867/morkokt-svinebog-i-soppsjy-med-stekt-brokkoli-og-rodkal-servert-med-kokte-poteter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/bc2eca78-7561-47b1-b9b2-b42cea156cee.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 488.0,
+        "protein": 38.56,
+        "karbohydrater": 34.26
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133806",
+      "navn": "Sitrusstekt svinefilet med karamellisert rødløk, brokkoli og bearnéssaus",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133806/sitrusstekt-svinefilet-med-karamellisert-rodlok-brokkoli-og-bearnessaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/cb883814-43cd-4db8-9722-c0a9bc55e3df.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 569.0,
+        "protein": 45.82,
+        "karbohydrater": 64.76
+      },
+      "allergener": [
+        "Sulfitt",
+        "Egg",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133788",
+      "navn": "Svinekam med ovnsbakte småpoteter, cherrytomater, spinat og bearnéssaus",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133788/svinekam-med-ovnsbakte-smapoteter-cherrytomater-spinat-og-bearnessaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/4ea3ab67-9fd6-4001-9a5f-25f5e32b11c5.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 503.0,
+        "protein": 38.26,
+        "karbohydrater": 29.57
+      },
+      "allergener": [
+        "Sulfitt",
+        "Egg",
+        "Melk",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133925",
+      "navn": "Svinefilet med rosmarinpoteter, rødvinssaus og gresskar på 3 måter",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133925/svinefilet-med-rosmarinpoteter-rodvinssaus-og-gresskar-pa-3-mater",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/4dcecce5-9eb7-42f8-a3f4-f63baa0f8961.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 544.0,
+        "protein": 42.36,
+        "karbohydrater": 58.36
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133820",
+      "navn": "Teriyakiglasert svinekam med frisk appelsinsalat og ris",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133820/teriyakiglasert-svinekam-med-frisk-appelsinsalat-og-ris",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/6124e2a7-cf1b-4e08-bf26-38c7f59e754c.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 582.0,
+        "protein": 41.15,
+        "karbohydrater": 68.31
+      },
+      "allergener": [
+        "Soya",
+        "Sesamfrø",
+        "Hvete"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133896",
+      "navn": "Pannestekt svinekam og eggnudler med ponzudressing og wokede grønnsaker",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "nudler"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133896/pannestekt-svinekam-og-eggnudler-med-ponzudressing-og-wokede-gronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8d725bc5-28ec-4c62-a953-c9bb4bfd95da.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 538.0,
+        "protein": 42.75,
+        "karbohydrater": 55.98
+      },
+      "allergener": [
+        "Soya",
+        "Hvete",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133855",
+      "navn": "Honningglasert svinebiff med hasselback-gulrøtter, pak choy og appelsinaioli",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133855/honningglasert-svinebiff-med-hasselback-gulrotter-pak-choy-og-appelsinaioli",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/8f942c71-21c2-4b4d-8a90-cd51f91c2ac7.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 736.0,
+        "protein": 45.56,
+        "karbohydrater": 73.17
+      },
+      "allergener": [
+        "Melk",
+        "Sennep",
+        "Soya",
+        "Sulfitt",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133799",
+      "navn": "Pasta carbonara med bacon og grønne erter",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133799/pasta-carbonara-med-bacon-og-gronne-erter",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/2995dfce-7958-4aac-baa3-9eeddf5a5ffc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 767.0,
+        "protein": 41.76,
+        "karbohydrater": 82.49
+      },
+      "allergener": [
+        "Hvete",
+        "Melk",
+        "Laktose",
+        "Egg",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133833",
+      "navn": "Mager svinekam med bakt blomkål og grønnkål, sjysaus og rørte tyttebær",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133833/mager-svinekam-med-bakt-blomkal-og-gronnkal-sjysaus-og-rorte-tyttebaer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/bce09b30-e683-44b9-a292-b253adb39850.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 567.0,
+        "protein": 40.61,
+        "karbohydrater": 53.42
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Soya"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133819",
+      "navn": "Svinefilet med sellerirotpuré, eple, grønnkål og peppersaus",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "puré",
+        "rotgrønnsaker"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133819/svinefilet-med-sellerirotpure-eple-gronnkal-og-peppersaus",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/cb30df82-281d-4f58-b233-4900eee1e4cc.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 456.0,
+        "protein": 43.08,
+        "karbohydrater": 39.03
+      },
+      "allergener": [
+        "Selleri",
+        "Melk",
+        "Sennep",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133891",
+      "navn": "Svinefilet med kremet tandoori-saus, ris og stekte grønnsaker",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133891/svinefilet-med-kremet-tandoori-saus-ris-og-stekte-gronnsaker",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/ea692855-b2b3-4ff7-9e6d-5e1325c86e46.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 573.0,
+        "protein": 48.15,
+        "karbohydrater": 61.53
+      },
+      "allergener": [
+        "Soya",
+        "Cashewnøtter"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133873",
+      "navn": "Pizza Bianca med honningglasert løk, chevre og grønnkål, toppet med spekeskinke og pære",
+      "hovedprotein": "svin",
+      "tilbehor": [],
+      "rettstyper": [
+        "pizza"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133873/pizza-bianca-med-honningglasert-lok-chevre-og-gronnkal-toppet-med-spekeskinke-og-paere",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/7bb960ed-27a9-4d3f-b815-79a49692bd42.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 808.0,
+        "protein": 27.18,
+        "karbohydrater": 86.27
+      },
+      "allergener": [
+        "Hvete",
+        "Rug",
+        "Melk",
+        "Laktose",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133902",
+      "navn": "Black garlic pølser og spicy fries med yamitsuki kålsalat og five spice dressing",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133902/black-garlic-polser-og-spicy-fries-med-yamitsuki-kalsalat-og-five-spice-dressing",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/36f64e99-e81e-4e4f-ae10-4b32bd504228.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 709.0,
+        "protein": 30.31,
+        "karbohydrater": 38.55
+      },
+      "allergener": [
+        "Egg",
+        "Melk",
+        "Laktose",
+        "Sesamfrø",
+        "Sulfitt"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133910",
+      "navn": "Kremet salsicciagryte med varme brød",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "brød",
+        "puré"
+      ],
+      "rettstyper": [
+        "gryte"
+      ],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133910/kremet-salsicciagryte-med-varme-brod",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/b6a86533-f16b-4296-9f30-2f937024825d.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 619.0,
+        "protein": 32.26,
+        "karbohydrater": 68.95
+      },
+      "allergener": [
+        "Sennep",
+        "Melk",
+        "Laktose",
+        "Hvete",
+        "Rug",
+        "Egg"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133838",
+      "navn": "Stekt svinekam med ris, pak choy og brunet soyasmør med granateple",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "ris"
+      ],
+      "rettstyper": [],
+      "stikkord": [],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133838/stekt-svinekam-med-ris-pak-choy-og-brunet-soyasmor-med-granateple",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/0db56326-5a8e-4da1-a9aa-d2580e856ece.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 648.0,
+        "protein": 41.59,
+        "karbohydrater": 59.91
+      },
+      "allergener": [
+        "Sulfitt",
+        "Melk",
+        "Soya"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133858",
+      "navn": "Salsicciakarbonader med potetpuré, løksjy, grønne erter og rørte tyttebær",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "potet",
+        "puré"
+      ],
+      "rettstyper": [
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133858/salsicciakarbonader-med-potetpure-loksjy-gronne-erter-og-rorte-tyttebaer",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/e1af9f8b-21eb-4fc1-befe-e90a10922e9b.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 648.0,
+        "protein": 37.46,
+        "karbohydrater": 61.58
+      },
+      "allergener": [
+        "Melk",
+        "Hvete",
+        "Laktose"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    },
+    {
+      "id": "GL-133868",
+      "navn": "Salsicciakjøttboller i tomat- og paprikasaus med pasta, ruccola og Grana Padano",
+      "hovedprotein": "svin",
+      "tilbehor": [
+        "pasta"
+      ],
+      "rettstyper": [
+        "pasta",
+        "karbonader"
+      ],
+      "stikkord": [
+        "kjottdeig"
+      ],
+      "tillegg_kr": 0.0,
+      "lenke": "https://www.godtlevert.no/oppskrift/133868/salsicciakjottboller-i-tomat-og-paprikasaus-med-pasta-ruccola-og-grana-padano",
+      "annonselenke": false,
+      "bilde": "https://pimimages.azureedge.net/images/largeResized/82f9262f-15da-466d-871f-65c2c1aa4b92.jpg",
+      "poeng": 0.0,
+      "naering": {
+        "kcal": 713.0,
+        "protein": 42.42,
+        "karbohydrater": 83.08
+      },
+      "allergener": [
+        "Hvete",
+        "Egg",
+        "Melk"
+      ],
+      "hvorfor_forkastet": [
+        "svin droppes når det finnes gode storfe-retter (8 alternativer finnes)"
+      ]
+    }
+  ],
+  "advarsler": [],
+  "info": {},
+  "opplysning_annonselenker": null
+}

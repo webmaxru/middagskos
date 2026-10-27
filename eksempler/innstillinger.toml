@@ -1,0 +1,10 @@
+# Middagskos – innstillinger (valgfritt), brukes med --innstillinger eksempler/innstillinger.toml
+#
+# Partnerlenker (annonselenker) per leverandør. Tomme som standard.
+# Malen må inneholde {url}, som erstattes med den URL-kodede lenken til retten.
+# Lenker som går via en mal, merkes alltid «annonselenke» i utdata.
+
+[partnerlenker]
+godtlevert = ""
+hellofresh = ""
+# Eksempel (fiktivt): godtlevert = "https://sporing.example/klikk?kampanje=123&url={url}"

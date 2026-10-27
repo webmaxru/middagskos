@@ -1,0 +1,61 @@
+Middagskos – HelloFresh, uke 45 (2.–8. november 2026)
+Modus: med KI · 4 personer
+
+UKENS VALG
+1. Hvitløk- og chilistekte reker i spaghetti
+   reker · pasta · uten tillegg
+   Hvorfor valgt: reserve 3 for kravet «en rett med laksefilet» (protein: reker), fordi ingen godkjent rett oppfylte kravet denne uken; KI: 74% sannsynlig at den passer ønskene (+7.4)
+   Merk: ingredienser ikke publisert ennå – klassifisert ut fra navnet
+   https://www.hellofresh.no/recipes/hvitlok-og-chilistekte-reker-i-spaghetti-6a9673a19b32319c6918319e
+2. Gresk hakkebiff
+   storfe · potet · uten tillegg
+   Hvorfor valgt: KI: 82% sannsynlig at den passer ønskene (+8.2)
+   Merk: ingredienser ikke publisert ennå – klassifisert ut fra navnet
+   https://www.hellofresh.no/recipes/gresk-hakkebiff-6a96739471b095d5fbaf20f0
+3. Frikadeller og potetsalat
+   storfe · potet · uten tillegg
+   Hvorfor valgt: KI: 77% sannsynlig at den passer ønskene (+7.7)
+   Merk: ingredienser ikke publisert ennå – klassifisert ut fra navnet; dyreslag i kjøttdeigen er ikke oppgitt
+   https://www.hellofresh.no/recipes/frikadeller-og-potetsalat-6a95a2199b32319c69181818
+4. BBQ-marinert 'Pulled Chicken'-burger
+   kylling/fjærfe · rotgrønnsaker · uten tillegg
+   Hvorfor valgt: KI: 66% sannsynlig at den passer ønskene (+6.6)
+   Merk: ingredienser ikke publisert ennå – klassifisert ut fra navnet
+   https://www.hellofresh.no/recipes/bbq-marinert-pulled-chicken-burger-6a95a1ea56a4cfbb9637a5fc
+5. Honning- og rød karrikylling
+   kylling/fjærfe · ris · uten tillegg
+   Hvorfor valgt: KI: 66% sannsynlig at den passer ønskene (+6.6)
+   Merk: ingredienser ikke publisert ennå – klassifisert ut fra navnet
+   https://www.hellofresh.no/recipes/honning-og-rod-karrikylling-6a9673909b32319c69183094
+
+ADVARSLER
+- Kravet «en rett med laksefilet» kunne ikke oppfylles direkte – brukte reserve: Hvitløk- og chilistekte reker i spaghetti.
+
+GODKJENT, MEN IKKE VALGT (beste først)
+- Kjøttboller i cajunkrydret tomatsaus (6.8 p): lavere poeng enn de valgte
+- Cape Malay Chicken Curry (6.5 p): lavere poeng enn de valgte
+- Kjøttboller i mild karrisaus (6.5 p): lavere poeng enn de valgte
+- [UMAMI] Miso- og satay-kylling (6.5 p): lavere poeng enn de valgte
+- Thai chicken-taco (6.0 p): lavere poeng enn de valgte
+- Asiatisk kyllingbowl (5.6 p): lavere poeng enn de valgte
+- Amerikansk Sloppy Joe (5.3 p): lavere poeng enn de valgte
+- Fajitabowl med reker (5.2 p): lavere poeng enn de valgte
+
+FORKASTET (39 retter, viser 15)
+- 'Pad Horapa' med kjøttdeig: kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)
+- Afrikansk-krydret peanøtt- og linsegryte: ingen vegetarretter; ingen bulgur eller couscous
+- Blomkålsuppe: svin droppes når det finnes gode storfe-retter (5 alternativer finnes)
+- Geitost-toppet pasta: ingen vegetarretter
+- Ghanesisk svart bønnestuing: ingen vegetarretter
+- Halloumi- og cherrytomatpasta: ingen vegetarretter
+- Hjemmelagde fiskekaker med hvit saus: ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)
+- Indiskinspirerte blomkålfritters: ingen vegetarretter
+- Kjapp bacon-tortelloni: svin droppes når det finnes gode storfe-retter (5 alternativer finnes)
+- Kjøttdeig og nudler i hoisin- og søt chilisaus: kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)
+- Kokospanert sei og ingefærris: ingen panering; ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)
+- Kokt hyse og sandefjordsmør: ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)
+- Kremet kikertkarri: ingen vegetarretter
+- Kremet kokoskarri med kjøttdeig og basmatiris: kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)
+- Kremet søtpotetdahl: ingen vegetarretter
+
+KI: jev-1.14.0, 23 retter vurdert, 1946 input-tokens, ca. 0.00008 USD

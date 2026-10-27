@@ -1,0 +1,53 @@
+Middagskos – Godtlevert, uke 45 (2.–8. november 2026)
+Modus: med KI · 4 personer
+
+UKENS VALG
+1. Laks med ovnsbakte poteter og blomkål, urteyoghurt og løksalat med persille
+   laks · potet · uten tillegg
+   Hvorfor valgt: oppfyller kravet «en rett med laksefilet»; KI: 88% sannsynlig at den passer ønskene (+8.8)
+   https://www.godtlevert.no/oppskrift/133928/laks-med-ovnsbakte-poteter-og-blomkal-urteyoghurt-og-loksalat-med-persille
+2. Kremet pasta linguine med biffstrimler og karamellisert paprika
+   storfe · pasta · uten tillegg
+   Hvorfor valgt: oppfyller kravet «én pasta hver uke»; KI: 88% sannsynlig at den passer ønskene (+8.8)
+   https://www.godtlevert.no/oppskrift/133880/kremet-pasta-linguine-med-biffstrimler-og-karamellisert-paprika
+3. Kyllingbryst med knuste poteter, sitronsjy, bakt rødbete og jordskokk
+   kylling/fjærfe · potet · uten tillegg
+   Hvorfor valgt: KI: 79% sannsynlig at den passer ønskene (+7.9)
+   https://www.godtlevert.no/oppskrift/133846/kyllingbryst-med-knuste-poteter-sitronsjy-bakt-rodbete-og-jordskokk
+4. Kremet biffgryte med sopp, grønnsaker og jasminris
+   storfe · ris · uten tillegg
+   Hvorfor valgt: KI: 86% sannsynlig at den passer ønskene (+8.6)
+   https://www.godtlevert.no/oppskrift/133824/kremet-biffgryte-med-sopp-gronnsaker-og-jasminris
+5. Eggestekt ris med reker, chili og vårløk og peanøtter
+   reker · ris · uten tillegg
+   Hvorfor valgt: KI: 69% sannsynlig at den passer ønskene (+6.9)
+   https://www.godtlevert.no/oppskrift/133861/eggestekt-ris-med-reker-chili-og-varlok-og-peanotter
+
+GODKJENT, MEN IKKE VALGT (beste først)
+- Hakkebøf med kremet pannesaus, ovnsbakte grønnsaker og kokte poteter (7.9 p): lavere poeng enn de valgte
+- Paprikakremet pasta med kylling og spinat (7.7 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Linguine med kyllingfilet og tomat, hvitløksbakt brokkoli og Grana Padano (7.4 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- One pot pasta Alfredo med kylling og ovnsbakte grønnsaker (7.2 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Pasta i hjemmelaget tomatsaus med sprø gremolata og hvitløksmarinerte reker (7.2 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Pannestekt kyllinglårfilet med kremet purre, ovnsbakte gulrøtter og poteter (7.1 p): lavere poeng enn de valgte
+- Sitronmarinert kyllingfilet med ovnsbakte poteter, grønnkål og rødvinssaus (7.0 p): lavere poeng enn de valgte
+- Grillede kyllinglår og grønnsaker i fløtesaus med ris (6.9 p): lavere poeng enn de valgte
+
+FORKASTET (102 retter, viser 15)
+- Asiatisk suppe med kylling, pak choy og koriander, servert med rustikke multibrød: tillegg +129 kr for 4 personer
+- Bakt potet med mørbrad, sopp- og løkfyll, syltet rødløk, estragonmajones og Grana Padano: tillegg +79 kr for 4 personer
+- Bakt søtpotet med frijoles refritos, pico de gallo, tortillachips og sprø mais: ingen vegetarretter
+- Betesalat med sprø grønnkål, egg, fetaost og syltet rødløk: ingen vegetarretter
+- Biffsnadder med mørbrad, sopp og grønne bønner, servert med krydrede poteter og chilibearnès: tillegg +79 kr for 4 personer
+- Birria tacos - Chilistekte fylte tortillalefser med pulled pork, mozzarella og mangosalsa: tillegg +79 kr for 4 personer
+- Black garlic pølser i piadina med spicy fries, syltede grønnsaker, hoisin og peanøtter: tillegg +79 kr for 4 personer
+- Black garlic pølser og spicy fries med yamitsuki kålsalat og five spice dressing: svin droppes når det finnes gode storfe-retter (8 alternativer finnes)
+- Bulgogi med vegetardeig i hjertesalat med friske grønnsaker, koriander og ris: ingen vegetarretter
+- Butter chickpeas med eple- og koriandersalat, cashewnøtter og mangochutney: ingen vegetarretter
+- Chili con chicken med ris, paprika, svarte bønner og marinert rødløk: kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)
+- Cæsarsalat med kylling, bacon og nystekte bagetter: tillegg +79 kr for 4 personer
+- Dillkjøtt av mørkokt svinebog servert med grønne erter, kokte gulrøtter og poteter: svin droppes når det finnes gode storfe-retter (8 alternativer finnes)
+- Fish & chips med ertepuré og revet gulrot: ingen panering; ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)
+- Fiskeboller i karrisaus med poteter og revne gulrøtter med appelsin: ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)
+
+KI: jev-1.14.0, 78 retter vurdert, 5488 input-tokens, ca. 0.00023 USD

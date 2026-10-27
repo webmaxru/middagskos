@@ -1,0 +1,53 @@
+Middagskos – Godtlevert, uke 45 (2.–8. november 2026)
+Modus: med KI · 4 personer
+
+UKENS VALG
+1. Laks med ovnsbakte poteter og blomkål, urteyoghurt og løksalat med persille
+   laks · potet · uten tillegg
+   Hvorfor valgt: KI: 88% sannsynlig at den passer ønskene (+8.8)
+   https://www.godtlevert.no/oppskrift/133928/laks-med-ovnsbakte-poteter-og-blomkal-urteyoghurt-og-loksalat-med-persille
+2. Kremet pasta linguine med biffstrimler og karamellisert paprika
+   storfe · pasta · uten tillegg
+   Hvorfor valgt: KI: 87% sannsynlig at den passer ønskene (+8.7)
+   https://www.godtlevert.no/oppskrift/133880/kremet-pasta-linguine-med-biffstrimler-og-karamellisert-paprika
+3. Kyllingbryst med knuste poteter, sitronsjy, bakt rødbete og jordskokk
+   kylling/fjærfe · potet · uten tillegg
+   Hvorfor valgt: KI: 78% sannsynlig at den passer ønskene (+7.8)
+   https://www.godtlevert.no/oppskrift/133846/kyllingbryst-med-knuste-poteter-sitronsjy-bakt-rodbete-og-jordskokk
+4. Kremet biffgryte med sopp, grønnsaker og jasminris
+   storfe · ris · uten tillegg
+   Hvorfor valgt: KI: 86% sannsynlig at den passer ønskene (+8.6)
+   https://www.godtlevert.no/oppskrift/133824/kremet-biffgryte-med-sopp-gronnsaker-og-jasminris
+5. Eggestekt ris med reker, chili og vårløk og peanøtter
+   reker · ris · uten tillegg
+   Hvorfor valgt: KI: 70% sannsynlig at den passer ønskene (+7)
+   https://www.godtlevert.no/oppskrift/133861/eggestekt-ris-med-reker-chili-og-varlok-og-peanotter
+
+GODKJENT, MEN IKKE VALGT (beste først)
+- Hakkebøf med kremet pannesaus, ovnsbakte grønnsaker og kokte poteter (7.9 p): lavere poeng enn de valgte
+- Paprikakremet pasta med kylling og spinat (7.5 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Grillede kyllinglår og grønnsaker i fløtesaus med ris (7.3 p): lavere poeng enn de valgte
+- One pot pasta Alfredo med kylling og ovnsbakte grønnsaker (7.3 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Sitronmarinert kyllingfilet med ovnsbakte poteter, grønnkål og rødvinssaus (7.3 p): lavere poeng enn de valgte
+- Pasta og kremet kjøttsaus med smak av steinsopp (7.2 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Linguine med kyllingfilet og tomat, hvitløksbakt brokkoli og Grana Padano (7.1 p): maks én pasta (allerede valgt: Kremet pasta linguine med biffstrimler og karamellisert paprika)
+- Pannestekt kyllinglårfilet med kremet purre, ovnsbakte gulrøtter og poteter (7.1 p): lavere poeng enn de valgte
+
+FORKASTET (24 retter, viser 15)
+- Asiatisk suppe med kylling, pak choy og koriander, servert med rustikke multibrød: tillegg +129 kr for 4 personer
+- Bakt potet med mørbrad, sopp- og løkfyll, syltet rødløk, estragonmajones og Grana Padano: tillegg +79 kr for 4 personer
+- Biffsnadder med mørbrad, sopp og grønne bønner, servert med krydrede poteter og chilibearnès: tillegg +79 kr for 4 personer
+- Birria tacos - Chilistekte fylte tortillalefser med pulled pork, mozzarella og mangosalsa: tillegg +79 kr for 4 personer
+- Black garlic pølser i piadina med spicy fries, syltede grønnsaker, hoisin og peanøtter: tillegg +79 kr for 4 personer
+- Cæsarsalat med kylling, bacon og nystekte bagetter: tillegg +79 kr for 4 personer
+- Fiskegrateng med kokte poteter og råkostsalat med eple, servert med eggesmør: tillegg +79 kr for 4 personer
+- Hjorteskav med potetmos og rørte tyttebær: tillegg +179 kr for 4 personer
+- Hvit pizza med villhjortskav, sopp og sprø grønnkål, toppet med rørte tyttebær og lagret ost: tillegg +79 kr for 4 personer
+- Kylling Kerala med agurksalsa, karripoteter og koriander: tillegg +79 kr for 4 personer
+- Lasagne med ferdiglaget bolognese- og bechamelsaus: tillegg +79 kr for 4 personer
+- Lune piadinabrød fylt med yoghurtmarinert kylling, potetfries og frisk kålsalat: tillegg +79 kr for 4 personer
+- Lyrfilet i rød currysaus med grønnkål og ris: tillegg +79 kr for 4 personer
+- Misobakt laksefilet med aromasopp, pak choy, reddiker og ris: tillegg +79 kr for 4 personer
+- Mørbradbiff med bakte rotgrønnsaker og søtpotetpuré: tillegg +129 kr for 4 personer
+
+KI: jev-1.14.0, 126 retter vurdert, 8424 input-tokens, ca. 0.00035 USD
