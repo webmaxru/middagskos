@@ -1,0 +1,44 @@
+# Deployer frontend til Azure Static Web Apps (Free).
+#
+# Krever (se docs/AZURE.md):
+#   secrets: AZURE_STATIC_WEB_APPS_API_TOKEN  (az staticwebapp secrets list …)
+#   vars:    MIDDAGSKOS_API_URL               (f.eks. https://<funksjonsapp>.azurewebsites.net/api)
+name: Deploy nettside
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: produksjon
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skriv API-adressen inn i config.js
+        env:
+          API_URL: ${{ vars.MIDDAGSKOS_API_URL }}
+        run: |
+          test -n "$API_URL" || { echo "::error::Sett repo-variabelen MIDDAGSKOS_API_URL"; exit 1; }
+          printf 'window.MIDDAGSKOS_API = "%s";\n' "$API_URL" > web/config.js
+
+      - name: Deploy til Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: web
+          api_location: ""
+          skip_app_build: true

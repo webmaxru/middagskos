@@ -1,0 +1,29 @@
+# Manuell oppdatering av ukemenyene. Den VANLIGE ukentlige oppdateringen kjøres av
+# tidsutløseren i funksjonsappen (MIDDAGSKOS_OPPDATER_CRON) – denne arbeidsflyten er bare
+# for å tvinge en oppdatering, f.eks. rett etter første deploy.
+name: Oppdater menyer nå
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  oppdater:
+    runs-on: ubuntu-latest
+    environment: produksjon
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Kall /api/admin/oppdater
+        run: |
+          RG="${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}"; APP="${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}"
+          VERT=$(az functionapp show -g "$RG" -n "$APP" --query defaultHostName -o tsv)
+          NOKKEL=$(az functionapp function keys list -g "$RG" -n "$APP" --function-name admin_oppdater --query default -o tsv)
+          echo "::add-mask::$NOKKEL"
+          curl -fsS -X POST --max-time 230 "https://$VERT/api/admin/oppdater?code=$NOKKEL" | python3 -m json.tool

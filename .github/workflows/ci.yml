@@ -1,0 +1,56 @@
+# CI: tester for kjernen og API-et, Bicep-bygging og sjekk av nettsiden.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: api/requirements*.txt
+
+      - name: Installer avhengigheter
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r api/requirements-dev.txt   # kjernen bruker bare standardbiblioteket + pytest
+
+      - name: Tester for kjernen (middagskos)
+        run: python -m pytest -q tests
+
+      - name: Tester for API-et (api/)
+        run: python -m pytest -q api/tests
+
+  infrastruktur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bygg og lint Bicep (ingen kall mot Azure)
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+          az bicep lint --file infra/main.bicep
+
+  nettside:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntakssjekk
+        run: |
+          node --check web/app.js
+          python3 -m json.tool web/staticwebapp.config.json > /dev/null

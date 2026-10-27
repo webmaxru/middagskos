@@ -1,0 +1,36 @@
+# Ruller ut infrastrukturen (Bicep) manuelt fra GitHub. Første gang anbefales det å kjøre
+# «az deployment group create» lokalt (se docs/AZURE.md). Denne arbeidsflyten krever at
+# tjenestekontoen også har rollen «Role Based Access Control Administrator» på ressursgruppen,
+# fordi malen oppretter rolletildelinger for den administrerte identiteten.
+name: Infrastruktur
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "what-if = vis endringer, create = rull ut"
+        type: choice
+        options: [what-if, create]
+        default: what-if
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  bicep:
+    runs-on: ubuntu-latest
+    environment: produksjon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: az deployment group ${{ inputs.modus }}
+        run: |
+          az deployment group ${{ inputs.modus }} \
+            --resource-group "${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}" \
+            --name "middagskos-${{ github.run_number }}" \
+            --parameters infra/main.bicepparam
