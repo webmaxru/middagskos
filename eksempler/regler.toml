@@ -1,0 +1,121 @@
+# Middagskos – eksempel på regelfil (modus «uten KI»)
+# Dette er de ekte reglene til husholdningen som startet prosjektet.
+# Kopier filen og endre den til deres egne preferanser.
+
+[husholdning]
+porsjoner = 4          # vi bestiller for 4 personer
+antall_retter = 5      # fem middager i uka
+leverandor = "alle"    # «godtlevert», «hellofresh» eller «alle» (det spiller ingen rolle)
+
+[filter]
+maks_tillegg_kr = 0             # ingen retter med pristillegg (for vår porsjonsstørrelse)
+godta_ukjent_tillegg = false    # er tillegget ukjent, forkastes retten
+krev_porsjonsstorrelse = true   # retten må finnes for 4 personer
+
+# ---------------------------------------------------------------- harde filtre
+[[forkast]]
+protein = ["vegetar"]
+grunn = "ingen vegetarretter"
+
+[[forkast]]
+stikkord = ["panert"]
+grunn = "ingen panering"
+
+[[forkast]]
+tilbehor = ["bulgur", "couscous"]
+grunn = "ingen bulgur eller couscous"
+
+[[forkast]]
+protein = ["annen_fisk", "annen_sjomat"]
+grunn = "ingen annen fisk enn laks (torsk/blåskjell er bare reserve, reker er lov)"
+
+[[forkast]]
+stikkord = ["kjottdeig"]
+ikke_rettstype = ["karbonader", "burger", "lasagne", "bolognese"]
+grunn = "kjøttdeig bare i karbonader/kjøttkaker/biffer og burgere (unntak: lasagne og bolognese)"
+
+# Har uka gode storfe-retter, dropper vi svin helt.
+[[forkast_hvis]]
+match = { protein = ["svin"] }
+hvis = { protein = ["storfe"] }
+hvis_minst = 2
+grunn = "svin droppes når det finnes gode storfe-retter"
+
+# ---------------------------------------------------------------- krav
+[[krav]]
+navn = "en rett med laksefilet"
+match = { stikkord = ["laksefilet"] }
+# Uten laksefilet denne uken: torsk, blåskjell eller reker – i den rekkefølgen.
+reserve = [ { protein = ["torsk"] }, { protein = ["blaaskjell"] }, { protein = ["reker"] } ]
+# Torsk og blåskjell er bare lov som erstatning for laks:
+kun_som_reserve = { protein = ["torsk", "blaaskjell"] }
+
+[[krav]]
+navn = "én pasta hver uke"
+match = { rettstype = ["pasta"] }
+
+# ---------------------------------------------------------------- kvoter
+[[maks]]
+navn = "maks én pasta"
+match = { rettstype = ["pasta"] }
+antall = 1
+
+[[maks]]
+navn = "maks én burger"
+match = { rettstype = ["burger"] }
+antall = 1
+
+[[maks]]
+navn = "maks én taco"
+match = { rettstype = ["taco"] }
+antall = 1
+
+[[maks]]
+navn = "maks én svinerett"
+match = { protein = ["svin"] }
+antall = 1
+
+[[maks]]
+navn = "maks én laksrett"
+match = { protein = ["laks"] }
+antall = 1
+
+# ---------------------------------------------------------------- poeng (prioriteringer)
+[[poeng]]
+match = { protein = ["storfe"] }
+poeng = 3
+grunn = "storfe prioriteres"
+
+[[poeng]]
+match = { rettstype = ["pasta"] }
+poeng = 2
+grunn = "pasta er prioritert"
+
+[[poeng]]
+match = { rettstype = ["burger"] }
+poeng = 2
+grunn = "burger er prioritert"
+
+[[poeng]]
+match = { rettstype = ["taco"] }
+poeng = 2
+grunn = "taco er prioritert"
+
+[[poeng]]
+match = { tilbehor = ["potet", "ris", "ratatouille"] }
+poeng = 1
+grunn = "foretrukket tilbehør (potet, ris eller ratatouille)"
+
+[[poeng]]
+match = { protein = ["svin"] }
+poeng = -2
+grunn = "svin bare hvis det mangler bedre alternativer"
+
+[[poeng]]
+match = { protein = ["ukjent"] }
+poeng = -1
+grunn = "usikker klassifisering av protein"
+
+[innstillinger]
+vurdering_vekt = 0.5        # kundevurdering: (snitt − 4,0) × vekt
+samme_protein_straff = 1.0  # trekk per allerede valgt rett med samme protein (gir variasjon)
