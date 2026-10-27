@@ -263,10 +263,14 @@ def oppdater(databasefil: str | Path | None = None, *, leverandorer: list[str] |
                     continue
                 igjen = None if maks_detaljkall is None else max(0, maks_detaljkall - detaljkall)
                 detaljkall += lev.berik(retter, igjen)
-                beregnet = 0
-                for rett in retter:
-                    if tabell is not None and beregn_for_rett(rett, tabell) and rett.naering_kilde == "beregnet":
-                        beregnet += 1
+                for rett in retter:  # f.eks. HelloFresh-retter som nettopp fikk mengder i berik()
+                    if tabell is not None:
+                        beregn_for_rett(rett, tabell)
+                if not beregn_naering:
+                    for rett in retter:  # ukemeny() beregner alltid; fjern det når brukeren ber om det
+                        if rett.naering_kilde == "beregnet":
+                            rett.naering, rett.naering_kilde, rett.naering_dekning = {}, "", None
+                beregnet = sum(1 for r in retter if r.naering_kilde == "beregnet")
                 antall = lagre_uke(db, navn, lev.visningsnavn, str(uke), retter)
                 rapport["uker"].append({"leverandor": navn, "uke": str(uke), "status": "ok", "retter": antall,
                                         "historisk": historisk, "beregnet_naering": beregnet})

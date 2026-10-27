@@ -138,7 +138,11 @@ ALIAS: dict[str, str] = {
     "sopp": "Sjampinjong, champignon, rå",
     "mais": "Mais, norsk, rå",
     "erter": "Erter, grønne, hermetisk, avrent",
-    "kidneybonner": "Svarte bønner, hermetisk",
+    "kidneybonner": "Kidneybønner, røde, hermetisk",
+    "gronne bonner": "Aspargesbønner, rå",
+    "aspargesbonner": "Aspargesbønner, rå",
+    "hvite bonner": "Hvite bønner, store, hermetisk",
+    "naan": "Pitabrød, fint, kjøpt",
     "bonner": "Svarte bønner, hermetisk",
     "kikerter": "Kikerter, kokt",
     "linser": "Linser, røde, tørre",
@@ -292,6 +296,7 @@ PAKKE_GRAM = {  # typiske pakningsstørrelser i matkasser
     "majones": 40, "aioli": 40, "kokoskrem": 200, "hoisin": 40, "chilisaus": 40, "miso": 20,
     "buljong": 10, "grana padano": 40, "grande": 40, "sesamolje": 15, "tyttebaer": 50,
     "kremost": 125, "creme fraiche": 180, "tacokrydder": 25, "krydder": 5, "oregano": 3,
+    "naan": 260,
 }
 
 

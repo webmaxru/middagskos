@@ -58,7 +58,14 @@ class Leverandor:
         return 0
 
     def ukemeny(self, uke: IsoUke) -> Ukemeny:
-        return self.tolk(self.hent_raa(uke), uke)
+        meny = self.tolk(self.hent_raa(uke), uke)
+        # Retter uten næring fra leverandøren får beregnet næring fra ingrediensene
+        # (Matvaretabellen, merket «beregnet»). Leverandørens egne tall røres ikke.
+        from middagskos.matvaretabellen import beregn_for_rett
+
+        for rett in meny.retter:
+            beregn_for_rett(rett)
+        return meny
 
     def bufret(self, uke: IsoUke, navn: str, hent):
         """Les fra bufferen, ellers kall ``hent()`` og lagre svaret."""

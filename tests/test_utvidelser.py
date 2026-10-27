@@ -209,10 +209,14 @@ class TestMatvaretabellen(unittest.TestCase):
                                places=0)
 
     def test_kokkeloren_retter_faar_beregnet_naering(self):
+        # ukemeny() beregner næring automatisk for retter uten leverandørdata.
         retter = meny("kokkeloren").retter
         self.assertTrue(all(r.ingrediens_mengder for r in retter))
-        beregnet = [r for r in retter if beregn_for_rett(r, self.tabell) and r.naering_kilde == "beregnet"]
+        beregnet = [r for r in retter if r.naering_kilde == "beregnet"]
         self.assertGreaterEqual(len(beregnet), 1)
+        for r in beregnet:
+            self.assertTrue(0.6 <= r.naering_dekning <= 1.0)
+            self.assertTrue(200 < r.naering["kcal"] < 1500, (r.navn, r.naering))
 
 
 class TestAdapterdata(unittest.TestCase):

@@ -89,17 +89,20 @@ retter passer reglene, eller foreslå leverandøren som et alternativ for uka.
   fire API-svar fra 27.10.2026).
 
 ### Registrering
-Adapterne ligger i `middagskos/leverandorer/`, men er **ikke** lagt inn i
-`LEVERANDORER` ennå. `velg` med standardvalget «alle» stopper hele kjøringen
-hvis én leverandør feiler, og testen `test_velg_alle_leverandorer_med_samlet_anbefaling`
-forventer akkurat Godtlevert og HelloFresh. Når «alle» hopper over leverandører
-som feiler eller har tom meny, er registreringen tre linjer:
+Alle fire adaptere er registrert i `LEVERANDORER` (`middagskos/leverandorer/__init__.py`) fra
+27.10.2026. `velg`/`meny`/`ki` med «alle» hopper over en leverandør som feiler eller har tom meny
+(med en advarsel på norsk), så en Kokkeløren- eller Oda-feil stopper ikke resten. Menyer med færre
+retter enn ønsket (Kokkeløren 3, Oda 4) gir advarselen «… har bare N retter denne uken – du ønsket 5»,
+og motoren velger det som består reglene.
 
-```python
-from middagskos.leverandorer.kokkeloren import Kokkeloren
-from middagskos.leverandorer.oda import Oda
-LEVERANDORER = {..., "kokkeloren": Kokkeloren, "oda": Oda}
-```
+### Næring og historikk per leverandør (27.10.2026)
+
+| Leverandør | Næring | Allergener | Ingrediensmengder | Historikk i API-et |
+|---|---|---|---|---|
+| Godtlevert | fra leverandør: kcal, protein, fett, karbo, fiber, salt | ja | ja (per porsjonsstørrelse) | fra 2024-W01 (testet også 2023-W40) |
+| HelloFresh | fra leverandør (menysvaret) | når oppskriften er publisert (detaljkall per oppskrift) | ja (detaljkall) | fra 2024-W40 |
+| Kokkeløren | beregnet (Matvaretabellen) | nei | ja (2 og 4 voksne) | fra 2025-W50 |
+| Oda | beregnet (Matvaretabellen) | nei | ja (oppskriftens standard 4 porsjoner) | nei – bare inneværende uke |
 
 ## Partnerprogram, kort
 * Bare **HelloFresh NO** og **Godtlevert NO** har affiliate, begge via
