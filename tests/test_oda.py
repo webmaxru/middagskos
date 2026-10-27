@@ -76,6 +76,12 @@ class TestOda(unittest.TestCase):
             {"hentet": "2026-10-27", "hentet_uke": "2026-W44", "oppskrifter": []}, IsoUke(2026, 45))
         self.assertTrue(any("ikke for 2026-W45" in m for m in meny.merknader))
 
+    def test_uke_langt_fram_hentes_ikke(self):
+        oda = Oda(buffer=Hurtigbuffer(Path(tempfile.mkdtemp())), klient=HoefligKlient(frakoblet=True))
+        meny = oda.ukemeny(IsoUke(2030, 10))  # frakoblet klient: ville feilet hvis den prøvde nettet
+        self.assertEqual(meny.retter, [])
+        self.assertTrue(any("Ingen tips for 2030-W10" in m for m in meny.merknader))
+
     def test_minutter(self):
         self.assertEqual(minutter("P0DT00H20M00S"), 20)
         self.assertEqual(minutter("P0DT01H05M00S"), 65)
