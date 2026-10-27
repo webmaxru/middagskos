@@ -91,6 +91,17 @@ def test_velg_regler_med_egen_toml(cache):
     assert len(res["valgt"]) <= 2
 
 
+def test_velg_regler_med_kosthold(cache):
+    toml = '[husholdning]\nantall_retter = 5\n[kosthold]\nmaks_kcal = 1\n'
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": toml})
+    assert res["valgt"] == []  # ingen retter under 1 kcal (eller uten kjent næring)
+
+
+def test_alle_fire_leverandorer_kjennes(cache):
+    for lev in ("godtlevert", "hellofresh", "kokkeloren", "oda"):
+        assert tjenester._leverandor(lev) == lev
+
+
 def test_velg_regler_ugyldig_toml(cache):
     with pytest.raises(tjenester.ApiFeil) as feil:
         tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": "antall = ["})

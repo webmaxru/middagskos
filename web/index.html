@@ -21,8 +21,11 @@
       <div class="rad">
         <label>Matkasse
           <select id="leverandor">
+            <!-- Erstattes av lista fra publiserte data (indeks.json) når siden lastes. -->
             <option value="godtlevert">Godtlevert</option>
             <option value="hellofresh">HelloFresh</option>
+            <option value="kokkeloren">Kokkeløren</option>
+            <option value="oda">Oda (ukens middagstips)</option>
           </select>
         </label>
         <label>Uke
@@ -46,7 +49,7 @@
       <div id="panel-regler" role="tabpanel">
         <p>Tomt felt = eksempelreglene (ingen tillegg, ingen vegetar, én laks, én pasta …).
           Lim inn deres egen regelfil i TOML-format for å bruke egne regler.</p>
-        <textarea id="regler" rows="6" placeholder="[husholdning]&#10;porsjoner = 4&#10;antall_retter = 5"></textarea>
+        <textarea id="regler" rows="6" placeholder="[husholdning]&#10;porsjoner = 4&#10;antall_retter = 5&#10;&#10;[kosthold]&#10;maks_kcal = 650&#10;glutenfri = true"></textarea>
         <button class="hoved" id="knapp-regler">Velg middager</button>
       </div>
 
