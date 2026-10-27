@@ -12,6 +12,20 @@ maks_tillegg_kr = 0             # ingen retter med pristillegg (for vår porsjon
 godta_ukjent_tillegg = false    # er tillegget ukjent, forkastes retten
 krev_porsjonsstorrelse = true   # retten må finnes for 4 personer
 
+# ---------------------------------------------------------------- kosthold (valgfritt)
+# Ferdige kostholdsfiltre. Fjern «#» for å slå dem på. Næring er per porsjon; den kommer fra
+# leverandøren der den finnes, ellers beregnet fra ingrediensene via Matvaretabellen.
+# Retter med ukjent næring/allergener forkastes når et filter trenger dem – med mindre
+# godta_ukjent = true.
+[kosthold]
+# maks_kcal = 650        # maks kalorier per porsjon
+# min_protein = 30       # minst gram protein per porsjon
+# lavkarbo = true        # maks 30 g karbohydrater per porsjon (eller et tall, f.eks. lavkarbo = 40)
+# glutenfri = true       # ingen retter med gluten, hvete, rug, bygg, havre eller spelt
+# laktosefri = true      # ingen retter med melk eller laktose
+# pescetariansk = true   # ingen kjøtt eller fugl (fisk og sjømat er lov)
+# godta_ukjent = false   # slipp gjennom retter der leverandøren ikke oppgir data
+
 # ---------------------------------------------------------------- harde filtre
 [[forkast]]
 protein = ["vegetar"]

@@ -24,7 +24,18 @@ GYLDIGE_MATCHER_NOKLER = {
     "stikkord", "ikke_stikkord", "navn", "ikke_navn", "har_tillegg", "leverandor",
     # Kosthold (næring per porsjon og allergener):
     "kcal_over", "protein_under", "karbo_over", "fett_over", "allergen", "mangler_naering",
+    "mangler_naeringsfelt", "mangler_allergener",
 }
+
+# Kostholdsfiltre i [kosthold]-seksjonen av regelfilen (se docs/REGLER.md).
+KOSTHOLD_NOKLER = {"maks_kcal", "min_protein", "lavkarbo", "glutenfri", "laktosefri", "pescetariansk",
+                   "godta_ukjent"}
+LAVKARBO_STANDARD_G = 30.0  # «lavkarbo = true» → maks 30 g karbohydrater per porsjon
+# Allergennavn slik leverandørene skriver dem (Godtlevert, HelloFresh). Sammenlignes uten store bokstaver.
+GLUTEN_ALLERGENER = ["Gluten", "Hvete", "Rug", "Bygg", "Havre", "Spelt", "Spelthvete", "Khorasanhvete",
+                     "Durumhvete", "Kamut"]
+LAKTOSE_ALLERGENER = ["Melk", "Laktose"]
+KJOTT_PROTEINER = ["storfe", "svin", "kylling", "lam", "vilt"]
 
 
 class RegelFeil(ValueError):
@@ -85,6 +96,10 @@ class Matcher:
             if not onsket & {a.lower() for a in rett.allergener}:
                 return False
         if "mangler_naering" in k and bool(not n) != bool(k["mangler_naering"]):
+            return False
+        if "mangler_naeringsfelt" in k and not any(f not in n for f in _liste(k["mangler_naeringsfelt"])):
+            return False
+        if "mangler_allergener" in k and bool(not rett.allergener_kjent) != bool(k["mangler_allergener"]):
             return False
         if "har_tillegg" in k:
             tillegg = rett.tillegg_for(porsjoner) or 0
@@ -148,6 +163,7 @@ class Regelsett:
     vurdering_vekt: float = 0.5
     samme_protein_straff: float = 1.0
     leverandor: str = "alle"  # «godtlevert», «hellofresh» … eller «alle» (det spiller ingen rolle)
+    kosthold: dict = field(default_factory=dict)  # [kosthold] slik den står i regelfilen
     kilde: str = ""
 
     @classmethod
@@ -183,6 +199,8 @@ class Regelsett:
         for i, r in enumerate(data.get("forkast", [])):
             regelsett.forkast.append(Forkastregel(matcher(_uten(r, "grunn"), f"forkast[{i}]"),
                                                   r.get("grunn", "forkastet av regel")))
+        regelsett.kosthold = dict(data.get("kosthold") or {})
+        regelsett.forkast.extend(kostholdsregler(regelsett.kosthold))
         for i, r in enumerate(data.get("forkast_hvis", [])):
             if "hvis" not in r or "match" not in r:
                 raise RegelFeil(f"forkast_hvis[{i}] må ha både «match» og «hvis».")
@@ -210,6 +228,61 @@ class Regelsett:
         if regelsett.antall < 1:
             raise RegelFeil("antall_retter må være minst 1.")
         return regelsett
+
+
+def kostholdsregler(kosthold: dict) -> list[Forkastregel]:
+    """Gjør [kosthold] om til vanlige forkast-regler (harde filtre).
+
+    Ukjent næring eller allergeninformasjon forkaster retten når et filter trenger den, med
+    mindre ``godta_ukjent = true`` (da slipper retten gjennom, og forklaringen sier hvorfor).
+    """
+    ukjente = set(kosthold) - KOSTHOLD_NOKLER
+    if ukjente:
+        raise RegelFeil(f"Ukjente nøkler i [kosthold]: {', '.join(sorted(ukjente))}. "
+                        f"Gyldige: {', '.join(sorted(KOSTHOLD_NOKLER))}.")
+    godta_ukjent = bool(kosthold.get("godta_ukjent", False))
+    regler: list[Forkastregel] = []
+
+    def regel(kriterier: dict, grunn: str):
+        regler.append(Forkastregel(Matcher(kriterier), grunn))
+
+    def tall(nokkel):
+        try:
+            return float(kosthold[nokkel])
+        except (TypeError, ValueError):
+            raise RegelFeil(f"[kosthold] {nokkel} må være et tall, fikk {kosthold[nokkel]!r}") from None
+
+    naeringsfelt = []
+    if kosthold.get("maks_kcal") not in (None, False):
+        grense = tall("maks_kcal")
+        regel({"kcal_over": grense}, f"over {grense:g} kcal per porsjon (kosthold)")
+        naeringsfelt.append("kcal")
+    if kosthold.get("min_protein") not in (None, False):
+        grense = tall("min_protein")
+        regel({"protein_under": grense}, f"under {grense:g} g protein per porsjon (kosthold)")
+        naeringsfelt.append("protein")
+    lavkarbo = kosthold.get("lavkarbo")
+    if lavkarbo not in (None, False):
+        grense = LAVKARBO_STANDARD_G if lavkarbo is True else tall("lavkarbo")
+        regel({"karbo_over": grense}, f"over {grense:g} g karbohydrater per porsjon (lavkarbo)")
+        naeringsfelt.append("karbohydrater")
+    if naeringsfelt and not godta_ukjent:
+        regel({"mangler_naeringsfelt": naeringsfelt},
+              f"næringsinnhold ({', '.join(naeringsfelt)}) er ukjent – kostholdsfilteret kan ikke sjekkes")
+    trenger_allergener = False
+    if kosthold.get("glutenfri"):
+        regel({"allergen": GLUTEN_ALLERGENER}, "inneholder gluten (glutenfri)")
+        trenger_allergener = True
+    if kosthold.get("laktosefri"):
+        regel({"allergen": LAKTOSE_ALLERGENER}, "inneholder melk/laktose (laktosefri)")
+        trenger_allergener = True
+    if trenger_allergener and not godta_ukjent:
+        regel({"mangler_allergener": True}, "leverandøren har ikke oppgitt allergener for retten")
+    if kosthold.get("pescetariansk"):
+        regel({"protein": KJOTT_PROTEINER}, "inneholder kjøtt (pescetariansk)")
+        if not godta_ukjent:
+            regel({"protein": ["ukjent"]}, "usikkert hovedprotein – kan ikke bekrefte at retten er pescetariansk")
+    return regler
 
 
 def _uten(d: dict, *nokler) -> dict:
