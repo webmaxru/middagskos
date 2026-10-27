@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Buffer, database og lokale data – skal aldri inn i repoet
+cache/
+.cache/
+*.sqlite
+*.sqlite3
+ki-kvoter.json
+
+# Hemmeligheter og nøkler
+.env
+*.env
+.env.*
+!*.env.eksempel
+secrets/
+*nokkel*
+*.key
+local.settings.json

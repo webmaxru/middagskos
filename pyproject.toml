@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "middagskos"
+version = "0.1.0"
+description = "Middagskos – velg ukens middager fra norske matkasser (Godtlevert og HelloFresh), med regler eller KI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []  # kun standardbiblioteket
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+middagskos = "middagskos.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["middagskos*"]

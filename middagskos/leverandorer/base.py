@@ -1,0 +1,66 @@
+"""Felles grunnklasse for leverandøradaptere."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from middagskos.modell import Rett
+from middagskos.nett import HoefligKlient, Hurtigbuffer
+from middagskos.uker import IsoUke
+
+
+@dataclass
+class Ukemeny:
+    leverandor: str
+    uke: IsoUke
+    retter: list[Rett]
+    kilde: str = ""
+    merknader: list[str] = field(default_factory=list)
+
+    def finn(self, id_: str) -> Rett | None:
+        for rett in self.retter:
+            if rett.id == id_:
+                return rett
+        return None
+
+    def finn_navn(self, navn: str) -> list[Rett]:
+        navn = navn.lower().strip()
+        return [r for r in self.retter if r.fullt_navn.lower().startswith(navn) or navn in r.fullt_navn.lower()]
+
+
+class Leverandor:
+    """Grunnklasse. Underklasser implementerer ``hent_raa`` og ``tolk``."""
+
+    navn: str = ""
+    visningsnavn: str = ""
+
+    def __init__(self, buffer: Hurtigbuffer | None = None, klient: HoefligKlient | None = None):
+        from middagskos.nett import standard_bufferkatalog
+
+        self.buffer = buffer or Hurtigbuffer(standard_bufferkatalog())
+        self.klient = klient or HoefligKlient()
+
+    def hent_raa(self, uke: IsoUke) -> dict:
+        raise NotImplementedError
+
+    def tolk(self, raa: dict, uke: IsoUke) -> Ukemeny:
+        raise NotImplementedError
+
+    def ukemeny(self, uke: IsoUke) -> Ukemeny:
+        return self.tolk(self.hent_raa(uke), uke)
+
+    def bufret(self, uke: IsoUke, navn: str, hent):
+        """Les fra bufferen, ellers kall ``hent()`` og lagre svaret."""
+        data = self.buffer.les(self.navn, str(uke), navn)
+        if data is not None:
+            return data
+        try:
+            data = hent()
+        except Exception:
+            # Nettet feilet: bruk utløpt buffer heller enn ingenting, hvis vi har det.
+            gammel = self.buffer.les(self.navn, str(uke), navn, ignorer_ttl=True)
+            if gammel is not None:
+                return gammel
+            raise
+        self.buffer.skriv(self.navn, str(uke), navn, data, kilde=self.visningsnavn)
+        return data
