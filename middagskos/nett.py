@@ -35,7 +35,7 @@ def kontaktinfo() -> str:
     """
     verdi = os.environ.get("MIDDAGSKOS_KONTAKT", "").strip()
     verdi = verdi.encode("ascii", "ignore").decode()  # headere må være ASCII
-    return verdi or "se github.com/Vibeprogrammer/middagskos"
+    return verdi or "se github.com/webmaxru/middagskos"
 
 
 STANDARD_USER_AGENT = (

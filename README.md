@@ -47,7 +47,7 @@ Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 Krever Python 3.11 eller nyere. Ingen andre avhengigheter.
 
 ```bash
-git clone https://github.com/Vibeprogrammer/middagskos.git   # privat repo foreløpig
+git clone https://github.com/webmaxru/middagskos.git   # privat repo foreløpig
 cd middagskos
 python3 -m pip install -e .          # gir kommandoen «middagskos»
 # eller uten installasjon: python3 -m middagskos …
@@ -160,7 +160,7 @@ Kontakt: <legg inn e-post før publisering>
 
 Den samme adressen skal inn i miljøvariabelen `MIDDAGSKOS_KONTAKT` der Middagskos kjører
 (Azure: app-innstilling). Den sendes i User-Agent, slik f.eks. Odas robots.txt krever av roboter
-(«bot», programnavn og kontaktinfo). Repo: github.com/Vibeprogrammer/middagskos (privat foreløpig).
+(«bot», programnavn og kontaktinfo). Repo: github.com/webmaxru/middagskos (privat foreløpig).
 
 ## Ansvar og vilkår
 
