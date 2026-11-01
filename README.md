@@ -13,6 +13,22 @@ Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 
 **Prøv nettsiden:** https://middagskos.no – regelvalg og KI-valg med Microsoft-Decision-1.
 
+**Veien videre:** [Roadmap – Middagskos for hele Norge](ROADMAP.md) beskriver prioriterte forbedringer,
+nye funksjoner og hvordan tjenesten skal bli nyttig for norske matkassehusholdninger i stor skala.
+
+## For deg som bare vil finne middag
+
+På nettsiden trenger du ingen konto eller tekniske forkunnskaper:
+
+1. Velg matkasse, menyuke, personer og antall middager.
+2. Bruk **Jeg velger selv** for enkle matvalg, eller lån en av **24 eksempeltekster** under **Få inspirasjon**.
+3. Med **Gjør teksten til faste valg** kan KI foreslå innstillinger som du kontrollerer og redigerer.
+   Lagre dem på enheten og bruk **Finn middager uten KI** hver uke, uten nye modellkall.
+
+Nettsiden har nøytrale standardvalg, ikke familiens eksempelregler. Den innebygde veiledningen
+forklarer alle valg, lagring og begrensninger. Se også [full brukerveiledning](docs/BRUKERVEILEDNING.md).
+Innstillingene lagres bare når du velger det, i denne nettleseren. Middagskos bestiller ikke for deg.
+
 ## Dette kan Middagskos
 
 - **Henter ukemenyen direkte fra leverandørenes egne API-er** (ikke skjermskraping):
@@ -22,14 +38,15 @@ Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 - **Høflig mot nettstedene:** svar bufres på disk (standard 12 timer), minst 2 sekunder mellom kall,
   tydelig User-Agent og få, rolige nye forsøk.
 - **To måter å velge på:**
-  - **Uten KI (gratis, standard):** en regelmotor som leser preferansene fra en TOML-fil – harde
+  - **Uten KI (gratis, standard):** en regelmotor som leser preferansene fra nettsidens enkle valg
+    eller en TOML-fil i kommandolinjen – harde
     filtre, krav (f.eks. «én rett med laksefilet, ellers torsk/blåskjell/reker»), kvoter
     («maks én pasta») og poeng. Helt deterministisk og forklarbar.
   - **Med KI:** skriv ønskene med vanlige ord. En *beslutningsmodell* vurderer hver rett som er igjen
     etter de harde filtrene, og koden velger fem med variasjonsreglene. Modellen kan bare svare på
     retter vi har sendt inn, så den kan ikke finne på retter – og alle valg sjekkes mot ukemenyen og
     filtrene til slutt. Se [docs/KI.md](docs/KI.md).
-- **Min leverandør eller «det spiller ingen rolle»:** velg én leverandør, eller `alle` for å få de
+- **Min leverandør eller «det spiller ingen rolle» i kommandolinjen:** velg én leverandør, eller `alle` for å få de
   beste fem *per leverandør* pluss en samlet anbefaling om hvilken kasse som passer best den uka.
 - **Fire leverandører:** Godtlevert (~150 retter/uke), HelloFresh (~30–60), Kokkeløren (3 faste) og
   Oda (4 middagstips). Små menyer håndteres: Middagskos velger det som passer og sier fra. Med `alle`
@@ -145,16 +162,29 @@ docs/               API-funn, ukemenyen, KI, regler og oppdatering
 python3 -m unittest discover -s tests -t .     # eller: python3 -m pytest
 ```
 
-Testene bruker lagrede svar fra uke 45 og går aldri mot nettet. API-testene: `cd api && python3 -m pytest`.
+Kjerne- og API-testene bruker lagrede svar og går ikke mot leverandørene:
+`python3 -m pytest -q tests api/tests --ignore=tests/browser`.
+API-testene alene: `python3 -m pytest -q api/tests`.
+
+Nettlesertestene kjører mot lokale menyer og en testmodell, og dekker tolking, godkjenning,
+lokal lagring, gjenlasting, valg uten KI, feiltilstander og mobil:
+
+```bash
+python3 -m pip install -r requirements-browser.txt
+python3 -m playwright install chromium  # Windows-testene bruker installert Edge
+python3 -m pytest -q tests/browser
+```
 
 ## Drift, domene og dokumentasjon
 
+- [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) – full veiledning for nettsiden, uten tekniske forkunnskaper
 - [docs/AZURE.md](docs/AZURE.md) – hosting på Azure (Static Web Apps + Functions Flex), kostnader og oppsett
 - [docs/DOMENE.md](docs/DOMENE.md) – middagskos.no med Cloudflare DNS
 - [docs/LEVERANDORER.md](docs/LEVERANDORER.md) – alle norske leverandører, datakilder og adapterstatus
 - [docs/API.md](docs/API.md), [docs/UKEMENY.md](docs/UKEMENY.md) – hva vi fant i leverandørenes API-er
 - [docs/REGLER.md](docs/REGLER.md), [docs/KI.md](docs/KI.md), [docs/OPPDATERING.md](docs/OPPDATERING.md)
-- [BACKLOG.md](BACKLOG.md), [MONETISERING.md](MONETISERING.md)
+- [ROADMAP.md](ROADMAP.md) – produktplan, milepæler og vekst mot landsdekkende bruk
+- [BACKLOG.md](BACKLOG.md) – tekniske oppgaver; [MONETISERING.md](MONETISERING.md) – inntektsmodell
 
 ## Kontakt
 

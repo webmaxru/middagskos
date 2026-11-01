@@ -27,7 +27,7 @@ jobs:
           pip install -r api/requirements-dev.txt   # kjernen bruker bare standardbiblioteket + pytest
 
       - name: Tester for kjernen (middagskos)
-        run: python -m pytest -q tests
+        run: python -m pytest -q tests --ignore=tests/browser
 
       - name: Tester for API-et (api/)
         run: python -m pytest -q api/tests
@@ -53,4 +53,14 @@ jobs:
       - name: Syntakssjekk
         run: |
           node --check web/app.js
+          node --check web/eksempler.js
+          node --check web/tema.js
           python3 -m json.tool web/staticwebapp.config.json > /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nettlesertester uten eksterne tjenester
+        run: |
+          pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+          python -m pytest -q tests/browser

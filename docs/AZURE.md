@@ -448,8 +448,20 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 | `GET /api/meny/{leverandor}/{uke}` | Ukemenyen. `uke` = `2026-W45` eller `neste` |
 | `POST /api/velg` | Regelmodus. Kropp: `{leverandor, uke?, porsjoner?, regler_toml? \| regler?}`. Uten regler brukes `eksempler/regler.toml` |
 | `POST /api/velg-ki` | KI-modus. Kropp: `{leverandor, uke?, porsjoner?, onsker, bruker}`. 429 når kvoten er brukt opp |
+| `GET /api/innstillinger` | Versjonert skjema, nøytral standardprofil og tillatte valg for nettsiden |
+| `POST /api/tolk-onsker` | `{leverandor, uke?, onsker, bruker, profil?}` → foreslått profil, regelkonfigurasjon, oppsummering og advarsler. Ett forsøk bruker KI-kvote |
 | `GET /api/kvote?bruker=…` | Gjenstående gratis KI-valg denne uka |
 | `POST /api/oppdater` | Kjører oppdateringen nå (krever funksjonsnøkkel) |
+
+`/velg` og `/velg-ki` støtter også `profil`, det versjonerte objektet fra `/innstillinger`.
+Profilen valideres og oversettes deterministisk til regelmotoren. Ikke send `profil` sammen med
+`regler`/`regler_toml`. Eldre API-kall uten profil beholder tidligere standardoppførsel; den nye
+nettsiden sender alltid en eksplisitt profil og bruker ikke familiens eksempelregler.
+
+Frontend-workflowen versjonerer JS/CSS-lenker med commit-SHA og venter på et kompatibelt
+`/api/innstillinger` før publisering. HTML, JS og CSS revalideres i nettleseren for å unngå
+gamle filer etter utrulling. Ingen infrastruktur- eller modellendring er nødvendig for denne UX-en.
+Veiledning og lokal lagring: [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md).
 
 ### Lokal kjøring
 ```bash

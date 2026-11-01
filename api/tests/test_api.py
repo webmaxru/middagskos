@@ -107,6 +107,107 @@ def test_velg_regler_med_egen_toml(cache):
     assert len(res["valgt"]) <= 2
 
 
+def test_noytral_profil_og_personlige_valg(cache):
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": {}})
+    forkastet = {r["id"] for r in res["forkastet"]}
+    assert "GL-8" not in forkastet  # ingen skjult vegetarbegrensning
+    assert "GL-6" not in forkastet  # ingen skjult svinebegrensning
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert",
+                                      "profil": {"unnga_protein": ["svin"], "antall_retter": 3,
+                                                 "favoritter": ["pasta"], "pasta_maks": 1}})
+    assert len(res["valgt"]) == 3
+    assert all(r["hovedprotein"] != "svin" for r in res["valgt"])
+    assert sum("pasta" in r["rettstyper"] for r in res["valgt"]) <= 1
+    assert "GL-2" in {r["id"] for r in res["valgt"]}
+
+
+@pytest.mark.parametrize("profil", [
+    {"porsjoner": True}, {"porsjoner": 4.2}, {"antall_retter": 100000},
+    {"maks_kcal": float("nan")}, {"kosthold": []}, {"favoritter": ["ukjent"]},
+    {"glutenfri": "false"}, {"fisk_min": 3, "antall_retter": 2},
+    {"kosthold": "vegetar", "fisk_min": 1}, {"versjon": 2}, {"hemmelig_regel": True},
+])
+def test_profil_avviser_ugyldige_og_motstridende_valg(cache, profil):
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": profil})
+    assert feil.value.status == 400
+
+
+def test_profil_kosthold_forkaster_ukjente_allergener(cache):
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": {"glutenfri": True}})
+    assert res["valgt"] == []
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": {}, "regler": {}})
+    assert feil.value.status == 400
+
+
+class TolkKlient:
+    def __init__(self, *, ufullstendig=False, utenfor=False):
+        self.kall = 0
+        self.ufullstendig = ufullstendig
+        self.utenfor = utenfor
+
+    def vurder(self, tilstand, sporsmal):
+        from middagskos.ki.klient import Svar
+
+        self.kall += 1
+        verdier = {}
+        for navn, s in sporsmal.items():
+            instruks = s["instructions"]
+            ja = instruks.endswith(("based on: Svin", "maximum): Pasta", "dinners: 3"))
+            verdier[navn] = 0.99 if ja else 0.01
+        verdier["utenfor"] = 0.99 if self.utenfor else 0.01
+        if self.ufullstendig:
+            verdier.pop("p0")
+        verdier["modellgenerert_ukjent"] = 1  # ukjente svar må aldri bli konfigurasjon
+        return Svar(verdier, "test-decision", input_tokens=100)
+
+
+def test_tolk_onsker_blir_gjenbrukbare_regler_uten_nye_ki_kall(cache):
+    klient = TolkKlient(utenfor=True)
+    vakt = KvoteVakt(Minnetellere(), gratis_per_uke=1, maks_per_ip=0, maks_per_dogn=0)
+    kropp = {"leverandor": "godtlevert", "bruker": "tolk-bruker", "onsker":
+             "Tre middager. Ingen svin, gjerne pasta. Helst under 20 minutter."}
+    resultat = tjenester.tolk_onsker(cache, kropp, vakt, lambda: klient)
+    profil = resultat["profil"]
+    assert profil["antall_retter"] == 3
+    assert profil["unnga_protein"] == ["svin"]
+    assert profil["favoritter"] == ["pasta"]
+    assert any("ikke sikkert" in a for a in resultat["advarsler"])
+    for _ in range(2):
+        res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": profil})
+        assert len(res["valgt"]) == 3
+        assert all(r["hovedprotein"] != "svin" for r in res["valgt"])
+    assert klient.kall == 1
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.tolk_onsker(cache, kropp, vakt, lambda: klient)
+    assert feil.value.status == 429
+    assert klient.kall == 1
+
+
+def test_tolk_avviser_ufullstendig_modell_og_teller_forsok(cache):
+    klient = TolkKlient(ufullstendig=True)
+    vakt = KvoteVakt(Minnetellere(), gratis_per_uke=1, maks_per_ip=0, maks_per_dogn=0)
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.tolk_onsker(cache, {"leverandor": "godtlevert", "bruker": "tolk-bruker",
+                                     "onsker": "Pasta."}, vakt, lambda: klient)
+    assert feil.value.status == 502
+    assert vakt.gjenstaar("tolk-bruker", UKE) == 0
+
+
+@pytest.mark.parametrize("endring,status", [
+    ({"onsker": ""}, 400), ({"onsker": "x" * 2001}, 413), ({"bruker": "x"}, 400),
+    ({"profil": {"kosthold": []}}, 400),
+])
+def test_tolk_validerer_for_modellkall(cache, endring, status):
+    klient = TolkKlient()
+    kropp = {"leverandor": "godtlevert", "bruker": "tolk-bruker", "onsker": "Liker pasta.", **endring}
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.tolk_onsker(cache, kropp, KvoteVakt(Minnetellere()), lambda: klient)
+    assert feil.value.status == status
+    assert klient.kall == 0
+
+
 def test_velg_regler_med_kosthold(cache):
     toml = '[husholdning]\nantall_retter = 5\n[kosthold]\nmaks_kcal = 1\n'
     res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": toml})

@@ -49,8 +49,8 @@ aldri nøkkelen til logg.
 ## Buffer og kvote
 
 Svaret bufres per (leverandør, uke, modell, nøyaktig forespørsel). Samme ønsker mot samme meny koster
-derfor ingenting andre gang, og teller ikke mot kvoten. Kvoten telles per bruker og ISO-uke i en JSON-fil
-(byttes mot en database i en større tjeneste).
+derfor ingenting andre gang, og teller ikke mot kvoten. Kvoten telles per bruker og menyuke:
+lokal JSON-fil i kommandolinjen, Azure Table Storage i sky-API-et.
 
 ## Målinger (ekte kjøringer 27.10.2026, uke 45, `jev-1.14.0`)
 
@@ -66,3 +66,19 @@ Omtrent 65–70 input-tokens per rett. Kostnaden er beregnet med 0,042 USD per m
 **Kvalitet:** Valgene var fornuftige (laks med poteter, biffpasta, biffgryte, reker), og modellen rangerte
 retter som bryter med ønskene lavt. TypeSafe oppgir at engelsk fungerer best; norsk er ikke systematisk
 evaluert – tre kjøringer er ikke en evaluering.
+
+## Fra KI-tekst til innstillinger uten KI
+
+Nettsiden tilbyr også **Gjør teksten til faste valg**. `POST /api/tolk-onsker` bruker den samme
+Decision-1-klienten, men spør om avgrensede preferanser i stedet for om enkeltretter.
+Modellen velger ikke kode, JSON-nøkler eller TOML: serveren bygger et validert profilobjekt og
+regelsett fra en tillatt liste. Bare sikre svar tas med; usikkerhet og ustøttede ønsker varsles.
+Manglende, ugyldige eller motstridende svar avvises uten å endre skjemaet.
+
+Brukeren må kontrollere og godta forslaget før det settes inn i skjemaet, og lagring i nettleseren
+krever en egen handling. Deretter sendes profilen til `/api/velg` og tolkes deterministisk uten
+modellkall. Rå fritekst lagres ikke i nettleserprofilen. Konverteringen lager ikke et permanent
+profilarkiv på serveren. Ett tolkningsforsøk reserverer ett valg fra eksisterende KI-kvote før
+modellkallet, også hvis svaret senere avvises.
+
+Støttede felt, begrensninger og hele brukerflyten: [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md).

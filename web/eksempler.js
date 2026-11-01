@@ -1,0 +1,28 @@
+"use strict";
+
+window.MIDDAGSKOS_EKSEMPLER = [
+  ["Hverdagsfavoritter", "Litt av det alle liker", "Vi er fire personer og ønsker fem middager. Vi liker pasta, taco og burger. Ingen pristillegg."],
+  ["Hverdagsfavoritter", "En liten husholdning", "Vi er to personer og ønsker tre middager. Gjerne supper og gryter. Ingen svin og ingen pristillegg."],
+  ["Hverdagsfavoritter", "Taco uten hverdagspuslespill", "Fem middager for fire personer. Vi liker taco og wok, men vil unngå couscous og bulgur. Maks én pastamiddag."],
+  ["Hverdagsfavoritter", "En uke med variasjon", "Fire middager for tre personer. Gjerne burger og gryter, minst én fiskemiddag og maks én pastamiddag."],
+  ["Fisk og grønt", "Mer fisk i hverdagen", "Fem middager for fire personer. Vi ønsker minst to fiskemiddager, gjerne wok og ingen svin."],
+  ["Fisk og grønt", "Fisk og vegetar", "Vi spiser pescetariansk: fisk, sjømat og vegetar, men ikke kjøtt. Fire middager for to personer. Gjerne pasta."],
+  ["Fisk og grønt", "Grønn middagsuke", "Bare vegetarretter, takk. Fem middager for to personer, gjerne supper, gryter og taco. Ingen pristillegg."],
+  ["Fisk og grønt", "Vegetar uten pasta", "Tre vegetarmiddager for fire personer. Ingen pasta som tilbehør og maks null pastamiddager. Gjerne gryter."],
+  ["Smak og tilbehør", "Potetgjengen", "Fire middager for fire personer. Vi vil unngå ris, couscous og bulgur. Gjerne burger og gryter."],
+  ["Smak og tilbehør", "Uten fisk denne uka", "Fem middager for to personer. Ingen fisk eller sjømat. Gjerne pasta, taco og pizza."],
+  ["Smak og tilbehør", "Ingen svin", "Vi vil ikke ha svin. Fem middager for fire personer, gjerne wok og taco. Maks én pastamiddag."],
+  ["Smak og tilbehør", "Mindre rødt kjøtt", "Fire middager for to personer. Ingen storfe, svin, lam eller vilt. Minst én fiskemiddag og gjerne supper."],
+  ["Tillegg og budsjett", "Ingen ekstra overraskelser", "Fem middager for fire personer, helt uten pristillegg. Gjerne pasta og gryter. Ingen bulgur."],
+  ["Tillegg og budsjett", "Litt rom for noe ekstra", "Tre middager for to personer. Maks 50 kroner i tillegg per rett for hele husholdningen. Gjerne burger og taco."],
+  ["Tillegg og budsjett", "En liten oppgradering", "Fire middager for fire personer. Maks 25 kroner i tillegg per rett for alle porsjonene. Gjerne wok og pasta."],
+  ["Tillegg og budsjett", "Smaken først", "Tre middager for to personer. Ingen grense for pristillegg. Minst én fiskemiddag, gjerne gryter og ingen svin."],
+  ["Kostholdsvalg", "Uten oppgitt gluten", "Vi ønsker glutenfrie middager. Fire middager for fire personer, gjerne gryter og wok. Ingen pristillegg."],
+  ["Kostholdsvalg", "Uten melk og laktose", "Vi vil ha middager uten melk og laktose. Tre middager for to personer, gjerne taco og minst én fiskemiddag."],
+  ["Kostholdsvalg", "Mer protein", "Fem middager for to personer med minst 30 gram protein per porsjon. Ingen svin, gjerne wok og burger."],
+  ["Kostholdsvalg", "Med en næringsgrense", "Fire middager for fire personer. Maks 650 kcal per porsjon og minst 25 gram protein per porsjon. Gjerne supper."],
+  ["Små og store uker", "Bare to middager", "To middager for to personer. Minst én fiskemiddag. Gjerne pasta, men ingen pristillegg."],
+  ["Små og store uker", "Hele uka", "Sju middager for fire personer. Minst to fiskemiddager og maks to pastamiddager. Ingen bulgur eller couscous."],
+  ["Små og store uker", "Middag til seks", "Fem middager for seks personer. Gjerne taco og pasta, ingen svin og ingen pristillegg."],
+  ["Små og store uker", "Tre rundt bordet", "Tre middager for tre personer. Vi liker supper, pizza og pasta. Maks én pastamiddag og ingen viltretter."],
+];

@@ -1,6 +1,11 @@
 # Backlog
 
-Ting som er designet eller påbegynt, men ikke ferdige. Status 27.10.2026.
+Tekniske oppgaver og gjennomførte milepæler. Status 01.11.2026.
+
+[ROADMAP.md](ROADMAP.md) beskriver målet om landsdekkende bruk, prioritering, faser og målbare
+utgangskriterier. Start med P0-1–P0-5 der: nettleserbuffer, datakvalitet, robust leveranse,
+nøytrale standardvalg og pilot/rettighetsavklaring. Punktene under er tekniske detaljer, ikke
+en konkurrerende leveranserekkefølge. Historiske datamålinger er datert separat.
 
 Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert 151 uker
 (2024-W01–2026-W47), HelloFresh 112 uker (2024-W40–2026-W47), Kokkeløren 47 uker (2025-W50–2026-W47,
@@ -38,7 +43,10 @@ Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert
 
 - [x] Ferdige kostholdsfiltre i `[kosthold]` (maks_kcal, min_protein, lavkarbo, glutenfri, laktosefri,
       pescetariansk) – 27.10.2026.
-- [ ] Kostholdsvalg i nettsiden som avkrysningsbokser (i dag må `[kosthold]` skrives i regelfeltet).
+- [x] Kostholdsvalg i nettsiden som enkle kontroller (01.11.2026): nøytral profil, favoritter,
+      utelukkelser, fisk/pasta, næringsgrenser og lokale nettleserprofiler.
+- [x] KI-tekst til godkjennbare innstillinger som kan gjenbrukes uten KI, med 24 eksempeltekster
+      og full veiledning for ikke-tekniske brukere (01.11.2026).
 - [ ] Pescetariansk/vegetar bygger på klassifisert hovedprotein; retter med «ukjent» protein forkastes.
       Bedre klassifisering (ingredienslisten) vil slippe gjennom flere riktige retter.
 - [ ] «Unngå retter vi hadde nylig» ved hjelp av databasen.
@@ -46,15 +54,19 @@ Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert
 
 ## KI-modus
 
-- [ ] Test Microsoft-Decision-1 mot en ekte Azure-deployment (implementert etter dokumentasjonen, ikke testet).
+- [x] Test Microsoft-Decision-1 mot en ekte Azure-deployment (01.11.2026): verifisert i produksjon
+      med administrert identitet, menyvaliderte forslag og buffer. Se [docs/AZURE.md](docs/AZURE.md).
 - [ ] Systematisk evaluering av norsk kvalitet (flere uker, flere husholdninger) for begge modeller.
-- [ ] Kvoteteller i database i stedet for JSON-fil når tjenesten får flere brukere.
+- [x] Kvoteteller i database for sky-API-et (01.11.2026): Azure Table Storage er i produksjon.
+      Kommandolinjens lokale kvoteteller er fortsatt filbasert; større samtidighet og kapasitet
+      inngår i roadmapens lasttesting.
 
 ## Lansering og juss
 
-- [ ] Fyll inn ekte kontaktadresse i README («Kontakt: …») og som `kontakt` i `infra/main.bicepparam`
+- [x] Fyll inn ekte kontaktadresse i README («Kontakt: …») og som `kontakt` i `infra/main.bicepparam`
       (blir `MIDDAGSKOS_KONTAKT` i User-Agent; Odas robots.txt krever kontaktinfo).
-- [ ] Registrer middagskos.no og koble domenet (docs/DOMENE.md). Valgfritt api.middagskos.no – ikke testet mot ekte Azure.
+- [x] Koble middagskos.no og www.middagskos.no til produksjon (01.11.2026), se [docs/DOMENE.md](docs/DOMENE.md).
+      Valgfritt api.middagskos.no er ikke satt opp og er ikke nødvendig for dagens løsning.
 
 - [ ] Sjekk regler for samtykke til informasjonskapsler (ekomloven, nye regler fra 2025) før annonser og
       partnerlenker tas i bruk.

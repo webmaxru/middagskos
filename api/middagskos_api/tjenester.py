@@ -93,7 +93,13 @@ def _regelsett(kropp: dict):
     from middagskos.regler import RegelFeil, Regelsett
 
     try:
-        if kropp.get("regler_toml"):
+        if "profil" in kropp:
+            from middagskos_api.profil import til_regler
+
+            if kropp.get("regler_toml") or "regler" in kropp:
+                raise ApiFeil(400, "Bruk enten en husholdningsprofil eller avanserte regler, ikke begge.")
+            return Regelsett.fra_dict(til_regler(kropp["profil"]))
+        elif kropp.get("regler_toml"):
             tekst = str(kropp["regler_toml"])
             if len(tekst) > MAKS_REGLER_TEGN:
                 raise ApiFeil(413, "Regelfilen er for stor.")
@@ -153,7 +159,7 @@ def velg_ki(cache: Minnecache, kropp: dict, kvote, lag_klient) -> dict:
     leverandor = _leverandor(kropp.get("leverandor"))
     data = meny(cache, leverandor, kropp.get("uke"))
     retter = [Rett.fra_dict(r) for r in data["retter"]]
-    regler = _regelsett(kropp) if (kropp.get("regler_toml") or kropp.get("regler")) else None
+    regler = _regelsett(kropp) if ("profil" in kropp or kropp.get("regler_toml") or kropp.get("regler")) else None
     if regler is None:
         from middagskos.ki.velger import standard_regler
 
@@ -173,3 +179,35 @@ def kvote_status(cache: Minnecache, kvote, bruker: str, leverandor, uke) -> dict
     leverandor = _leverandor(leverandor or "godtlevert")
     uke = _uke(cache, leverandor, uke)
     return {"uke": uke, "gratis_per_uke": kvote.gratis_per_uke, "gjenstaar": kvote.gjenstaar(bruker, uke)}
+
+
+def tolk_onsker(cache: Minnecache, kropp: dict, kvote, lag_klient) -> dict:
+    from middagskos.ki.klient import KIFeil
+    from middagskos.ki.kvote import KvoteOverskredet
+    from middagskos.regler import RegelFeil
+    from middagskos_api import profil
+
+    onsker = kropp.get("onsker")
+    if not isinstance(onsker, str) or not onsker.strip():
+        raise ApiFeil(400, "Skriv litt om hvilke middager dere ønsker.")
+    if len(onsker) > MAKS_ONSKER_TEGN:
+        raise ApiFeil(413, f"Ønskene kan være maks {MAKS_ONSKER_TEGN} tegn.")
+    bruker = kropp.get("bruker")
+    if not isinstance(bruker, str) or not re.fullmatch(r"[A-Za-z0-9-]{8,64}", bruker):
+        raise ApiFeil(400, "Mangler gyldig bruker-ID.")
+    leverandor = _leverandor(kropp.get("leverandor"))
+    uke = _uke(cache, leverandor, kropp.get("uke"))
+    try:
+        utgangspunkt = profil.valider(kropp.get("profil", {}))
+        kvote.sjekk(bruker, uke)
+        klient = lag_klient()
+        kvote.registrer(bruker, uke)
+        resultat = profil.tolk(onsker.strip(), klient, utgangspunkt)
+    except RegelFeil as feil:
+        raise ApiFeil(400, str(feil)) from feil
+    except KvoteOverskredet as feil:
+        raise ApiFeil(429, str(feil)) from feil
+    except KIFeil as feil:
+        raise ApiFeil(502, str(feil)) from feil
+    resultat["ki"]["gjenstaende_gratis"] = kvote.gjenstaar(bruker, uke)
+    return resultat

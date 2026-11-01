@@ -7,6 +7,8 @@ Endepunkter (alle under /api):
     GET  /meny/{leverandor}/{uke}    – ukemenyen (uke = 2026-W45 eller «neste»)
     POST /velg                       – regelmodus (uten KI), gratis
     POST /velg-ki                    – KI-modus med serverens nøkkel og gratis kvote
+    GET  /innstillinger              – tilgjengelige, nøytrale husholdningsvalg
+    POST /tolk-onsker                – KI-ønsker til kontrollerbare innstillinger
     GET  /kvote?bruker=…             – gjenstående gratis KI-valg denne uka
     POST /oppdater                   – kjør oppdateringen nå (krever funksjonsnøkkel)
 
@@ -129,6 +131,24 @@ def kvote(req: func.HttpRequest) -> func.HttpResponse:
         vakt = KvoteVakt(standard_tellere(), _ip(req))
         return _svar(tjenester.kvote_status(cache(), vakt, bruker, req.params.get("leverandor"),
                                             req.params.get("uke")))
+    except Exception as feil:
+        return _feil(feil)
+
+
+@app.route(route="innstillinger", methods=["GET"])
+def innstillinger(req: func.HttpRequest) -> func.HttpResponse:
+    from middagskos_api.profil import skjema
+
+    return _svar(skjema())
+
+
+@app.route(route="tolk-onsker", methods=["POST"])
+def tolk_onsker(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        from middagskos_api.ki_klient import lag_klient
+
+        vakt = KvoteVakt(standard_tellere(), _ip(req))
+        return _svar(tjenester.tolk_onsker(cache(), _kropp(req), vakt, lag_klient), req=req)
     except Exception as feil:
         return _feil(feil)
 
