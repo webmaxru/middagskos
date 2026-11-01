@@ -10,10 +10,13 @@ To leverandører har samme API-form («System One»):
 | Leverandør | Modell | Endepunkt | Autentisering | Pris (input) |
 |---|---|---|---|---|
 | TypeSafe AI | Jev (`jev-latest`, målt: `jev-1.14.0`) | `https://api.typesafe.ai/v1/systemone` | `Authorization: Bearer …` | 0,042 USD per million tokens, output gratis¹ |
-| Microsoft Foundry | Microsoft-Decision-1 | `<foundry-endpoint>/providers/microsoft/v1/systemone` | `api-key: …` | 0,042 USD per million tokens, output gratis² |
+| Microsoft Foundry | Microsoft-Decision-1 | `<foundry-endpoint>/providers/microsoft/v1/systemone` | Entra Bearer-token (Azure Functions), alternativt `api-key: …` | 0,042 USD per million tokens, output gratis² |
 
 ¹ docs.typesafe.ai/models.md (lest 27.10.2026). ² Microsofts kunngjøring 9.10.2026 (commandline.microsoft.com).
-Microsoft-oppsettet er implementert etter dokumentasjonen, men **ikke testet** mot en ekte deployment.
+Microsoft-oppsettet er verifisert i produksjon 01.11.2026: Azure Functions bruker administrert identitet
+med **Cognitive Services User** på den eksisterende Foundry-ressursen, uten lagret modellnøkkel.
+`dep-decision-1` returnerer modellnavnet `microsoft-decision-1`. Et ekte nettleserkall vurderte 135 retter,
+brukte 9 066 input-tokens og ga fem middager (ca. 0,000381 USD etter prisanslaget over).
 
 ## Flyt
 

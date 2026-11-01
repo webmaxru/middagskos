@@ -11,6 +11,8 @@ Prosjektet ble til hjemme hos en familie som brukte for mye tid hver søndag på
 retter, sjekke pristillegg for riktig porsjonsstørrelse og huske hvem som ikke spiser hva. Nå gjør
 Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 
+**Prøv nettsiden:** https://middagskos.no – regelvalg og KI-valg med Microsoft-Decision-1.
+
 ## Dette kan Middagskos
 
 - **Henter ukemenyen direkte fra leverandørenes egne API-er** (ikke skjermskraping):
@@ -156,7 +158,7 @@ Testene bruker lagrede svar fra uke 45 og går aldri mot nettet. API-testene: `c
 
 ## Kontakt
 
-Kontakt: <legg inn e-post før publisering>
+Kontakt: salnikov@gmail.com
 
 Den samme adressen skal inn i miljøvariabelen `MIDDAGSKOS_KONTAKT` der Middagskos kjører
 (Azure: app-innstilling). Den sendes i User-Agent, slik f.eks. Odas robots.txt krever av roboter

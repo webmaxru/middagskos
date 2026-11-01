@@ -57,7 +57,7 @@ async function lastUker() {
     for (const uke of uker) {
       const o = document.createElement("option");
       o.value = uke;
-      o.textContent = ukeTekst(uke) + (uke === info.standard ? " (neste)" : "");
+      o.textContent = ukeTekst(uke) + (uke === info.standard ? (lev === "oda" ? " (siste tips)" : " (neste)") : "");
       if (uke === info.standard) o.selected = true;
       valg.appendChild(o);
     }

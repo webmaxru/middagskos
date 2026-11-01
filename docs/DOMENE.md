@@ -2,16 +2,19 @@
 
 Steg for steg for å koble **middagskos.no** til nettsiden (Azure Static Web Apps) og eventuelt
 **api.middagskos.no** til API-et (Azure Functions Flex Consumption), med DNS hos Cloudflare.
-Skrevet 27.10.2026. «Lest» betyr at siden ble lest denne dagen; «ikke verifisert» betyr at det
-bygger på søkeresultater eller erfaring og bør sjekkes.
+Opprinnelig skrevet 27.10.2026; produksjonsstatus oppdatert 01.11.2026.
+«Ikke verifisert» betyr at det bygger på søkeresultater eller erfaring og bør sjekkes.
 
 ## 0. Status for domenet
 
 | Sjekk | Resultat |
 |---|---|
-| `https://rdap.norid.no/domain/middagskos.no` | **404 «Domain is not registered»** – ledig 27.10.2026 kl. 11:16 UTC |
+| `https://middagskos.no` | Registrert, Azure-domene `Ready`, HTTPS 200 og nettsiden kjører |
+| `https://www.middagskos.no` | Azure-domene `Ready`, CNAME til `delightful-river-01069b003.1.azurestaticapps.net`, HTTPS 200 |
+| API | Standardadresse: `https://middagskos-prod-api-uhu77n.azurewebsites.net/api` |
 
-Sjekk igjen rett før bestilling (det kan ha blitt tatt):
+Domenet er allerede satt opp; ikke registrer det på nytt. Resten av veiledningen beskriver
+oppsettet for en ny installasjon. For andre domenenavn kan tilgjengelighet sjekkes før bestilling:
 
 ```bash
 curl -s https://rdap.norid.no/domain/middagskos.no | head -c 200
@@ -165,11 +168,13 @@ finnes først og må gjøres i to omganger. *Ikke testet mot ekte Azure.*
 
 ## 4. Sjekkliste
 
-- [ ] `middagskos.no` ledig (RDAP) → sone opprettet i Cloudflare → domenet kjøpt hos en Norid-forhandler med Cloudflare-navnetjenere
+- [x] `middagskos.no` registrert og peker til produksjonsnettsiden
 - [ ] DNSSEC: DS-post fra Cloudflare lagt inn hos forhandleren
-- [ ] CNAME `www` og `@` → SWA-standardadressen (grå sky)
-- [ ] `egetDomene = 'middagskos.no'` i `main.bicepparam`, utrulling, TXT `@` med `apexValideringstoken`
-- [ ] Begge domener «Ready» i Azure; https://middagskos.no og https://www.middagskos.no virker
+- [x] `www` peker til SWA-standardadressen; apex løses til SWA
+- [x] `egetDomene = 'middagskos.no'` i `main.bicepparam`; gjentatt utrulling lykkes
+- [x] Begge domener «Ready» i Azure; https://middagskos.no og https://www.middagskos.no virker
 - [ ] SSL/TLS «Full (strict)» i Cloudflare
 - [ ] (Valgfritt) api.middagskos.no + `MIDDAGSKOS_API_URL`
-- [ ] Oppdater kontaktadressen i README og User-Agent (se README) før publisering
+- [x] Kontaktadressen er satt i README, parameterfil og appinnstillinger
+
+DNSSEC og Cloudflare-kontoens SSL-/proxy-innstillinger er ikke kontrollert i denne utrullingen.

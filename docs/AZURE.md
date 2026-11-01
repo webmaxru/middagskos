@@ -4,9 +4,10 @@ Dette dokumentet beskriver hvordan Middagskos kjøres på Azure til **lavest mul
 hva det koster ved 1 000 / 10 000 / 100 000 brukere, og nøyaktig hva som må gjøres én gang
 for å få alt opp å gå.
 
-> Status 27.10.2026: All infrastruktur er skrevet som kode (Bicep) og bygger lokalt uten feil
-> (`bicep build`, Bicep CLI 0.48.1). **Ingenting er rullet ut ennå** – det krever tilgang til et
-> Azure-abonnement. Priser er hentet fra Azures offentlige pris-API samme dag (se «Kilder»).
+> Status 01.11.2026: Produksjon er rullet ut på https://middagskos.no og https://www.middagskos.no.
+> API, menyoppdatering og ekte KI-valg med Microsoft-Decision-1 er verifisert.
+> Eksisterende backend/lagring/Foundry ligger i **Norway East**, nettsiden i **West Europe**.
+> Prisene nedenfor er fortsatt anslag hentet 27.10.2026, ikke målt produksjonsforbruk.
 
 ---
 
@@ -68,12 +69,14 @@ anbefalte serverløse plan.
   på opptil et minutt etter pause, og mer å forvalte). Begge ble vurdert ut fra kjente vilkår; prisene
   ble *ikke* sjekket på nytt i dag.
 
-**Region: Sweden Central** for alt unntatt SWA-metadata (West Europe; SWA er global og bare noen
+**Anbefalt region ved nytt oppsett: Sweden Central** for alt unntatt SWA-metadata (West Europe; SWA er global og bare noen
 regioner kan velges). Flex Consumption har prisoppføringer i Norway East, men der koster utførelsestid
 0,000037 USD/GB-s mot 0,000026 i Sweden Central, North Europe og West Europe (+42 %). Sweden Central er
 nærmest Norge til standardpris, og Microsoft-Decision-1 kan kjøres i EU-datasonen derfra *(regionen for
 Decision-1 er ikke verifisert, se kap. 6)*. Sjekk at Flex fortsatt er tilgjengelig før utrulling:
 `az functionapp list-flexconsumption-locations -o table`.
+Det eksisterende produksjonsoppsettet bruker **Norway East**. Ikke forsøk å endre regionen ved en
+ny utrulling; `lokasjon` arver ressursgruppens region.
 
 **Ukentlig oppdatering: tidsutløseren i funksjonsappen**, ikke GitHub Actions-cron. GitHub skrur av
 planlagte arbeidsflyter etter 60 dager uten aktivitet i repoet, kallene ville kommet fra GitHubs
@@ -155,7 +158,11 @@ done
 ```bash
 az functionapp list-flexconsumption-locations --query "[].name" -o tsv | grep -i -E "sweden|norway|europe"
 RG=rg-middagskos
-az group create --name $RG --location swedencentral
+if [ "$(az group exists --name "$RG")" = "true" ]; then
+  az group show --name "$RG" --query "{name:name,location:location}" -o table
+else
+  az group create --name "$RG" --location swedencentral
+fi
 ```
 
 ### 3.4 Rull ut infrastrukturen
@@ -176,9 +183,17 @@ KV=$(az deployment group show -g $RG -n middagskos-init --query properties.outpu
 ```
 Vil du se endringene først: bytt `create` med `what-if`.
 
+`apexValideringstoken` er tomt når domenet allerede er validert; Azure returnerer da ikke
+`validationToken`. Bicep håndterer dette, slik at gjentatt utrulling også lykkes.
+Ved lokal Windows-feil med `charmap` fra `az bicep build --stdout`, bruk
+`az bicep build --file infra/main.bicep --outfile <midlertidig-jsonfil>` i stedet.
+
 Merk: `budsjettStart` i `main.bicepparam` må være første dag i inneværende eller en senere måned.
 
 ### 3.5 Legg API-nøkkelen i Key Vault og slå på KI
+**Bare for TypeSafe-alternativet.** Produksjon bruker nå Azure/Decision-1 og administrert identitet;
+følg kapittel 6 i stedet og behold `kiLeverandor = 'azure'`. Ikke kjør kommandoene nedenfor da.
+
 Nøkkelen skal aldri ligge i repoet, i parameterfiler eller i skallhistorikken:
 ```bash
 read -s -p "TypeSafe API-nøkkel: " NOKKEL; echo
@@ -474,17 +489,16 @@ Om Azure-kredittene dekker Decision-1 er heller ikke verifisert. Sjekk Cost Mana
 
 ---
 
-## 7. Hva som er stubbet eller ikke verifisert
+## 7. Verifisert drift og gjenværende begrensninger
 
-- **Ikke rullet ut.** Bicep er bygget og lintet lokalt (null feil, ingen advarsler om ukjente egenskaper),
-  men ikke testet mot Azure. Vanlige første-gangs-feil er manglende ressursleverandør, regionkvote for Flex
-  eller et lagringsnavn som er tatt.
-- **Foundry-modulen** (se kap. 6) er ikke verifisert.
-- **`maksInstanser = 10`**: Microsoft har tidligere krevd minst 40 for Flex. Avviser Azure verdien, sett 40.
-- **KI-modus i skyen** er testet lokalt med mock-klienten, ikke med en ekte nøkkel fra Azure.
-- **Oppdateringsjobben** er kjørt lokalt mot ekte data 27.10.2026 (Godtlevert 150 retter og HelloFresh 58
-  retter for 2026-W45, 4 nettkall). Regelmodus ga 5 retter uten tillegg for begge. Fra Azure er den ikke
-  kjørt. Leverandørene kan behandle trafikk fra skyens IP-adresser annerledes enn fra en hjemmeforbindelse.
+- **Rullet ut 01.11.2026:** Bicep, API og nettside på eksisterende ressurser i `rg-middagskos`.
+  Infrastrukturvalidering og gjentatt utrulling lykkes. `maksInstanser = 10` er akseptert i denne appen.
+- **KI-modus i skyen:** ekte Microsoft-Decision-1 med administrert identitet er verifisert i nettleseren,
+  inkludert kvote i Table Storage. Ingen TypeSafe-nøkkel eller Foundry-nøkkel er nødvendig.
+- **Oppdateringsjobben:** kjørt fra GitHub til Azure med funksjonsnøkkel; publiserer menydata i Blob og
+  lagrer SQLite-historikken. Leverandørene kan fortsatt endre sine API-er eller tilgjengelige uker.
+- **Foundry-modulen** for å opprette en ny modellressurs (kap. 6) er fortsatt ikke verifisert;
+  produksjon bruker den eksisterende ressursen `proj-middagskos-resource` og deploymenten `dep-decision-1`.
 - **Nettsiden** er bevisst enkel. Har kjernen et eget web-grensesnitt, kan det erstatte `web/` så lenge
   `staticwebapp.config.json` og `config.js` beholdes.
 

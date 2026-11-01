@@ -1,14 +1,23 @@
 # Ukentlig oppdatering og database
 
-`middagskos oppdater` henter kommende uker fra alle registrerte leverandører og lagrer dem i en lokal
+`middagskos oppdater` henter kommende uker fra matkassene og inneværende ukes middagstips fra Oda, og lagrer dem i en lokal
 SQLite-database (standard `~/.cache/middagskos/middagskos.sqlite`, eller `MIDDAGSKOS_DATABASE`).
 Kommandoen er idempotent: samme uke kan lagres mange ganger uten duplikater.
 
 ```bash
-middagskos oppdater                     # neste salgsuke + 2 uker til, alle leverandører
+middagskos oppdater                     # matkasser: neste salgsuke + 2; Oda: inneværende uke
 middagskos oppdater --fra-uke 2026-W40 --antall-uker 8 -l godtlevert
 middagskos velg --fra-database ~/.cache/middagskos/middagskos.sqlite -u 2026-W45 -r eksempler/regler.toml
 ```
+
+Oda følger ikke matkassenes bestillingsfrist. Etter tirsdag kan neste salgsuke ligge to uker frem,
+mens Oda fortsatt bare viser inneværende ukes tips. Standardoppdateringen henter derfor Oda én gang
+for den faktiske ISO-uken. Et eksplisitt `--fra-uke` beholder det valgte intervallet; uker Oda ikke
+tilbyr, rapporteres som tomme. Nettsiden merker standardvalget for Oda som «siste tips».
+
+I produksjon publiserer Azure-tidsutløseren menyene onsdag 05:00 UTC. For manuell publisering brukes
+Actions-arbeidsflyten **Oppdater menyer nå**, som kaller `POST /api/oppdater` med funksjonsnøkkel.
+Se [AZURE.md, 3.8](AZURE.md#38-første-deploy-og-første-oppdatering) for rekkefølgen etter første deploy.
 
 ## Historikk (engangsimport)
 
