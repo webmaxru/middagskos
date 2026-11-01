@@ -5,7 +5,7 @@ hva det koster ved 1 000 / 10 000 / 100 000 brukere, og nøyaktig hva som må gj
 for å få alt opp å gå.
 
 > Status 01.11.2026: Produksjon er rullet ut på https://middagskos.no og https://www.middagskos.no.
-> API, menyoppdatering og ekte KI-valg med Microsoft-Decision-1 er verifisert.
+> Ny brukerflate, lokale middagsvalg, KI-til-regler, menyoppdatering og ekte Decision-1-valg er verifisert.
 > Eksisterende backend/lagring/Foundry ligger i **Norway East**, nettsiden i **West Europe**.
 > Prisene nedenfor er fortsatt anslag hentet 27.10.2026, ikke målt produksjonsforbruk.
 
@@ -503,27 +503,50 @@ Om Azure-kredittene dekker Decision-1 er heller ikke verifisert. Sjekk Cost Mana
 
 ## 7. Verifisert drift og gjenværende begrensninger
 
-Produksjonskontroll 01.11.2026, etter publisering kl. 00:32 UTC:
+Produksjonskontroll 01.11.2026, etter UX-utgaven med API `b3b9361` og nettside `7031a8e`:
 
-| Leverandør | Publiserte uker | Retter per uke | Valgt med eksempelreglene |
+| Leverandør | Publiserte uker | Retter per uke | Valgt med nøytrale nettsidevalg |
 |---|---|---|---|
 | Godtlevert | 2026-W46–W48 | 150 | 5 |
 | HelloFresh | 2026-W46–W48 | 58 | 5 |
-| Kokkeløren | 2026-W46–W48 | 3 | 1 |
-| Oda | 2026-W44 (inneværende tips) | 4 | 1 |
+| Kokkeløren | 2026-W46–W48 | 3 | 3 |
+| Oda | 2026-W44 (inneværende tips) | 4 | 4 |
 
-Små menyer gir færre enn fem forslag når eksempelreglene filtrerer bort retter; nettsiden viser
-advarsler om dette. Oda har ikke de samme salgsukene som matkassene.
-I en ekte nettleser ble alle fire leverandørene valgt gjennom regelmodus, og Decision-1 returnerte
-fem menykontrollerte retter uten tillegg i KI-modus. Gjentatt KI-kall brukte bufferen.
-Mobilvisningen (390 px) hadde ikke horisontal overløp, begge egne domener og SWA-standardadressen
-lastet menyene uten JavaScript-feil, og `POST /api/oppdater` uten nøkkel svarte 401.
+Nettsiden starter nå uten de gamle familiespesifikke filtrene. Små menyer kan fortsatt gi færre
+enn fem forslag, og personlige filtre kan redusere antallet videre. Nettsiden varsler om dette.
+Oda har ikke de samme salgsukene som matkassene.
+
+En ekte Edge/Chromium-nettleser mot produksjon bekreftet følgende:
+
+- Alle fire leverandørene ga menykontrollerte retter uten pristillegg i regelmodus.
+- Ett av de 24 teksteksemplene ble tolket av Decision-1 til to personer, tre middager, uten svin,
+  og preferanse for supper/gryter. Ingen uomtalt utelukkelse av storfe ble lagt til.
+- Forslaget krevde uttrykkelig gjennomlesing før bruk. Egen lagring, sideomlasting og nytt
+  middagsvalg med profilen ga tre retter uten svin gjennom `/api/velg`, med **null nye KI-kall**.
+  Rå fritekst ble ikke lagret i profilen.
+- Ekte KI-valg ga tre retter og respekterte profilens svinefilter.
+- Numerisk tekst ble korrekt til fire personer, fem middager, minst to fiskemiddager,
+  maks én pastamiddag og maks 50 kr tillegg per rett for husholdningen.
+- Mobilvisning (390 px), lys/mørk visning, begge egne domener og SWA-standardadressen fungerte.
+  Ingen JavaScript-feil eller horisontal overløp ble funnet i de testede flytene.
+  Målte introduksjons-, navigasjons- og lagringstekster hadde minst 4,5:1 kontrast i begge temaer;
+  dette er ikke en full WCAG-revisjon.
+- Publiserte nettleserfiler hadde commit-versjonerte adresser og `Cache-Control: no-cache`.
+  `POST /api/oppdater` uten nøkkel svarte 401.
+
+CI kjørte **151 tester**: 103 for kjernen, 42 for API-et og 6 nettlesertester, i tillegg til
+JavaScript-syntaks, JSON-kontroll og Bicep-bygg/lint. Nettlesertestene dekker også manglende treff,
+feil/kvote, blokkert eller skadet lokal lagring, sletting og tastaturnavigasjon.
+Konvertering er fortsatt begrenset til synlige innstillinger; usikre eller ustøttede ønsker må
+kontrolleres, og blir ikke automatisk håndhevet uten KI. Se [brukerveiledningen](BRUKERVEILEDNING.md).
 
 Sporbare, vellykkede kjøringer:
-[Deploy API](https://github.com/webmaxru/middagskos/actions/runs/41256881799),
-[Deploy nettside](https://github.com/webmaxru/middagskos/actions/runs/41256972630) og
+[CI](https://github.com/webmaxru/middagskos/actions/runs/41261121341),
+[Deploy API](https://github.com/webmaxru/middagskos/actions/runs/41260836263),
+[Deploy nettside](https://github.com/webmaxru/middagskos/actions/runs/41261121345) og
 [Oppdater menyer nå](https://github.com/webmaxru/middagskos/actions/runs/41256986176).
 Infrastrukturutrullingen heter `middagskos-production-20261101` i `rg-middagskos`.
+UX-utgaven gjenbrukte infrastrukturen og modellen uten nye ressurser eller rettigheter.
 
 - **Rullet ut 01.11.2026:** Bicep, API og nettside på eksisterende ressurser i `rg-middagskos`.
   Infrastrukturvalidering og gjentatt utrulling lykkes. `maksInstanser = 10` er akseptert i denne appen.
@@ -533,8 +556,8 @@ Infrastrukturutrullingen heter `middagskos-production-20261101` i `rg-middagskos
   lagrer SQLite-historikken. Leverandørene kan fortsatt endre sine API-er eller tilgjengelige uker.
 - **Foundry-modulen** for å opprette en ny modellressurs (kap. 6) er fortsatt ikke verifisert;
   produksjon bruker den eksisterende ressursen `proj-middagskos-resource` og deploymenten `dep-decision-1`.
-- **Nettsiden** er bevisst enkel. Har kjernen et eget web-grensesnitt, kan det erstatte `web/` så lenge
-  `staticwebapp.config.json` og `config.js` beholdes.
+- **Nettsiden** bruker fortsatt vanlig HTML/CSS/JavaScript, med veiledede valg, 24 teksteksempler,
+  innebygd hjelp og lokal profil. Ingen konto eller teknisk regelfil er nødvendig.
 
 ---
 
