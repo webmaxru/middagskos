@@ -189,6 +189,35 @@ def test_eksempler_mobil_tastatur_og_fire_leverandorer(side, nettsted):
         side.screenshot(path=os.environ["MIDDAGSKOS_TEST_BILDE"])
 
 
+@pytest.mark.parametrize("tema", ["light", "dark"])
+def test_hjelpetekst_har_lesbar_kontrast(side, nettsted, tema):
+    side.goto(nettsted[0] + "/?scoutTheme=" + tema)
+    expect(side.locator("html")).to_have_attribute("data-theme", tema)
+    kontrast = side.evaluate(r"""() => {
+      const rgb = color => color.match(/[\d.]+/g).map(Number);
+      const luminance = color => color.map(v => {
+        const s = v / 255;
+        return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+      }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+      return ["nav a", ".ingress", ".trygghet", ".profilbar p"].map(selector => {
+        const el = document.querySelector(selector);
+        const layers = [];
+        for (let node = el; node; node = node.parentElement) {
+          layers.unshift(rgb(getComputedStyle(node).backgroundColor));
+        }
+        let bg = [255, 255, 255];
+        for (const layer of layers) {
+          const alpha = layer[3] ?? 1;
+          bg = bg.map((v, i) => layer[i] * alpha + v * (1 - alpha));
+        }
+        const a = luminance(rgb(getComputedStyle(el).color));
+        const b = luminance(bg);
+        return {selector, ratio: (Math.max(a, b) + .05) / (Math.min(a, b) + .05)};
+      });
+    }""")
+    assert all(k["ratio"] >= 4.5 for k in kontrast), kontrast
+
+
 def test_ingen_treff_feil_og_blokkert_lagring(side):
     side.locator(".utvidet summary").click()
     side.locator("#glutenfri").check()

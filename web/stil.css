@@ -53,6 +53,7 @@ html[data-theme="dark"] {
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; }
+html[data-theme="dark"] body { --cp-text-muted: var(--cp-text-soft); }
 [hidden] { display: none !important; }
 a { color: var(--cp-accent); text-underline-offset: 4px; }
 button, input, select, textarea { font: inherit; }
@@ -102,7 +103,7 @@ nav a:hover { color: var(--cp-accent); }
 .seksjonshode { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .seksjonshode p:last-child { margin-bottom: 0; color: var(--cp-text-muted); }
 .profilbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; background: var(--cp-accent-soft); border: 1px solid var(--cp-border); border-radius: 16px; }
-.profilbar p { margin: 4px 0 0; color: var(--cp-text-muted); font-size: .85rem; }
+.profilbar p { margin: 4px 0 0; color: var(--cp-text); font-size: .85rem; }
 .liten { font-size: .82rem; color: var(--cp-text-muted); }
 .profilbar + .liten { padding: 8px 4px; margin-bottom: 12px; }
 .arbeidsfelt { padding: 0; margin: 0; border: 0; min-width: 0; }
