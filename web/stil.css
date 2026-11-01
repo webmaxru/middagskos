@@ -289,7 +289,7 @@ summary:focus-visible { outline-offset: 0; border-radius: 12px; }
 .utvikler .overlinje { color: #7DD3FC; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .16em; }
 .utvikler h2 { margin: 0 0 .4rem; color: #FFFFFF; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); }
 .utvikler-ingress { max-width: 48rem; margin: 0; color: var(--u-muted); font-size: .88rem; line-height: 1.5; }
-.utvikler .knapper { flex: 0 0 auto; }
+.utvikler .knapper { flex: 0 1 auto; }
 .utvikler .knapp.sekundaer { background-color: transparent; border-color: var(--u-btn); color: var(--u-text); }
 .utvikler .knapp.sekundaer:hover:not(:disabled) { background-color: #2A1F3D; border-color: #C4B5FD; color: #FFFFFF; }
 .utvikler .knapp.diskret { color: var(--u-muted); }
@@ -405,8 +405,17 @@ summary:focus-visible { outline-offset: 0; border-radius: 12px; }
 /* ---------- Smale skjermer: ønskefeltet skal vises uten rulling ---------- */
 @media (max-width: 39.99rem) {
   .ingress { display: none; }
+  .innledning { column-gap: 0; }
   /* Fanen over sier allerede det samme, så etiketten er bare synlig for skjermlesere her. */
   .skrivelabel { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  /* Hjelpeteksten ligger under feltet her, så tekstfeltet kommer høyere opp også med brede skrifttyper.
+     Bare utseendet endres; rekkefølgen for tastatur og skjermleser er den samme. */
+  .ki-venstre { display: flex; flex-direction: column; }
+  .tekstinfo { display: contents; }
+  #onsker { order: 1; }
+  .tegn { order: 2; align-self: flex-end; margin-top: .3rem; }
+  #onsker-hjelp { order: 3; margin: .1rem 0 .2rem; }
+  .ideer { order: 4; margin-top: .3rem; }
 }
 
 /* ---------- Storre skjermer ---------- */

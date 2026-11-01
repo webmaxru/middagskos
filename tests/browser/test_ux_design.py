@@ -110,7 +110,11 @@ def rull_sideveis_feil(side):
           const bredde = document.documentElement.clientWidth;
           const rot = document.documentElement.scrollWidth, kropp = document.body.scrollWidth;
           if (rot <= bredde && kropp <= bredde) return null;
-          const ut = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > bredde + 0.5)
+          // Det som ligger i en egen rullbar beholder (som brikkene i det lagrede filteret) gir ikke sidelengs rulling.
+          const klippet = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+            if (getComputedStyle(p).overflowX !== 'visible' && p.getBoundingClientRect().right <= bredde + 0.5) return true; }
+            return false; };
+          const ut = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > bredde + 0.5 && !klippet(e))
             .slice(0, 6).map((e) => e.localName + (e.id ? '#' + e.id : '') + '.' + [...e.classList].join('.') + ' ' + Math.round(e.getBoundingClientRect().right));
           return { bredde, rot, kropp, ut };
         }""")
