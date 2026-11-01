@@ -476,11 +476,15 @@ push til main → CI (tester, Bicep, nettlesertester) → Deploy API (røyktest)
   kjøres. En utrulling som er i gang blir ikke avbrutt av nyere pushes.
 - **Rull ut på nytt uten ny commit:** Actions → **CI/CD** → *Run workflow*, eller
   `gh workflow run pipeline.yml --ref main`. En feilet kjøring kan også kjøres på nytt
-  (`gh run rerun <id> --failed`).
+  (`gh run rerun <id> --failed`; bare de feilede jobbene kjøres, så en forbigående feil koster ett minutt).
+- **Ett nytt forsøk av nettside-opplastingen.** Static Web Apps svarte én gang «No corresponding deployment»
+  på statusavspørringen, selv om innholdet ble publisert. Derfor prøver **Deploy nettside** opplastingen én gang
+  til hvis den feiler (samme innhold), og sluttkontrollen avgjør om den nye siden faktisk er oppe.
 - **Ikke automatisk:** infrastruktur (`infra.yml`, trenger ekstra rettigheter) og menyoppdatering
   (`oppdater.yml`) kjøres manuelt.
 - **Pull requests** kjører bare CI. Slås de sammen med `main`, rulles de ut.
-- **Forbruk:** omtrent 10–15 runner-minutter per kjøring, mest til nettlesertestene. Private repoer har en
+- **Forbruk:** omtrent 4–5 minutter fra push til ferdig kjøring (kjørt: 233 sekunder jobbtid, avrundet til 6
+  betalte runner-minutter), mest til nettlesertestene. Private repoer har en
   månedlig gratiskvote, og dokumentasjonsendringer koster ingenting fordi de hopper over flyten.
 - AI-agenter følger [`.github/copilot-instructions.md`](../.github/copilot-instructions.md): kontrollere, pushe,
   følge kjøringen til den er grønn og verifisere produksjon etter hver endring.
@@ -608,12 +612,29 @@ En ekte Edge/Chromium-nettleser mot produksjon bekreftet følgende:
 
 Endret etter denne kontrollen: Kokkeløren er fjernet, pristillegg er et av/på-valg (`unnga_tillegg`) i
 stedet for en kronegrense, og «Velg middager med KI» gjør tolking og vurdering i ett kall (`/velg-ki` med
-`tolk`). Punktene over om å godta et forslag og «maks 50 kr tillegg» beskriver utgaven før dette, og
-kontrollen er ikke gjentatt.
+`tolk`). Punktene over om å godta et forslag og «maks 50 kr tillegg» beskriver utgaven før dette. Den nye
+utgaven er kontrollert i avsnittet under, men ikke alle punktene over er gjentatt.
 
-CI kjørte **151 tester**: 103 for kjernen, 42 for API-et og 6 nettlesertester, i tillegg til
-JavaScript-syntaks, JSON-kontroll og Bicep-bygg/lint. Nettlesertestene dekker også manglende treff,
-feil/kvote, blokkert eller skadet lokal lagring, sletting og tastaturnavigasjon.
+Produksjonskontroll 01.11.2026 av redesignet og den automatiske utrullingen, commit `9182a12`
+([CI/CD-kjøringen](https://github.com/webmaxru/middagskos/actions/runs/41331702386)): CI, Deploy API og
+Deploy nettside, inkludert kontrollen av den publiserte siden, ble grønne. Første forsøk av nettside-opplastingen
+feilet fordi Static Web Apps svarte «No corresponding deployment», selv om innholdet var publisert. En ny kjøring
+av den feilede jobben lyktes, og derfor prøver Deploy nettside nå opplastingen én gang til.
+
+- Nettsiden viser commit `9182a12` (`?v=` på skript og stil), uten Kokkeløren og uten hero. «Beskriv hva dere
+  liker» med sparkles-ikon er standardvalget, «Unngå retter med pristillegg» er avkrysset som standard, og
+  utviklerlenken finnes.
+- Tekstfeltet ligger helt innenfor første skjerm på 390×844, 360×640 og 1280×800, uten sideveis rulling
+  (Edge mot produksjon).
+- API-et: `/helse` er ok, `/innstillinger` har `unnga_tillegg: true` som standard, og `/uker` nevner ikke Kokkeløren.
+- Ett ekte kall til `/velg-ki`: tre retter fra `microsoft-decision-1`, 8066 tokens inn og 125 ut, med logg og
+  et filter som kan lagres.
+
+CI kjører nå **276 tester**: 102 for kjernen, 90 for API-et og 84 nettlesertester (pluss én forventet feil),
+i tillegg til JavaScript-syntaks, JSON-kontroll og Bicep-bygg/lint. Nettlesertestene dekker også manglende treff,
+feil/kvote, blokkert eller skadet lokal lagring, sletting, tastaturnavigasjon, og at tekstfeltet ligger i første
+skjerm uten sideveis rulling fra 320 til 1280 px. De kjører på Linux i CI og på Windows lokalt; brede
+standardskrifter på Linux ga andre linjeskift enn Windows, og layouten er rettet slik at begge består.
 Tolkingen er fortsatt begrenset til synlige innstillinger; usikre eller ustøttede ønsker gir en advarsel og
 blir ikke håndhevet av filteret. Se [brukerveiledningen](BRUKERVEILEDNING.md).
 

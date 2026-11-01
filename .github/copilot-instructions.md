@@ -18,8 +18,9 @@ API, then the web site. Never leave finished work uncommitted or unpushed. After
 2. **Push.** Stage only what you meant to change (read `git status`), commit with a clear message, then
    `git push origin main`.
 3. **Watch the run.** `gh run list --workflow pipeline.yml --branch main --limit 1`, then
-   `gh run watch <run-id> --exit-status` (about 10 minutes). If it fails, read `gh run view <run-id> --log-failed`,
-   fix forward (or `git revert <sha>`) and push again. Do not stop at a red run.
+   `gh run watch <run-id> --exit-status` (about 5 minutes). If it fails, read `gh run view <run-id> --log-failed`.
+   A transient failure (network, an Azure status glitch) is fixed with `gh run rerun <run-id> --failed`; a real
+   one is fixed forward (or `git revert <sha>`) and pushed again. Do not stop at a red run.
 4. **Verify live.** `https://www.middagskos.no/` serves your commit (the `?v=` on its script and style tags is the
    commit SHA) and `https://middagskos-prod-api-uhu77n.azurewebsites.net/api/helse` returns `"status":"ok"`.
    Exercise the changed behaviour as well when you can.

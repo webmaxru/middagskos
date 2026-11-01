@@ -57,7 +57,21 @@ jobs:
           done
           echo "::error::Profil-API-et er ikke klart (mangler «unnga_tillegg»). Eksisterende nettside beholdes."; exit 1
 
+      # SWA-tjenesten svarte én gang «No corresponding deployment» på statusavspørringen, selv om innholdet var
+      # publisert. Samme innhold kan trygt lastes opp på nytt; kontrollen under avgjør om siden er oppe.
       - name: Deploy til Static Web Apps
+        id: swa
+        continue-on-error: true
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: web
+          api_location: ""
+          skip_app_build: true
+
+      - name: Deploy til Static Web Apps (nytt forsøk)
+        if: steps.swa.outcome == 'failure'
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
