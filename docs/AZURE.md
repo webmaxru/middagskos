@@ -491,6 +491,28 @@ Om Azure-kredittene dekker Decision-1 er heller ikke verifisert. Sjekk Cost Mana
 
 ## 7. Verifisert drift og gjenværende begrensninger
 
+Produksjonskontroll 01.11.2026, etter publisering kl. 00:32 UTC:
+
+| Leverandør | Publiserte uker | Retter per uke | Valgt med eksempelreglene |
+|---|---|---|---|
+| Godtlevert | 2026-W46–W48 | 150 | 5 |
+| HelloFresh | 2026-W46–W48 | 58 | 5 |
+| Kokkeløren | 2026-W46–W48 | 3 | 1 |
+| Oda | 2026-W44 (inneværende tips) | 4 | 1 |
+
+Små menyer gir færre enn fem forslag når eksempelreglene filtrerer bort retter; nettsiden viser
+advarsler om dette. Oda har ikke de samme salgsukene som matkassene.
+I en ekte nettleser ble alle fire leverandørene valgt gjennom regelmodus, og Decision-1 returnerte
+fem menykontrollerte retter uten tillegg i KI-modus. Gjentatt KI-kall brukte bufferen.
+Mobilvisningen (390 px) hadde ikke horisontal overløp, begge egne domener og SWA-standardadressen
+lastet menyene uten JavaScript-feil, og `POST /api/oppdater` uten nøkkel svarte 401.
+
+Sporbare, vellykkede kjøringer:
+[Deploy API](https://github.com/webmaxru/middagskos/actions/runs/41256881799),
+[Deploy nettside](https://github.com/webmaxru/middagskos/actions/runs/41256972630) og
+[Oppdater menyer nå](https://github.com/webmaxru/middagskos/actions/runs/41256986176).
+Infrastrukturutrullingen heter `middagskos-production-20261101` i `rg-middagskos`.
+
 - **Rullet ut 01.11.2026:** Bicep, API og nettside på eksisterende ressurser i `rg-middagskos`.
   Infrastrukturvalidering og gjentatt utrulling lykkes. `maksInstanser = 10` er akseptert i denne appen.
 - **KI-modus i skyen:** ekte Microsoft-Decision-1 med administrert identitet er verifisert i nettleseren,
