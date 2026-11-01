@@ -39,6 +39,32 @@ STANDARD = {
     "kosthold": "alle", "glutenfri": False, "laktosefri": False,
     "unnga_protein": [], "favoritter": [], "unnga_tilbehor": [],
 }
+OMTALT = {
+    "kosthold": {
+        "vegetar": r"vegetar|vegetarian",
+        "pescetariansk": r"pescet|fisk.*vegetar|vegetar.*fisk|uten kjøtt|ikke kjøtt",
+    },
+    "unnga_protein": {
+        "svin": r"svin|bacon|pork|rødt kjøtt",
+        "storfe": r"storfe|biff|okse|beef|rødt kjøtt",
+        "kylling": r"kylling|fjærfe|chicken|poultry",
+        "lam": r"\blam\b|lamme|lamb|rødt kjøtt",
+        "vilt": r"vilt|hjort|reinsdyr|elg|rødt kjøtt",
+        "fisk": r"fisk|sjømat|seafood|fish",
+        "vegetar": r"vegetar|vegetarian",
+    },
+    "favoritter": {k: k for k in VALG["favoritter"]},
+    "unnga_tilbehor": {k: k for k in VALG["unnga_tilbehor"]},
+}
+TALL_OMTALT = {
+    "porsjoner": r"person|porsjon|voksne|barn|vi er|people|portions",
+    "antall_retter": r"middag|retter|dinners|meals",
+    "fisk_min": r"fisk|sjømat|fish|seafood",
+    "pasta_maks": r"pasta",
+    "maks_tillegg_kr": r"tillegg|surcharge|extra",
+    "maks_kcal": r"kcal|kalori|calori",
+    "min_protein": r"protein",
+}
 
 
 def skjema() -> dict:
@@ -144,6 +170,9 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
         p[felt] = utgangspunkt[felt]
     sporsmal, mapping = {}, {}
 
+    def omtalt(monster):
+        return bool(re.search(monster, onsker, re.IGNORECASE))
+
     def spm(felt, verdi, instruks):
         navn = f"p{len(sporsmal)}"
         sporsmal[navn] = {"type": "noul", "instructions":
@@ -152,7 +181,7 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
         mapping[navn] = (felt, verdi)
 
     for verdi, navn in VALG["kosthold"].items():
-        if verdi != "alle":
+        if verdi != "alle" and omtalt(OMTALT["kosthold"][verdi]):
             spm("kosthold", verdi, f"The entire plan must be {navn} ({verdi}).")
     for felt, instruks in (
         ("unnga_protein", "Do not serve meals containing or based on: "),
@@ -160,9 +189,12 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
         ("unnga_tilbehor", "Avoid this side dish: "),
     ):
         for verdi, navn in VALG[felt].items():
-            spm(felt, verdi, instruks + navn)
-    spm("glutenfri", True, "Require meals without gluten.")
-    spm("laktosefri", True, "Require meals without milk/lactose.")
+            if omtalt(OMTALT[felt][verdi]):
+                spm(felt, verdi, instruks + navn)
+    if omtalt(r"gluten|cøliaki"):
+        spm("glutenfri", True, "Require meals without gluten.")
+    if omtalt(r"melk|laktose|milk|lactose|dairy"):
+        spm("laktosefri", True, "Require meals without milk/lactose.")
     tall_i_tekst = {int(n) for n in re.findall(r"(?<![\d.,])\b\d+\b(?![.,]\d)", onsker)}
     for felt, instruks, kandidater in (
         ("porsjoner", "The household wants this exact number of portions/people: ", range(1, 7)),
@@ -174,10 +206,13 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
         ("maks_kcal", "The maximum calories per portion is exactly: ", tall_i_tekst),
         ("min_protein", "The minimum grams of protein per portion is exactly: ", tall_i_tekst),
     ):
+        if not omtalt(TALL_OMTALT[felt]):
+            continue
         for verdi in sorted(kandidater):
             if TALL[felt][1] <= verdi <= TALL[felt][2]:
                 spm(felt, verdi, instruks + str(verdi))
-    spm("maks_tillegg_kr", -1, "The household explicitly allows unlimited surcharges.")
+    if omtalt(TALL_OMTALT["maks_tillegg_kr"]):
+        spm("maks_tillegg_kr", -1, "The household explicitly allows unlimited surcharges.")
     sporsmal["utenfor"] = {"type": "noul", "instructions":
         "Does the household request anything beyond these supported settings: portions, dinner count, "
         "maximum whole-dish surcharge, vegetarian/pescetarian, avoiding named main proteins or side dishes, "

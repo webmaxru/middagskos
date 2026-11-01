@@ -49,7 +49,9 @@ aldri nøkkelen til logg.
 ## Buffer og kvote
 
 Svaret bufres per (leverandør, uke, modell, nøyaktig forespørsel). Samme ønsker mot samme meny koster
-derfor ingenting andre gang, og teller ikke mot kvoten. Kvoten telles per bruker og menyuke:
+derfor ingenting ved buffertreff, og teller da ikke mot kvoten. Bufferten er lokal per
+Functions-instans; ved skalering kan et nytt kall gå til en instans uten samme buffer.
+Kvoten telles per bruker og menyuke:
 lokal JSON-fil i kommandolinjen, Azure Table Storage i sky-API-et.
 
 ## Målinger (ekte kjøringer 27.10.2026, uke 45, `jev-1.14.0`)
@@ -72,7 +74,9 @@ evaluert – tre kjøringer er ikke en evaluering.
 Nettsiden tilbyr også **Gjør teksten til faste valg**. `POST /api/tolk-onsker` bruker den samme
 Decision-1-klienten, men spør om avgrensede preferanser i stedet for om enkeltretter.
 Modellen velger ikke kode, JSON-nøkler eller TOML: serveren bygger et validert profilobjekt og
-regelsett fra en tillatt liste. Bare sikre svar tas med; usikkerhet og ustøttede ønsker varsles.
+regelsett fra en tillatt liste. Spørsmål om konkrete matvalg og næringsgrenser stilles bare når
+tilhørende ord er nevnt i teksten, slik at modellen ikke kan legge til en helt uomtalt utelukkelse.
+Bare sikre svar tas med; usikkerhet og ustøttede ønsker varsles.
 Manglende, ugyldige eller motstridende svar avvises uten å endre skjemaet.
 
 Brukeren må kontrollere og godta forslaget før det settes inn i skjemaet, og lagring i nettleseren

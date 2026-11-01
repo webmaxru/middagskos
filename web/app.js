@@ -2,6 +2,7 @@
 
 const API = (window.MIDDAGSKOS_API || "/api").replace(/\/$/, "");
 const PROFIL_NOKKEL = "middagskos-profil-v1";
+const RULLING = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 const $ = (id) => document.getElementById(id);
 let skjema, indeks, opptatt = false, menyKlar = false, menySekvens = 0, kvoteSekvens = 0;
 let forslag = null, midlertidigId = null, tilgjengeligePorsjoner = [];
@@ -119,11 +120,11 @@ function klargjorSkjema() {
   try {
     const lagret = localStorage.getItem(PROFIL_NOKKEL);
     if (lagret) {
+      $("slett").disabled = false;
       const data = JSON.parse(lagret);
       visProfil(data.profil);
       if (Object.hasOwn(indeks.leverandorer, data.leverandor)) $("leverandor").value = data.leverandor;
       $("lagringsstatus").textContent = "Lagrede valg er hentet fra denne nettleseren.";
-      $("slett").disabled = false;
     }
   } catch (_) {
     $("lagringsstatus").textContent = "Lagring er blokkert, eller profilen kunne ikke leses. Du kan fortsatt velge middager.";
@@ -271,7 +272,7 @@ function visResultat(res) {
     detaljer.append(ul); r.append(detaljer);
   }
   if (res.opplysning_annonselenker) r.append(element("p", res.opplysning_annonselenker, "liten"));
-  tittel.focus({ preventScroll: true }); r.scrollIntoView({ block: "start", behavior: "smooth" });
+  tittel.focus({ preventScroll: true }); r.scrollIntoView({ block: "start", behavior: RULLING });
 }
 
 async function kjor(modus) {
@@ -302,10 +303,10 @@ async function kjor(modus) {
       $("tolk-advarsler").replaceChildren(...(data.advarsler || []).map((s) => element("p", s, "advarsel")));
       $("tolking").hidden = false;
       $("tolk-tittel").focus({ preventScroll: true });
-      $("tolking").scrollIntoView({ block: "center", behavior: "smooth" });
+      $("tolking").scrollIntoView({ block: "center", behavior: RULLING });
     } else visResultat(data);
   } catch (feil) {
-    melding(feil.message, true); $("melding").scrollIntoView({ block: "center", behavior: "smooth" });
+    melding(feil.message, true); $("melding").scrollIntoView({ block: "center", behavior: RULLING });
   } finally {
     opptatt = false; $("arbeidsstatus").hidden = true; settTilgjengelighet();
     try { $("slett").disabled = !localStorage.getItem(PROFIL_NOKKEL); } catch (_) { $("slett").disabled = true; }

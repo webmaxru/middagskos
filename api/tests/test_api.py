@@ -195,6 +195,24 @@ def test_tolk_avviser_ufullstendig_modell_og_teller_forsok(cache):
     assert vakt.gjenstaar("tolk-bruker", UKE) == 0
 
 
+def test_tolk_spor_ikke_om_mat_eller_grenser_som_ikke_er_nevnt():
+    from middagskos.ki.klient import Svar
+    from middagskos_api import profil
+
+    class OverivrigModell:
+        def vurder(self, tilstand, sporsmal):
+            tekst = " ".join(s["instructions"] for n, s in sporsmal.items() if n != "utenfor")
+            assert "Storfe" not in tekst
+            assert "gluten" not in tekst
+            assert "calories" not in tekst
+            return Svar({n: 0.99 if n != "utenfor" else 0.01 for n in sporsmal}, "test")
+
+    resultat = profil.tolk("Ingen svin. Gjerne supper og gryter.", OverivrigModell(), profil.STANDARD)
+    assert resultat["profil"]["unnga_protein"] == ["svin"]
+    assert set(resultat["profil"]["favoritter"]) == {"suppe", "gryte"}
+    assert resultat["profil"]["maks_kcal"] is None
+
+
 @pytest.mark.parametrize("endring,status", [
     ({"onsker": ""}, 400), ({"onsker": "x" * 2001}, 413), ({"bruker": "x"}, 400),
     ({"profil": {"kosthold": []}}, 400),

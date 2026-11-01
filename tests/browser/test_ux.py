@@ -210,3 +210,14 @@ def test_ingen_treff_feil_og_blokkert_lagring(side):
     expect(side.locator("#tolking")).not_to_be_visible()
     side.locator("#fane-regler").click()
     expect(side.locator("#knapp-regler")).to_be_enabled()
+
+
+def test_skadet_lagret_profil_kan_slettes(side):
+    side.evaluate("localStorage.setItem('middagskos-profil-v1', 'ikke json')")
+    side.reload()
+    expect(side.locator("#knapp-regler")).to_be_enabled()
+    expect(side.locator("#lagringsstatus")).to_contain_text("kunne ikke leses")
+    expect(side.locator("#slett")).to_be_enabled()
+    side.on("dialog", lambda d: d.accept())
+    side.locator("#slett").click()
+    assert side.evaluate("localStorage.getItem('middagskos-profil-v1')") is None
