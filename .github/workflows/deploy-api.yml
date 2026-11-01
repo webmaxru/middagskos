@@ -1,9 +1,10 @@
 # Bygger og deployer backend (Azure Functions Flex Consumption) med OIDC – ingen lagrede passord.
 # Kalles av CI/CD-flyten (pipeline.yml) etter grønn CI, og kan kjøres manuelt for å rulle ut main på nytt.
 #
-# Krever (se docs/AZURE.md):
+# Krever (se docs/AZURE.md), alle i miljøet «produksjon»:
 #   secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
 #   vars:    MIDDAGSKOS_FUNKSJONSAPP (navnet fra utdataene til Bicep-deployen)
+# pipeline.yml må kalle denne med «secrets: inherit», ellers er hemmelighetene tomme.
 name: Deploy API
 
 on:

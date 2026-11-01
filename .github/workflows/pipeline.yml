@@ -27,15 +27,19 @@ jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
+  # Hemmelighetene ligger i miljøet «produksjon». Uten «secrets: inherit» er de tomme i den kalte
+  # arbeidsflyten, selv om jobben der velger miljøet (variablene fungerer uansett).
   deploy-api:
     needs: ci
     permissions:
       id-token: write   # OIDC-token til Azure
       contents: read
     uses: ./.github/workflows/deploy-api.yml
+    secrets: inherit
 
   deploy-web:
     needs: [ci, deploy-api]
     permissions:
       contents: read
     uses: ./.github/workflows/deploy-web.yml
+    secrets: inherit

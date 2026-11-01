@@ -1,10 +1,11 @@
 # Deployer frontend til Azure Static Web Apps (Free).
 # Kalles av CI/CD-flyten (pipeline.yml) etter at API-et er rullet ut, og kan kjøres manuelt.
 #
-# Krever (se docs/AZURE.md):
+# Krever (se docs/AZURE.md), alle i miljøet «produksjon»:
 #   secrets: AZURE_STATIC_WEB_APPS_API_TOKEN  (az staticwebapp secrets list …)
 #   vars:    MIDDAGSKOS_API_URL               (f.eks. https://<funksjonsapp>.azurewebsites.net/api)
 #            MIDDAGSKOS_NETTSIDE_URL          (valgfri: adressen brukerne bruker; brukes til sluttkontrollen)
+# pipeline.yml må kalle denne med «secrets: inherit», ellers er hemmeligheten tom.
 name: Deploy nettside
 
 on:

@@ -467,6 +467,11 @@ push til main → CI (tester, Bicep, nettlesertester) → Deploy API (røyktest)
   `MIDDAGSKOS_NETTSIDE_URL` viser den nye commit-versjonen (`?v=<commit>`). Mellom API-utrullingen og
   nettsiden går det noen minutter der en åpen, gammel fane kan få «Last siden på nytt», så API-endringer skal
   være bakoverkompatible.
+- **Hemmeligheter i kalte arbeidsflyter.** Hemmelighetene ligger i miljøet `produksjon`. En kalt arbeidsflyt
+  får dem bare når kalleren sender dem videre, derfor har `deploy-api` og `deploy-web` i `pipeline.yml`
+  `secrets: inherit`. Uten det er `AZURE_CLIENT_ID` osv. tomme og innloggingen feiler med «Not all values are
+  present». Miljøvariabler (`vars.*`) fungerer uten dette. Kjøres Deploy API/Deploy nettside manuelt, er de
+  toppnivå-arbeidsflyter og trenger ingenting ekstra.
 - **Én utrulling om gangen.** Pushes som kommer mens en kjøring pågår, venter, og bare den nyeste av dem
   kjøres. En utrulling som er i gang blir ikke avbrutt av nyere pushes.
 - **Rull ut på nytt uten ny commit:** Actions → **CI/CD** → *Run workflow*, eller

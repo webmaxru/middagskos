@@ -39,6 +39,8 @@ The work is not done until the run is green and production shows it.
 - Redeploy `main` without a new commit: `gh workflow run pipeline.yml --ref main`.
 - Deploy only through the pipeline (OIDC, no stored passwords). No hand-run `az` or `func` deployments, and do not
   change the secrets or variables of the `produksjon` environment.
+- Keep `secrets: inherit` on the deploy jobs in `pipeline.yml`. The secrets live in the `produksjon` environment, and
+  a called workflow sees them as empty (login fails with "Not all values are present") unless the caller passes them.
 - Never force-push `main`, and never commit secrets (`.env`, `local.settings.json`, keys, tokens).
 - If you cannot push to `main` (for example a cloud agent working on a branch), open a pull request with
   `gh pr create`. CI runs on it, and merging it to `main` deploys.
