@@ -213,6 +213,40 @@ def test_tolk_spor_ikke_om_mat_eller_grenser_som_ikke_er_nevnt():
     assert resultat["profil"]["maks_kcal"] is None
 
 
+@pytest.mark.parametrize("onsker", [
+    "Fem middager for fire personer. Minst to fiskemiddager og maks én pastamiddag.",
+    "Vi vil ha minst 2 middager med fisk.",
+    "Gjerne to sjømatretter.",
+])
+def test_tolk_fisketall_forankres_i_teksten_ikke_underforstatte_minimum(onsker):
+    from middagskos.ki.klient import Svar
+    from middagskos_api import profil
+
+    class MinimumModell:
+        def vurder(self, tilstand, sporsmal):
+            # A lower minimum can also be true; do not ask about unmentioned counts.
+            return Svar({
+                n: 0.99 if "count or minimum" in s["instructions"] else 0.01
+                for n, s in sporsmal.items()
+            }, "test")
+
+    resultat = profil.tolk(onsker, MinimumModell(), profil.STANDARD)
+    assert resultat["profil"]["fisk_min"] == 2
+    assert resultat["regler"]["krav"][0]["antall"] == 2
+
+
+def test_tolk_fisketall_overstyrer_ikke_modellens_avvisning():
+    from middagskos.ki.klient import Svar
+    from middagskos_api import profil
+
+    class Avvisning:
+        def vurder(self, tilstand, sporsmal):
+            return Svar({n: 0.01 for n in sporsmal}, "test")
+
+    resultat = profil.tolk("Vi vil ikke ha to fiskemiddager.", Avvisning(), profil.STANDARD)
+    assert resultat["profil"]["fisk_min"] == 0
+
+
 @pytest.mark.parametrize("endring,status", [
     ({"onsker": ""}, 400), ({"onsker": "x" * 2001}, 413), ({"bruker": "x"}, 400),
     ({"profil": {"kosthold": []}}, 400),

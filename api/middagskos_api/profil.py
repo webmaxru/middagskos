@@ -65,6 +65,10 @@ TALL_OMTALT = {
     "maks_kcal": r"kcal|kalori|calori",
     "min_protein": r"protein",
 }
+ANTALLSORD = {
+    "en": 1, "én": 1, "ett": 1, "to": 2, "tre": 3, "fire": 4,
+    "fem": 5, "seks": 6, "sju": 7, "syv": 7,
+}
 
 
 def skjema() -> dict:
@@ -196,6 +200,16 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
     if omtalt(r"melk|laktose|milk|lactose|dairy"):
         spm("laktosefri", True, "Require meals without milk/lactose.")
     tall_i_tekst = {int(n) for n in re.findall(r"(?<![\d.,])\b\d+\b(?![.,]\d)", onsker)}
+    fisk_antall = {}
+    for treff in re.finditer(
+        r"(?<![\d.,])\b(\d+|" + "|".join(ANTALLSORD) + r")\s+"
+        r"(?:(?:fiske|sjømat)(?:middag(?:er)?|rett(?:er)?)|"
+        r"(?:middag(?:er)?|rett(?:er)?)\s+med\s+(?:fisk|sjømat))\b",
+        onsker, re.IGNORECASE,
+    ):
+        tekst = treff.group(1).lower()
+        antall = int(tekst) if tekst.isdigit() else ANTALLSORD[tekst]
+        fisk_antall[antall] = treff.group(0)
     for felt, instruks, kandidater in (
         ("porsjoner", "The household wants this exact number of portions/people: ", range(1, 7)),
         ("antall_retter", "The plan should contain this exact number of dinners: ", range(1, 8)),
@@ -207,6 +221,12 @@ def tolk(onsker: str, klient, utgangspunkt: dict) -> dict:
         ("min_protein", "The minimum grams of protein per portion is exactly: ", tall_i_tekst),
     ):
         if not omtalt(TALL_OMTALT[felt]):
+            continue
+        if felt == "fisk_min" and fisk_antall:
+            for verdi, sitat in fisk_antall.items():
+                if 1 <= verdi <= TALL["fisk_min"][2]:
+                    spm(felt, verdi, f"The household requests {verdi} fish/seafood dinners as a desired "
+                        f"count or minimum, not a maximum. The count is written as: {sitat!r}.")
             continue
         for verdi in sorted(kandidater):
             if TALL[felt][1] <= verdi <= TALL[felt][2]:

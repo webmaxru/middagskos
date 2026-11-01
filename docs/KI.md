@@ -76,6 +76,8 @@ Decision-1-klienten, men spør om avgrensede preferanser i stedet for om enkeltr
 Modellen velger ikke kode, JSON-nøkler eller TOML: serveren bygger et validert profilobjekt og
 regelsett fra en tillatt liste. Spørsmål om konkrete matvalg og næringsgrenser stilles bare når
 tilhørende ord er nevnt i teksten, slik at modellen ikke kan legge til en helt uomtalt utelukkelse.
+Eksplisitte fisketall som «to fiskemiddager» brukes som tallkandidater; modellen vurderer fortsatt
+om tallet er et ønsket antall/minimum, ikke en øvre grense eller et avvist ønske.
 Bare sikre svar tas med; usikkerhet og ustøttede ønsker varsles.
 Manglende, ugyldige eller motstridende svar avvises uten å endre skjemaet.
 
