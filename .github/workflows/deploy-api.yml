@@ -1,4 +1,5 @@
 # Bygger og deployer backend (Azure Functions Flex Consumption) med OIDC – ingen lagrede passord.
+# Kalles av CI/CD-flyten (pipeline.yml) etter grønn CI, og kan kjøres manuelt for å rulle ut main på nytt.
 #
 # Krever (se docs/AZURE.md):
 #   secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
@@ -6,13 +7,7 @@
 name: Deploy API
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "api/**"
-      - "middagskos/**"
-      - "eksempler/**"
-      - ".github/workflows/deploy-api.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -26,6 +21,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: produksjon
     steps:
       - uses: actions/checkout@v4

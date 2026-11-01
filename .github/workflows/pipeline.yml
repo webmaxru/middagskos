@@ -1,0 +1,41 @@
+# CI/CD: hver push til main testes og rulles ut automatisk, først API-et og så nettsiden.
+# Rød CI stopper alt. API-et går først fordi nettsiden bruker nye API-felt (nettsiden venter dessuten
+# på det nye skjemaet før den publiseres). Endringer som bare gjelder dokumentasjon starter ikke flyten,
+# siden det ikke er noe å rulle ut. Kjør arbeidsflyten manuelt for å rulle ut main på nytt uten ny commit.
+# Se docs/AZURE.md, «Utrulling ved hver push».
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Én utrulling om gangen. En kjøring som venter blir erstattet av en nyere, så main alltid rulles ut
+# i sin nyeste tilstand uten at en utrulling som er i gang avbrytes midt i.
+concurrency:
+  group: cicd-main
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy-api:
+    needs: ci
+    permissions:
+      id-token: write   # OIDC-token til Azure
+      contents: read
+    uses: ./.github/workflows/deploy-api.yml
+
+  deploy-web:
+    needs: [ci, deploy-api]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-web.yml

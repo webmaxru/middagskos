@@ -1,16 +1,14 @@
 # Deployer frontend til Azure Static Web Apps (Free).
+# Kalles av CI/CD-flyten (pipeline.yml) etter at API-et er rullet ut, og kan kjøres manuelt.
 #
 # Krever (se docs/AZURE.md):
 #   secrets: AZURE_STATIC_WEB_APPS_API_TOKEN  (az staticwebapp secrets list …)
 #   vars:    MIDDAGSKOS_API_URL               (f.eks. https://<funksjonsapp>.azurewebsites.net/api)
+#            MIDDAGSKOS_NETTSIDE_URL          (valgfri: adressen brukerne bruker; brukes til sluttkontrollen)
 name: Deploy nettside
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "web/**"
-      - ".github/workflows/deploy-web.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -18,11 +16,12 @@ permissions:
 
 concurrency:
   group: deploy-web
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: produksjon
     steps:
       - uses: actions/checkout@v4
@@ -50,12 +49,12 @@ jobs:
           API_URL: ${{ vars.MIDDAGSKOS_API_URL }}
         run: |
           for i in $(seq 1 40); do
-            if curl -fsS --max-time 20 "$API_URL/innstillinger" | python3 -c 'import json,sys; assert json.load(sys.stdin)["standard"]["versjon"] == 1'; then
+            if curl -fsS --max-time 20 "$API_URL/innstillinger" | python3 -c 'import json,sys; s=json.load(sys.stdin)["standard"]; assert s["versjon"] == 1 and "unnga_tillegg" in s'; then
               exit 0
             fi
             echo "Venter på kompatibelt API ($i) …"; sleep 10
           done
-          echo "::error::Profil-API-et er ikke klart. Eksisterende nettside beholdes."; exit 1
+          echo "::error::Profil-API-et er ikke klart (mangler «unnga_tillegg»). Eksisterende nettside beholdes."; exit 1
 
       - name: Deploy til Static Web Apps
         uses: Azure/static-web-apps-deploy@v1
@@ -65,3 +64,20 @@ jobs:
           app_location: web
           api_location: ""
           skip_app_build: true
+
+      - name: Kontroller at den nye nettsiden er publisert
+        env:
+          SIDE_URL: ${{ vars.MIDDAGSKOS_NETTSIDE_URL }}
+        run: |
+          if [ -z "$SIDE_URL" ]; then
+            echo "::warning::MIDDAGSKOS_NETTSIDE_URL er ikke satt, så den publiserte nettsiden ble ikke kontrollert."
+            exit 0
+          fi
+          for i in $(seq 1 30); do
+            SIDE=$(curl -fsS --max-time 20 "${SIDE_URL%/}/" || true)
+            if grep -qF "app.js?v=$GITHUB_SHA" <<< "$SIDE"; then
+              echo "${SIDE_URL%/} viser commit $GITHUB_SHA"; exit 0
+            fi
+            echo "Venter på at den nye nettsiden blir synlig ($i) …"; sleep 10
+          done
+          echo "::error::${SIDE_URL%/} viser ikke commit $GITHUB_SHA etter 5 minutter."; exit 1

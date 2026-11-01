@@ -199,7 +199,8 @@ python3 -m pytest -q tests/browser
 ## Drift, domene og dokumentasjon
 
 - [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) – full veiledning for nettsiden, uten tekniske forkunnskaper
-- [docs/AZURE.md](docs/AZURE.md) – hosting på Azure (Static Web Apps + Functions Flex), kostnader og oppsett
+- [docs/AZURE.md](docs/AZURE.md) – hosting på Azure (Static Web Apps + Functions Flex), kostnader og oppsett.
+  Hver push til `main` testes og rulles ut automatisk (CI → API → nettside), se «Utrulling ved hver push»
 - [docs/DOMENE.md](docs/DOMENE.md) – middagskos.no med Cloudflare DNS
 - [docs/LEVERANDORER.md](docs/LEVERANDORER.md) – alle norske leverandører, datakilder og adapterstatus
 - [docs/API.md](docs/API.md), [docs/UKEMENY.md](docs/UKEMENY.md) – hva vi fant i leverandørenes API-er

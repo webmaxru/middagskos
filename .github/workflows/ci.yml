@@ -1,10 +1,11 @@
 # CI: tester for kjernen og API-et, Bicep-bygging og sjekk av nettsiden.
+# Kjører på pull requests og kalles av CI/CD-flyten (pipeline.yml) ved hver push til main,
+# slik at ingenting rulles ut før alt er grønt.
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -12,6 +13,7 @@ permissions:
 jobs:
   tester:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +36,7 @@ jobs:
 
   infrastruktur:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Bygg og lint Bicep (ingen kall mot Azure)
@@ -45,6 +48,7 @@ jobs:
 
   nettside:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

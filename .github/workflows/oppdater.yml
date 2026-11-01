@@ -35,7 +35,7 @@ jobs:
           fi
           FUNKSJON=$(az functionapp function list -g "$RG" -n "$APP" --query "[?ends_with(name, '/admin_oppdater')].name | [0]" -o tsv)
           if [ -z "$FUNKSJON" ]; then
-            echo "::error::admin_oppdater er ikke registrert i Azure. Kjør Deploy API og vent på vellykket deploy og /api/helse før Oppdater menyer nå. Se docs/AZURE.md, 3.8."
+            echo "::error::admin_oppdater er ikke registrert i Azure. Kjør CI/CD (eller Deploy API) og vent på vellykket utrulling og /api/helse før Oppdater menyer nå. Se docs/AZURE.md, 3.8."
             exit 1
           fi
           NOKKEL=$(az functionapp function keys list -g "$RG" -n "$APP" --function-name admin_oppdater --query "properties.default || default" -o tsv)

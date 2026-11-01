@@ -295,7 +295,9 @@ skal du ikke opprette en kopi.
 `api://AzureADTokenExchange`. Vent noen minutter på spredning av en ny credential før du prøver
 arbeidsflyten igjen. **Oppdater menyer nå** oppdaterer faktisk menydata ved en vellykket omkjøring.
 `deploy-api.yml`, `infra.yml` og `oppdater.yml` bruker allerede `id-token: write` og
-`environment: produksjon`; de trenger ingen endring for immutable subject. Endres miljønavnet,
+`environment: produksjon`; de trenger ingen endring for immutable subject. Det samme gjelder når
+`deploy-api.yml` kalles fra `pipeline.yml` (se «Utrulling ved hver push» i kapittel 5): subject-en kommer
+fra miljøet `produksjon`, ikke fra arbeidsflyten som kaller. Endres miljønavnet,
 repoets navn/eier eller subject-malen, må Azure-tilliten tilpasses igjen.
 
 Se [GitHubs OIDC-referanse](https://docs.github.com/en/actions/reference/security/oidc) og
@@ -314,13 +316,17 @@ gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN --env produksjon \
 gh variable set MIDDAGSKOS_RESSURSGRUPPE --env produksjon --body "$RG"
 gh variable set MIDDAGSKOS_FUNKSJONSAPP  --env produksjon --body "$FUNKSJON"
 gh variable set MIDDAGSKOS_API_URL       --env produksjon --body "$API_URL"
+# Adressen brukerne bruker. Sluttkontrollen i Deploy nettside leser den; mangler den, hoppes kontrollen over.
+gh variable set MIDDAGSKOS_NETTSIDE_URL  --env produksjon --body "https://www.middagskos.no"
 ```
 
 ### 3.8 Første deploy og første oppdatering
 Bicep oppretter ressursene, men laster **ikke** opp API-koden. En funksjonsapp med status `Running`
 kan derfor fortsatt være tom.
 
-1. Push til `main`, eller kjør arbeidsflytene **Deploy API** og **Deploy nettside** manuelt i Actions-fanen.
+1. Push til `main`, eller kjør arbeidsflyten **CI/CD** manuelt i Actions-fanen. Den kjører CI, **Deploy API**
+   og **Deploy nettside** i den rekkefølgen (se «Utrulling ved hver push» i kapittel 5), og stopper hvis et
+   trinn feiler. **Deploy API** og **Deploy nettside** kan også kjøres hver for seg.
    Vent til **Deploy API**, inkludert røyktesten, har lykkes. Har den feilet ved innlogging, rett
    hemmelighetene/OIDC-oppsettet (3.6–3.7) og kjør **Deploy API** på nytt, ikke bare oppdateringsjobben.
 2. Kontroller at `GET $API_URL/helse` svarer `{"status":"ok", …}` og at `admin_oppdater` er registrert
@@ -438,11 +444,41 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 | `api/tests/` | Tester uten Azure (lokal mappe, minnetellere, mock-KI) |
 | `api/host.json`, `requirements.txt` | Functions-oppsett og avhengigheter |
 | `web/` | Nettsiden (statisk HTML/CSS/JS) og `staticwebapp.config.json` |
-| `.github/workflows/ci.yml` | Tester (kjerne + API), Bicep-bygg, sjekk av nettsiden |
-| `.github/workflows/deploy-api.yml` | Bygger pakken (kopierer inn `middagskos/`) og deployer med OIDC |
-| `.github/workflows/deploy-web.yml` | Skriver API-adressen i `config.js` og deployer til SWA |
+| `.github/workflows/pipeline.yml` | CI/CD: ved hver push til `main` kjøres CI, så Deploy API, så Deploy nettside |
+| `.github/workflows/ci.yml` | Tester (kjerne + API), Bicep-bygg, sjekk av nettsiden. Kjører på pull requests og kalles av `pipeline.yml` |
+| `.github/workflows/deploy-api.yml` | Bygger pakken (kopierer inn `middagskos/`) og deployer med OIDC. Kalles av `pipeline.yml`; kan kjøres manuelt |
+| `.github/workflows/deploy-web.yml` | Skriver API-adressen i `config.js`, deployer til SWA og kontrollerer den publiserte siden. Kalles av `pipeline.yml`; kan kjøres manuelt |
 | `.github/workflows/infra.yml` | Manuell `what-if`/`create` av Bicep fra GitHub |
 | `.github/workflows/oppdater.yml` | Manuell oppdatering av menyene |
+| `.github/copilot-instructions.md` | Regler for AI-agenter, blant annet «push og rull ut etter hver endring» |
+
+### Utrulling ved hver push (CI/CD)
+Hver push til `main` starter arbeidsflyten **CI/CD** (`pipeline.yml`), som kaller de andre i rekkefølge:
+
+```text
+push til main → CI (tester, Bicep, nettlesertester) → Deploy API (røyktest) → Deploy nettside (kontroll av den publiserte siden)
+```
+
+- **Alltid hele `main`.** Produksjon er siste commit på `main`; flyten ser ikke på hva som er endret.
+  Unntak: endringer som bare gjelder dokumentasjon (`**.md`, `docs/**`, `LICENSE`) starter ikke flyten,
+  siden det ikke er noe å rulle ut.
+- **Rød CI stopper alt.** API-et rulles ut før nettsiden, fordi nettsiden bruker nye API-felt. Nettsiden venter
+  dessuten på at API-et viser det nye profilskjemaet før den publiseres. Til slutt kontrollerer den at
+  `MIDDAGSKOS_NETTSIDE_URL` viser den nye commit-versjonen (`?v=<commit>`). Mellom API-utrullingen og
+  nettsiden går det noen minutter der en åpen, gammel fane kan få «Last siden på nytt», så API-endringer skal
+  være bakoverkompatible.
+- **Én utrulling om gangen.** Pushes som kommer mens en kjøring pågår, venter, og bare den nyeste av dem
+  kjøres. En utrulling som er i gang blir ikke avbrutt av nyere pushes.
+- **Rull ut på nytt uten ny commit:** Actions → **CI/CD** → *Run workflow*, eller
+  `gh workflow run pipeline.yml --ref main`. En feilet kjøring kan også kjøres på nytt
+  (`gh run rerun <id> --failed`).
+- **Ikke automatisk:** infrastruktur (`infra.yml`, trenger ekstra rettigheter) og menyoppdatering
+  (`oppdater.yml`) kjøres manuelt.
+- **Pull requests** kjører bare CI. Slås de sammen med `main`, rulles de ut.
+- **Forbruk:** omtrent 10–15 runner-minutter per kjøring, mest til nettlesertestene. Private repoer har en
+  månedlig gratiskvote, og dokumentasjonsendringer koster ingenting fordi de hopper over flyten.
+- AI-agenter følger [`.github/copilot-instructions.md`](../.github/copilot-instructions.md): kontrollere, pushe,
+  følge kjøringen til den er grønn og verifisere produksjon etter hver endring.
 
 ### API-et
 | Metode og sti | Beskrivelse |
