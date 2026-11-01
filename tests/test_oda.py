@@ -1,9 +1,11 @@
 """Tester for Oda-adapteret («Ukens middagstips», lagret 27.10.2026)."""
 
 import gzip
+import datetime as dt
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from middagskos.leverandorer.oda import Oda, finn_ukens_tips, minutter, slank_oppskrift
@@ -38,6 +40,30 @@ def adapter_med_buffer() -> Oda:
 
 
 class TestOda(unittest.TestCase):
+    def test_oppdater_henter_innevaerende_uke_etter_matkassefristen(self):
+        from middagskos.database import oppdater
+
+        class Dato(dt.date):
+            @classmethod
+            def today(cls):
+                return cls(2026, 11, 1)
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch("middagskos.database.hent_leverandor", return_value=adapter_med_buffer()), \
+                patch("middagskos.database.neste_salgsuke", return_value=IsoUke(2026, 46)), \
+                patch("middagskos.database.dt.date", Dato):
+            rapport = oppdater(Path(tmp) / "test.sqlite", leverandorer=["oda"], logg=None)
+        self.assertEqual([(r["uke"], r["status"]) for r in rapport["uker"]], [("2026-W44", "ok")])
+
+    def test_oppdater_beholder_eksplisitt_ukeintervall(self):
+        from middagskos.database import oppdater
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch("middagskos.database.hent_leverandor", return_value=adapter_med_buffer()):
+            rapport = oppdater(Path(tmp) / "test.sqlite", leverandorer=["oda"], fra_uke="2026-W44",
+                               antall_uker=2, logg=None)
+        self.assertEqual([r["uke"] for r in rapport["uker"]], ["2026-W44", "2026-W45"])
+
     def test_finner_ukens_tips_i_html(self):
         self.assertEqual(finn_ukens_tips(html()), [4696, 4818, 4421, 5065])
 

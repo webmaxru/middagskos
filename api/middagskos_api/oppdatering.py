@@ -5,7 +5,8 @@ Flyt (kjøres av tidsutløseren i ``function_app.py``, eller manuelt via
 
 1. Last ned den kanoniske SQLite-databasen fra Blob (``db/middagskos.sqlite``), hvis den finnes.
 2. Kjør kjernens ``bibliotek.oppdater`` – henter ``antall_uker`` uker fra og med neste
-   salgsuke for alle leverandører (høflig klient med buffer og hastighetsbegrensning).
+   salgsuke for matkassene, men inneværende ukes middagstips fra Oda
+   (høflig klient med buffer og hastighetsbegrensning).
 3. For hver uke som ble hentet: skriv ferdig normalisert meny til ``meny/<lev>/<uke>.json``
    (leses fra bufferen fra trinn 2 – ingen ekstra kall mot leverandørene).
 4. Oppdater ``indeks.json`` og last databasen opp igjen. Rapporten lagres i ``rapporter/``.

@@ -214,6 +214,7 @@ def oppdater(databasefil: str | Path | None = None, *, leverandorer: list[str] |
     * Kommende uker: ``antall_uker`` uker fra og med neste salgsuke (eller ``fra_uke``). Disse
       hentes alltid på nytt (menyene kan endre seg frem til salg) – bufferen sørger for at det
       skjer høyst én gang per bufferperiode.
+      Oda har bare inneværende ukes tips; uten eksplisitt ``fra_uke`` hentes bare denne uken.
     * ``historikk=True``: også alle tidligere uker fra leverandørens ``tidligste_uke`` frem til
       uken før start (eller til og med ``til_uke``). Uker som allerede ligger i databasen
       hoppes over uten nettkall (bruk ``tving=True`` for å hente dem igjen). ``maks_uker``
@@ -250,7 +251,10 @@ def oppdater(databasefil: str | Path | None = None, *, leverandorer: list[str] |
             planlagt += [(u, True) for u in nye]
         elif historikk and logg:
             print(f"[oppdater] {navn}: API-et har ingen eldre uker – bare kommende.", file=logg)
-        planlagt += [(start.pluss(i), False) for i in range(antall_uker)]
+        if navn == "oda" and fra_uke is None and antall_uker > 0:
+            planlagt.append((IsoUke.fra_dato(dt.date.today()), False))
+        else:
+            planlagt += [(start.pluss(i), False) for i in range(antall_uker)]
         detaljkall = 0
         for uke, historisk in planlagt:
             try:
