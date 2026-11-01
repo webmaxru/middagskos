@@ -326,6 +326,11 @@ tilgjengelig. Kontroller at **Deploy API** har lykkes for riktig funksjonsapp. H
 men funksjonene fortsatt mangler, sjekk oppstarts-/indekseringsfeil i Application Insights.
 Ikke bytt til en host-/master-nøkkel for å omgå problemet; `admin_oppdater` må være registrert først.
 
+**404 fra oppdateringsruten selv om funksjonen er listet:** Azure Functions reserverer ruter som
+begynner med `admin`. Den gamle `admin/oppdater` ble derfor avvist under ruteregistrering, selv med
+`api` som ruteprefiks. Endepunktet er nå `POST /api/oppdater`, fortsatt med funksjonsnøkkel
+(`x-functions-key`); funksjonsnavnet i Azure er fortsatt `admin_oppdater`.
+
 Endringer i arbeidsflytfilene må pushes før de gjelder i Actions. **Re-run jobs** bruker den
 opprinnelige commit-en; for å bruke en rettet arbeidsflyt, start en ny kjøring fra oppdatert `main`.
 
@@ -429,7 +434,7 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 | `POST /api/velg` | Regelmodus. Kropp: `{leverandor, uke?, porsjoner?, regler_toml? \| regler?}`. Uten regler brukes `eksempler/regler.toml` |
 | `POST /api/velg-ki` | KI-modus. Kropp: `{leverandor, uke?, porsjoner?, onsker, bruker}`. 429 når kvoten er brukt opp |
 | `GET /api/kvote?bruker=…` | Gjenstående gratis KI-valg denne uka |
-| `POST /api/admin/oppdater` | Kjører oppdateringen nå (krever funksjonsnøkkel) |
+| `POST /api/oppdater` | Kjører oppdateringen nå (krever funksjonsnøkkel) |
 
 ### Lokal kjøring
 ```bash
@@ -438,7 +443,7 @@ cp -r middagskos eksempler api/          # samme som deploy-arbeidsflyten gjør
 cd api && pip install -r requirements.txt && func start   # krever Azure Functions Core Tools v4
 ```
 Med `MIDDAGSKOS_LOKAL_DATA` satt brukes en lokal mappe i stedet for Blob/Table. Første gang kan du fylle
-den med `curl -X POST http://localhost:7071/api/admin/oppdater`.
+den med `curl -X POST http://localhost:7071/api/oppdater`.
 
 ---
 

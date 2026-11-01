@@ -1,7 +1,7 @@
 """Ukentlig oppdatering: henter kommende uker, lagrer historikk og publiserer JSON.
 
 Flyt (kjøres av tidsutløseren i ``function_app.py``, eller manuelt via
-``POST /api/admin/oppdater``):
+``POST /api/oppdater``):
 
 1. Last ned den kanoniske SQLite-databasen fra Blob (``db/middagskos.sqlite``), hvis den finnes.
 2. Kjør kjernens ``bibliotek.oppdater`` – henter ``antall_uker`` uker fra og med neste

@@ -508,8 +508,9 @@ output frontendNavn string = frontend.name
 output frontendUrl string = 'https://${frontend.properties.defaultHostname}'
 output frontendStandardvert string = frontend.properties.defaultHostname
 output egenNettadresse string = empty(egetDomene) ? '' : 'https://${egetDomene}'
+// Azure utelater validationToken når domenet allerede er validert.
 #disable-next-line outputs-should-not-contain-secrets // ikke en hemmelighet: offentlig DNS-valideringstoken
-output apexValideringstoken string = empty(egetDomene) ? '' : domeneApex!.properties.validationToken
+output apexValideringstoken string = empty(egetDomene) ? '' : (domeneApex!.properties.?validationToken ?? '')
 output lagringskonto string = lagring.name
 output nokkelhvelv string = hvelv.name
 output identitetClientId string = identitet.properties.clientId

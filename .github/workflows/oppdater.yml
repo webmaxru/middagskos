@@ -20,7 +20,7 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - name: Kall /api/admin/oppdater
+      - name: Kall /api/oppdater
         shell: bash
         env:
           RG: ${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}
@@ -44,4 +44,4 @@ jobs:
             exit 1
           fi
           echo "::add-mask::$NOKKEL"
-          curl -fsS -X POST --max-time 230 "https://$VERT/api/admin/oppdater?code=$NOKKEL" | python3 -m json.tool
+          curl -fsS -X POST --max-time 230 -H "x-functions-key: $NOKKEL" "https://$VERT/api/oppdater" | python3 -m json.tool

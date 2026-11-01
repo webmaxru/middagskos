@@ -8,7 +8,7 @@ Endepunkter (alle under /api):
     POST /velg                       – regelmodus (uten KI), gratis
     POST /velg-ki                    – KI-modus med serverens nøkkel og gratis kvote
     GET  /kvote?bruker=…             – gjenstående gratis KI-valg denne uka
-    POST /admin/oppdater             – kjør oppdateringen nå (krever funksjonsnøkkel)
+    POST /oppdater                   – kjør oppdateringen nå (krever funksjonsnøkkel)
 
 Tidsutløser: ``oppdater_ukentlig`` kjører etter CRON-uttrykket i appinnstillingen
 MIDDAGSKOS_OPPDATER_CRON (standard onsdag 05:00 UTC).
@@ -133,7 +133,7 @@ def kvote(req: func.HttpRequest) -> func.HttpResponse:
         return _feil(feil)
 
 
-@app.route(route="admin/oppdater", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
+@app.route(route="oppdater", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
 def admin_oppdater(req: func.HttpRequest) -> func.HttpResponse:
     try:
         rapport = oppdatering.kjor(standard_lager())
