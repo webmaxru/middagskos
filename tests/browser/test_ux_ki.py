@@ -20,6 +20,16 @@ CHIPS_FRA_TEKST = ["4 personer · 3 middager", "Unngår pristillegg", "Ingen svi
 BLOKKERT = ("Storage.prototype.getItem = function () { throw new DOMException('blokkert', 'SecurityError'); };"
             "Storage.prototype.setItem = function () { throw new DOMException('blokkert', 'SecurityError'); };")
 
+@pytest.fixture
+def lag_side(lag_side):
+    """KI-testene velger det valgfrie KI-sporet eksplisitt, også for nye testnettlesere."""
+    def lag(**valg):
+        side = lag_side(**valg)
+        if valg.get("vent", True):
+            side.locator("#fane-ki").click()
+        return side
+    return lag
+
 
 def rå_lagring(side):
     return side.evaluate("(k) => localStorage.getItem(k)", PROFIL_NOKKEL)
@@ -45,7 +55,7 @@ def test_ett_klikk_gir_forslag_lagrer_filteret_og_fyller_ut_skjemaet(side, netts
 
     expect(side.locator("#resultat-tittel")).to_have_text("3 middager som passer")
     expect(side.locator("#resultat .ki-merke")).to_have_text("Valgt med KI-hjelp · Godtlevert")
-    expect(side.locator("#resultat .ki-merke svg.gnist")).to_be_visible()
+    expect(side.locator("#resultat svg")).to_have_count(0)
     assert navn_pa_kort(side) == ["Pasta med biff", "Kyllinggryte", "Laks med ris"]
     assert chips(side, "#resultat .filter-info") == CHIPS_FRA_TEKST
     expect(side.locator("#resultat .filter-info .lagret-merknad")).to_have_text(
@@ -128,6 +138,8 @@ def test_lagret_filter_vises_ved_neste_besok_uten_ki_og_uten_postkall(side, nett
     forbruk, kall = nettsted.modell.kall, len(nettsted.kall)
     side.reload()
     expect(side.locator("#knapp-ki")).to_be_enabled()
+    expect(side.locator("#fane-regler")).to_have_attribute("aria-selected", "true")
+    side.locator("#fane-ki").click()
     expect(side.locator("#lagret-filter")).to_be_visible()
     assert chips(side, "#lagret-chips") == CHIPS_FRA_TEKST
     expect(side.locator("#lagringsstatus")).to_have_text("Lagrede valg er hentet fra denne nettleseren.")
@@ -155,6 +167,17 @@ def test_bruk_lagret_filter_kjorer_regelvalget_uten_ki(lag_side, nettsted):
     assert len(names) == 3 and "Svinekotelett" not in names and "Pasta med biff" in names
     expect(side.locator("#resultat .overlinje")).to_have_text("Valgt etter filteret ditt · Godtlevert")
     expect(side.locator("#resultat .ki-merke")).to_have_count(0)
+
+def test_lagret_snartilgang_gjenoppretter_leverandoren(lag_side, nettsted):
+    side = lag_side(lagret=lagret_filter("godtlevert", unnga_protein=["svin"], antall_retter=3))
+    side.select_option("#leverandor", "hellofresh")
+    expect(side.locator("#bruk-lagret")).to_be_enabled()
+    side.locator("#bruk-lagret").click()
+    expect(side.locator("#resultat")).to_be_visible()
+    expect(side.locator("#leverandor")).to_have_value("godtlevert")
+    assert nettsted.poster()[-1].kropp["leverandor"] == "godtlevert"
+    assert nettsted.poster()[-1].kropp["profil"]["unnga_protein"] == ["svin"]
+    assert nettsted.modell.kall == 0
 
 
 @pytest.mark.parametrize("grense, unnga", [(0, True), (50, False)])

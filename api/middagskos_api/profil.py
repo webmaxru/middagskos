@@ -118,6 +118,7 @@ def til_regler(data: dict) -> dict:
     p = valider(data)
     regler = {
         "husholdning": {"porsjoner": p["porsjoner"], "antall_retter": p["antall_retter"]},
+        "innstillinger": {"vurdering_vekt": 0},
         "filter": ({"maks_tillegg_kr": 0, "godta_ukjent_tillegg": False} if p["unnga_tillegg"]
                    else {"maks_tillegg_kr": -1, "godta_ukjent_tillegg": True}),
         "kosthold": {"glutenfri": p["glutenfri"], "laktosefri": p["laktosefri"], "godta_ukjent": False},

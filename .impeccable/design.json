@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-01T19:16:55+01:00",
+  "title": "Design System: Middagskos",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Kjølig bakgrunn",
+        "tonalRamp": ["oklch(15% 0.0034 247.86)", "oklch(26.4% 0.0034 247.86)", "oklch(37.9% 0.0034 247.86)", "oklch(49.3% 0.0034 247.86)", "oklch(60.7% 0.0034 247.86)", "oklch(72.1% 0.0034 247.86)", "oklch(83.6% 0.0034 247.86)", "oklch(95% 0.0034 247.86)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Arbeidspapir",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Dempet papir",
+        "tonalRamp": ["oklch(15% 0.0091 258.34)", "oklch(26.4% 0.0091 258.34)", "oklch(37.9% 0.0091 258.34)", "oklch(49.3% 0.0091 258.34)", "oklch(60.7% 0.0091 258.34)", "oklch(72.1% 0.0091 258.34)", "oklch(83.6% 0.0091 258.34)", "oklch(95% 0.0091 258.34)"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Grafitt",
+        "tonalRamp": ["oklch(15% 0.0273 257.53)", "oklch(26.4% 0.0273 257.53)", "oklch(37.9% 0.0273 257.53)", "oklch(49.3% 0.0273 257.53)", "oklch(60.7% 0.0273 257.53)", "oklch(72.1% 0.0273 257.53)", "oklch(83.6% 0.0273 257.53)", "oklch(95% 0.0273 257.53)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Sekundær grafitt",
+        "tonalRamp": ["oklch(15% 0.0324 253.43)", "oklch(26.4% 0.0324 253.43)", "oklch(37.9% 0.0324 253.43)", "oklch(49.3% 0.0324 253.43)", "oklch(60.7% 0.0324 253.43)", "oklch(72.1% 0.0324 253.43)", "oklch(83.6% 0.0324 253.43)", "oklch(95% 0.0324 253.43)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Skillelinje",
+        "tonalRamp": ["oklch(15% 0.0127 255.51)", "oklch(26.4% 0.0127 255.51)", "oklch(37.9% 0.0127 255.51)", "oklch(49.3% 0.0127 255.51)", "oklch(60.7% 0.0127 255.51)", "oklch(72.1% 0.0127 255.51)", "oklch(83.6% 0.0127 255.51)", "oklch(95% 0.0127 255.51)"]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Kontur",
+        "tonalRamp": ["oklch(15% 0.0276 255.61)", "oklch(26.4% 0.0276 255.61)", "oklch(37.9% 0.0276 255.61)", "oklch(49.3% 0.0276 255.61)", "oklch(60.7% 0.0276 255.61)", "oklch(72.1% 0.0276 255.61)", "oklch(83.6% 0.0276 255.61)", "oklch(95% 0.0276 255.61)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Blått blekk",
+        "tonalRamp": ["oklch(15% 0.189 264.63)", "oklch(26.4% 0.189 264.63)", "oklch(37.9% 0.189 264.63)", "oklch(49.3% 0.189 264.63)", "oklch(60.7% 0.189 264.63)", "oklch(72.1% 0.189 264.63)", "oklch(83.6% 0.189 264.63)", "oklch(95% 0.189 264.63)"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Fordypet blekk",
+        "tonalRamp": ["oklch(15% 0.1657 264.71)", "oklch(26.4% 0.1657 264.71)", "oklch(37.9% 0.1657 264.71)", "oklch(49.3% 0.1657 264.71)", "oklch(60.7% 0.1657 264.71)", "oklch(72.1% 0.1657 264.71)", "oklch(83.6% 0.1657 264.71)", "oklch(95% 0.1657 264.71)"]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Tekst på blekk",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26.4% 0 0)", "oklch(37.9% 0 0)", "oklch(49.3% 0 0)", "oklch(60.7% 0 0)", "oklch(72.1% 0 0)", "oklch(83.6% 0 0)", "oklch(95% 0 0)"]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Valgt papir",
+        "tonalRamp": ["oklch(15% 0.0212 268.43)", "oklch(26.4% 0.0212 268.43)", "oklch(37.9% 0.0212 268.43)", "oklch(49.3% 0.0212 268.43)", "oklch(60.7% 0.0212 268.43)", "oklch(72.1% 0.0212 268.43)", "oklch(83.6% 0.0212 268.43)", "oklch(95% 0.0212 268.43)"]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Feiltekst",
+        "tonalRamp": ["oklch(15% 0.1596 25.8)", "oklch(26.4% 0.1596 25.8)", "oklch(37.9% 0.1596 25.8)", "oklch(49.3% 0.1596 25.8)", "oklch(60.7% 0.1596 25.8)", "oklch(72.1% 0.1596 25.8)", "oklch(83.6% 0.1596 25.8)", "oklch(95% 0.1596 25.8)"]
+      },
+      "danger-bg": {
+        "role": "semantic",
+        "displayName": "Feilflate",
+        "tonalRamp": ["oklch(15% 0.0154 27.28)", "oklch(26.4% 0.0154 27.28)", "oklch(37.9% 0.0154 27.28)", "oklch(49.3% 0.0154 27.28)", "oklch(60.7% 0.0154 27.28)", "oklch(72.1% 0.0154 27.28)", "oklch(83.6% 0.0154 27.28)", "oklch(95% 0.0154 27.28)"]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Varseltekst",
+        "tonalRamp": ["oklch(15% 0.0851 73.81)", "oklch(26.4% 0.0851 73.81)", "oklch(37.9% 0.0851 73.81)", "oklch(49.3% 0.0851 73.81)", "oklch(60.7% 0.0851 73.81)", "oklch(72.1% 0.0851 73.81)", "oklch(83.6% 0.0851 73.81)", "oklch(95% 0.0851 73.81)"]
+      },
+      "warning-bg": {
+        "role": "semantic",
+        "displayName": "Varselflate",
+        "tonalRamp": ["oklch(15% 0.0239 85.79)", "oklch(26.4% 0.0239 85.79)", "oklch(37.9% 0.0239 85.79)", "oklch(49.3% 0.0239 85.79)", "oklch(60.7% 0.0239 85.79)", "oklch(72.1% 0.0239 85.79)", "oklch(83.6% 0.0239 85.79)", "oklch(95% 0.0239 85.79)"]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Utilgjengelig flate",
+        "tonalRamp": ["oklch(15% 0.0075 260.73)", "oklch(26.4% 0.0075 260.73)", "oklch(37.9% 0.0075 260.73)", "oklch(49.3% 0.0075 260.73)", "oklch(60.7% 0.0075 260.73)", "oklch(72.1% 0.0075 260.73)", "oklch(83.6% 0.0075 260.73)", "oklch(95% 0.0075 260.73)"]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Kjølig bakgrunn, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0153 261.6)", "oklch(26.4% 0.0153 261.6)", "oklch(37.9% 0.0153 261.6)", "oklch(49.3% 0.0153 261.6)", "oklch(60.7% 0.0153 261.6)", "oklch(72.1% 0.0153 261.6)", "oklch(83.6% 0.0153 261.6)", "oklch(95% 0.0153 261.6)"]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Arbeidspapir, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0209 260.58)", "oklch(26.4% 0.0209 260.58)", "oklch(37.9% 0.0209 260.58)", "oklch(49.3% 0.0209 260.58)", "oklch(60.7% 0.0209 260.58)", "oklch(72.1% 0.0209 260.58)", "oklch(83.6% 0.0209 260.58)", "oklch(95% 0.0209 260.58)"]
+      },
+      "soft-dark": {
+        "role": "neutral",
+        "displayName": "Dempet papir, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0261 260.04)", "oklch(26.4% 0.0261 260.04)", "oklch(37.9% 0.0261 260.04)", "oklch(49.3% 0.0261 260.04)", "oklch(60.7% 0.0261 260.04)", "oklch(72.1% 0.0261 260.04)", "oklch(83.6% 0.0261 260.04)", "oklch(95% 0.0261 260.04)"]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Grafitt, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0091 258.34)", "oklch(26.4% 0.0091 258.34)", "oklch(37.9% 0.0091 258.34)", "oklch(49.3% 0.0091 258.34)", "oklch(60.7% 0.0091 258.34)", "oklch(72.1% 0.0091 258.34)", "oklch(83.6% 0.0091 258.34)", "oklch(95% 0.0091 258.34)"]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Sekundær grafitt, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0293 256.5)", "oklch(26.4% 0.0293 256.5)", "oklch(37.9% 0.0293 256.5)", "oklch(49.3% 0.0293 256.5)", "oklch(60.7% 0.0293 256.5)", "oklch(72.1% 0.0293 256.5)", "oklch(83.6% 0.0293 256.5)", "oklch(95% 0.0293 256.5)"]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Skillelinje, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0329 257.09)", "oklch(26.4% 0.0329 257.09)", "oklch(37.9% 0.0329 257.09)", "oklch(49.3% 0.0329 257.09)", "oklch(60.7% 0.0329 257.09)", "oklch(72.1% 0.0329 257.09)", "oklch(83.6% 0.0329 257.09)", "oklch(95% 0.0329 257.09)"]
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Kontur, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0356 258.37)", "oklch(26.4% 0.0356 258.37)", "oklch(37.9% 0.0356 258.37)", "oklch(49.3% 0.0356 258.37)", "oklch(60.7% 0.0356 258.37)", "oklch(72.1% 0.0356 258.37)", "oklch(83.6% 0.0356 258.37)", "oklch(95% 0.0356 258.37)"]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Blått blekk, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.097 269.93)", "oklch(26.4% 0.097 269.93)", "oklch(37.9% 0.097 269.93)", "oklch(49.3% 0.097 269.93)", "oklch(60.7% 0.097 269.93)", "oklch(72.1% 0.097 269.93)", "oklch(83.6% 0.097 269.93)", "oklch(95% 0.097 269.93)"]
+      },
+      "accent-hover-dark": {
+        "role": "primary",
+        "displayName": "Blekk ved pekerrespons, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0644 271.47)", "oklch(26.4% 0.0644 271.47)", "oklch(37.9% 0.0644 271.47)", "oklch(49.3% 0.0644 271.47)", "oklch(60.7% 0.0644 271.47)", "oklch(72.1% 0.0644 271.47)", "oklch(83.6% 0.0644 271.47)", "oklch(95% 0.0644 271.47)"]
+      },
+      "on-accent-dark": {
+        "role": "primary",
+        "displayName": "Tekst på blekk, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0801 266.32)", "oklch(26.4% 0.0801 266.32)", "oklch(37.9% 0.0801 266.32)", "oklch(49.3% 0.0801 266.32)", "oklch(60.7% 0.0801 266.32)", "oklch(72.1% 0.0801 266.32)", "oklch(83.6% 0.0801 266.32)", "oklch(95% 0.0801 266.32)"]
+      },
+      "selected-dark": {
+        "role": "primary",
+        "displayName": "Valgt papir, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0482 261.62)", "oklch(26.4% 0.0482 261.62)", "oklch(37.9% 0.0482 261.62)", "oklch(49.3% 0.0482 261.62)", "oklch(60.7% 0.0482 261.62)", "oklch(72.1% 0.0482 261.62)", "oklch(83.6% 0.0482 261.62)", "oklch(95% 0.0482 261.62)"]
+      },
+      "danger-dark": {
+        "role": "semantic",
+        "displayName": "Feiltekst, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0887 25.08)", "oklch(26.4% 0.0887 25.08)", "oklch(37.9% 0.0887 25.08)", "oklch(49.3% 0.0887 25.08)", "oklch(60.7% 0.0887 25.08)", "oklch(72.1% 0.0887 25.08)", "oklch(83.6% 0.0887 25.08)", "oklch(95% 0.0887 25.08)"]
+      },
+      "danger-bg-dark": {
+        "role": "semantic",
+        "displayName": "Feilflate, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0313 2.8)", "oklch(26.4% 0.0313 2.8)", "oklch(37.9% 0.0313 2.8)", "oklch(49.3% 0.0313 2.8)", "oklch(60.7% 0.0313 2.8)", "oklch(72.1% 0.0313 2.8)", "oklch(83.6% 0.0313 2.8)", "oklch(95% 0.0313 2.8)"]
+      },
+      "warning-dark": {
+        "role": "semantic",
+        "displayName": "Varseltekst, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0807 83.14)", "oklch(26.4% 0.0807 83.14)", "oklch(37.9% 0.0807 83.14)", "oklch(49.3% 0.0807 83.14)", "oklch(60.7% 0.0807 83.14)", "oklch(72.1% 0.0807 83.14)", "oklch(83.6% 0.0807 83.14)", "oklch(95% 0.0807 83.14)"]
+      },
+      "warning-bg-dark": {
+        "role": "semantic",
+        "displayName": "Varselflate, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0208 82.6)", "oklch(26.4% 0.0208 82.6)", "oklch(37.9% 0.0208 82.6)", "oklch(49.3% 0.0208 82.6)", "oklch(60.7% 0.0208 82.6)", "oklch(72.1% 0.0208 82.6)", "oklch(83.6% 0.0208 82.6)", "oklch(95% 0.0208 82.6)"]
+      },
+      "disabled-dark": {
+        "role": "neutral",
+        "displayName": "Utilgjengelig flate, mørkt tema",
+        "tonalRamp": ["oklch(15% 0.0275 259.14)", "oklch(26.4% 0.0275 259.14)", "oklch(37.9% 0.0275 259.14)", "oklch(49.3% 0.0275 259.14)", "oklch(60.7% 0.0275 259.14)", "oklch(72.1% 0.0275 259.14)", "oklch(83.6% 0.0275 259.14)", "oklch(95% 0.0275 259.14)"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {"displayName": "Hovedoverskrift", "purpose": "Generell h1-stil; størrelsen reduseres ved de to dokumenterte brekkpunktene."},
+      "title": {"displayName": "Seksjonsoverskrift", "purpose": "Generell h2-stil, uten å gjøre lokale overskriftsvarianter til en ny skala."},
+      "title-small": {"displayName": "Underoverskrift", "purpose": "Generell h3-stil for korte innholdsetiketter."},
+      "title-list": {"displayName": "Rettstittel", "purpose": "Lesbart navn i middagsraden; mindre på det smaleste brekkpunktet."},
+      "body": {"displayName": "Brødtekst", "purpose": "Grunnstilen for dokumentets løpende tekst."},
+      "body-small": {"displayName": "Kort forklaring", "purpose": "Gjentatt mindre tekststørrelse i navigasjon, hjelp og meldinger."},
+      "label": {"displayName": "Etikett og knapp", "purpose": "Feltnavn og vanlige handlingsknapper med tydelig skriftvekt."},
+      "field": {"displayName": "Feltinnhold", "purpose": "Tall- og valgfelt inni etiketter beholder vanlig tekststørrelse."},
+      "supporting": {"displayName": "Felthjelp", "purpose": "Felthjelp, korte forbehold og støtteopplysninger."},
+      "caption": {"displayName": "Metadata", "purpose": "Kilde, pristillegg og andre korte metadata; tall kan bruke tabellsifre."}
+    },
+    "shadows": [],
+    "motion": [
+      {"name": "state-transition", "value": "background-color .15s ease-out, color .15s ease-out", "purpose": "Knapper og faner, bare under prefers-reduced-motion: no-preference. Ingen flytting eller løft."},
+      {"name": "navigation-scroll", "value": "smooth", "purpose": "Programmatisk rulling til relevant innhold når redusert bevegelse ikke er valgt."},
+      {"name": "reduced-navigation-scroll", "value": "instant", "purpose": "Programmatisk rulling når prefers-reduced-motion: reduce gjelder."}
+    ],
+    "breakpoints": [
+      {"name": "compact", "value": "55rem"},
+      {"name": "narrow", "value": "25rem"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Primær handling",
+      "kind": "button",
+      "refersTo": "button-primary-action",
+      "description": "Den faktiske hovedhandlingsvarianten fra web\\index.html: vanlig tekststørrelse, større minimumshøyde og en enkel tekstpil. Ikke en universell fullbreddeknapp.",
+      "html": "<div class=\"ds-handlingsrad\"><button class=\"ds-primaer\" type=\"button\">Finn middager <span aria-hidden=\"true\">→</span></button><span class=\"ds-felthjelp\">Alltid gratis. Ingen KI.</span></div>",
+      "css": ".ds-handlingsrad { display: flex; flex-direction: column; align-items: stretch; gap: .35rem; text-align: center; font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); } .ds-primaer { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 48px; padding: .65rem 1rem; border: 1px solid transparent; border-radius: var(--radius, 5px); background: var(--accent, #244fc4); color: var(--on-accent, #ffffff); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; } .ds-primaer span { margin-left: auto; } .ds-primaer:hover:not(:disabled) { background: var(--accent-hover, #183b9e); color: var(--on-accent, #ffffff); } .ds-primaer:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-primaer:disabled { background: var(--disabled, #e6e9ee); color: var(--muted, #536172); border-color: transparent; cursor: not-allowed; } .ds-felthjelp { display: block; margin-top: .2rem; color: var(--muted, #536172); font-size: .8125rem; font-weight: 400; line-height: 1.5; } @media (prefers-reduced-motion: no-preference) { .ds-primaer { transition: background-color .15s ease-out, color .15s ease-out; } } @media (forced-colors: active) { .ds-primaer { border: 1px solid ButtonText; } }"
+    },
+    {
+      "name": "Sekundær knapp",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Konturknapp brukt blant annet til utskrift i web\\app.js. Utdraget viser utseendet uten å koble til utskrift.",
+      "html": "<button class=\"ds-sekundaer\" type=\"button\">Skriv ut forslagene</button>",
+      "css": ".ds-sekundaer { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--control, #8793a3); border-radius: var(--radius, 5px); background: var(--surface, #ffffff); color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; } .ds-sekundaer:hover:not(:disabled) { background: var(--soft, #edf1f7); } .ds-sekundaer:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-sekundaer:disabled { background: var(--disabled, #e6e9ee); color: var(--muted, #536172); border-color: transparent; cursor: not-allowed; } @media (prefers-reduced-motion: no-preference) { .ds-sekundaer { transition: background-color .15s ease-out, color .15s ease-out; } }"
+    },
+    {
+      "name": "Diskret knapp",
+      "kind": "button",
+      "refersTo": "button-subtle",
+      "description": "Understreket støttehandling fra web\\index.html, uten en konkurrerende knappflate.",
+      "html": "<button class=\"ds-diskret\" type=\"button\">Nullstill</button>",
+      "css": ".ds-diskret { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 44px; padding: .65rem .25rem; border: 1px solid transparent; border-radius: var(--radius, 5px); background: none; color: var(--muted, #536172); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 600; line-height: 1.4; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; } .ds-diskret:hover:not(:disabled) { color: var(--accent, #244fc4); } .ds-diskret:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-diskret:disabled { background: var(--disabled, #e6e9ee); color: var(--muted, #536172); border-color: transparent; cursor: not-allowed; } @media (prefers-reduced-motion: no-preference) { .ds-diskret { transition: background-color .15s ease-out, color .15s ease-out; } }"
+    },
+    {
+      "name": "Tallfelt med etikett og hjelp",
+      "kind": "input",
+      "refersTo": "field-number",
+      "description": "Pastagrensen fra web\\index.html viser native tallfelt, synlig etikett og betydningen av tomt felt og null.",
+      "html": "<label class=\"ds-felt\" for=\"ds-pasta-maks\">Maks pastamiddager<input class=\"ds-tallfelt\" id=\"ds-pasta-maks\" type=\"number\" min=\"0\" max=\"7\" step=\"1\" placeholder=\"Ingen grense\"><span class=\"ds-felthjelp\">Tomt = ingen grense. 0 velger pasta bort.</span></label>",
+      "css": ".ds-felt { display: flex; flex-direction: column; gap: .4rem; color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 600; line-height: 1.4; cursor: pointer; } .ds-tallfelt { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--control, #8793a3); border-radius: var(--radius, 5px); background: var(--surface, #ffffff); color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: 1rem; font-weight: 400; line-height: 1.4; scroll-margin-block: 7rem; } .ds-tallfelt::placeholder { color: var(--muted, #536172); opacity: 1; } .ds-tallfelt:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-tallfelt:disabled { cursor: not-allowed; } .ds-felthjelp { display: block; margin-top: .2rem; color: var(--muted, #536172); font-size: .8125rem; font-weight: 400; line-height: 1.5; }"
+    },
+    {
+      "name": "Avkrysningsrad",
+      "kind": "input",
+      "refersTo": "checkbox-option",
+      "description": "Pristilleggsvalget fra web\\index.html beholder native avkrysning, klikkbar tekst og underordnet felthjelp.",
+      "html": "<label class=\"ds-avkrysning\"><input class=\"ds-avkrysning-felt\" type=\"checkbox\" checked><span><strong>Unngå retter med pristillegg</strong><span class=\"ds-felthjelp\">For antall personer du har valgt.</span></span></label>",
+      "css": ".ds-avkrysning { display: flex; align-items: flex-start; gap: .65rem; min-height: 44px; color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 400; line-height: 1.4; cursor: pointer; } .ds-avkrysning strong { font-weight: 600; } .ds-avkrysning-felt { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent, #244fc4); } .ds-avkrysning-felt:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-avkrysning-felt:disabled { cursor: not-allowed; } .ds-felthjelp { display: block; margin-top: .2rem; color: var(--muted, #536172); font-size: .8125rem; font-weight: 400; line-height: 1.5; }"
+    },
+    {
+      "name": "Navigasjonslenke",
+      "kind": "nav",
+      "refersTo": "navigation-link",
+      "description": "Den nøkterne hjelplenken fra hovedmenyen i web\\index.html. Lenken beholder sidens virkelige anker.",
+      "html": "<nav class=\"ds-navigasjon\" aria-label=\"Hovedmeny\"><a class=\"ds-navigasjonslenke\" href=\"#veiledning\">Slik virker det</a></nav>",
+      "css": ".ds-navigasjonslenke { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted, #536172); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 400; line-height: 1.55; text-underline-offset: .2em; } .ds-navigasjonslenke:hover { color: var(--accent-hover, #183b9e); } .ds-navigasjonslenke:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; }"
+    },
+    {
+      "name": "Faner med understreket valg",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Begge visuelle fanetilstander fra web\\index.html. Applikasjonens klikk- og piltastlogikk ligger i web\\app.js og er ikke simulert i utdraget.",
+      "html": "<div class=\"ds-faner\" role=\"tablist\" aria-label=\"Hvordan vil du velge?\"><button class=\"ds-fane\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\">Velg selv</button><button class=\"ds-fane\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Skriv ønsker <span>· KI</span></button></div>",
+      "css": ".ds-faner { display: flex; gap: 1.1rem; margin: 0 0 1.25rem; border-bottom: 1px solid var(--line, #d6dce4); } .ds-fane { min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted, #536172); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-size: .875rem; font-weight: 400; line-height: 1.55; cursor: pointer; } .ds-fane[aria-selected=\"true\"] { border-bottom-color: var(--accent, #244fc4); color: var(--accent, #244fc4); font-weight: 650; } .ds-fane:hover { color: var(--text, #202936); } .ds-fane:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } @media (prefers-reduced-motion: no-preference) { .ds-fane { transition: background-color .15s ease-out, color .15s ease-out; } } @media (forced-colors: active) { .ds-fane[aria-selected=\"true\"] { border-bottom: 3px solid Highlight; } }"
+    },
+    {
+      "name": "Oppsummering av valg",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Nøytralt merke og utelukkelsesmerke fra lagChips i web\\app.js. Dette er informasjonsbærende listeelementer, uten klikk- eller pekertilstand.",
+      "html": "<ul class=\"ds-chips\" aria-label=\"Gjeldende matvalg\"><li class=\"ds-chip\">Unngår pristillegg</li><li class=\"ds-chip ds-chip-unnga\">Ingen pastamiddager</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-weight: 400; line-height: 1.55; } .ds-chip { padding: .3rem .55rem; background: var(--soft, #edf1f7); border-radius: 3px; color: var(--text, #202936); font-size: .8125rem; } .ds-chip-unnga { color: var(--accent, #244fc4); background: var(--selected, #eaf0ff); } @media (forced-colors: active) { .ds-chip { border: 1px solid ButtonText; } }"
+    },
+    {
+      "name": "Utvidbart filter",
+      "kind": "custom",
+      "refersTo": "disclosure",
+      "description": "Favorittgruppens native details/summary fra web\\index.html. Hjelpeteksten er virkelig; den datadrevne listen med valg er utelatt.",
+      "html": "<details class=\"ds-filterdetaljer\"><summary class=\"ds-sammendrag\">Favoritter</summary><p class=\"ds-felthjelp\">Prioriteres blant rettene som passer filtrene. Ikke et krav.</p></details>",
+      "css": ".ds-filterdetaljer { border-bottom: 1px solid var(--line, #d6dce4); color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); line-height: 1.55; } .ds-filterdetaljer[open] { padding-bottom: 1rem; } .ds-sammendrag { min-height: 48px; padding: .8rem 0; color: var(--text, #202936); font-size: .875rem; font-weight: 600; cursor: pointer; scroll-margin-block: 7rem; } .ds-sammendrag::marker { color: var(--muted, #536172); font-size: .8em; } .ds-sammendrag:focus-visible { outline: 3px solid var(--accent, #244fc4); outline-offset: 3px; } .ds-felthjelp { display: block; margin: .2rem 0 0; color: var(--muted, #536172); font-size: .8125rem; font-weight: 400; line-height: 1.5; }"
+    },
+    {
+      "name": "Middagsrad uten bilde",
+      "kind": "custom",
+      "refersTo": "meal-row",
+      "description": "Støttet variant fra visResultat i web\\app.js når bilde og lenke mangler. [Navn fra menyen] er en eksplisitt dataplassholder, ikke en oppdiktet rett. Tilleggsstatus og reservebegrunnelse er hentet ordrett fra koden.",
+      "html": "<ol class=\"ds-retter\"><li class=\"ds-rettkort\"><div class=\"ds-rettinnhold\"><p class=\"ds-rettmeta\">Middag 1 · Tillegg ukjent</p><h3 class=\"ds-rettstittel\">[Navn fra menyen]</h3><ul class=\"ds-hvorfor\"><li>Passer valgene dine og gir variasjon i uka.</li></ul></div></li></ol>",
+      "css": ".ds-retter { margin: 0; padding: 0; list-style: none; color: var(--text, #202936); font-family: var(--font, \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif); font-weight: 400; line-height: 1.55; } .ds-rettkort { display: flex; align-items: flex-start; gap: 1.1rem; padding-block: 1.5rem; border-top: 1px solid var(--line, #d6dce4); } .ds-rettinnhold { min-width: 0; flex: 1; } .ds-rettmeta { margin: 0 0 .5rem; color: var(--muted, #536172); font-size: .75rem; font-variant-numeric: tabular-nums; } .ds-rettstittel { margin: 0; font-size: 1.125rem; font-weight: 650; line-height: 1.4; } .ds-hvorfor { padding-left: 1.1rem; margin: .6rem 0 .25rem; font-size: .8125rem; color: var(--muted, #536172); } .ds-hvorfor li + li { margin-top: .25rem; } @media (max-width: 25rem) { .ds-rettkort { gap: .75rem; } .ds-rettstittel { font-size: 1rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Handlelisten",
+    "overview": "Handlelisten er en rolig, nøktern arbeidsflate for egne matvalg. Kjølig papir, grafittgrå tekst og blått blekk gjør innstillinger, innhold og handlinger lette å skille. Uttrykket skal støtte brukerens vurdering, ikke etterligne en salgsside eller gjøre teknologien til hovedperson.\n\nHierarkiet bygges av skriftvekt, luft og rette skillelinjer. Flater er flate, kontroller er gjenkjennelige, og små merker oppsummerer faktiske valg fremfor å dekorere. Mørkt tema beholder den samme rollefordelingen. Opplysninger som begrunner et valg skal kunne leses uten at resten av grensesnittet konkurrerer om oppmerksomheten.",
+    "keyCharacteristics": [
+      "Kjølige nøytraler og ett blått handlingsspråk.",
+      "Systemskrift, nøkterne størrelser og tydelige tekstnivåer.",
+      "Vanlige skjemakontroller, rette linjer og beskjedent avrundede hjørner.",
+      "Begrunnelser, tilstander og tastaturfokus er synlige deler av grensesnittet."
+    ],
+    "rules": [
+      {"name": "The Blått blekk Rule", "body": "Bruk blått til handling, fokus og markerte valg; bruk grafitt til vanlig innhold. Feil og advarsler beholder egne tekstforklarte tilstandsfarger.", "section": "colors"},
+      {"name": "The Lesbart belegg Rule", "body": "La titler identifisere, etiketter styre og mindre tekst forklare. Behold lesbare begrunnelser og forbehold; ikke erstatt dem med merker, poeng eller farge alene.", "section": "typography"},
+      {"name": "The Flatt papir Rule", "body": "Skill områder med linjer og rolige flater, ikke skygger eller svevende kort. Behold den tydelige fokuskonturen som interaksjonstilstand.", "section": "elevation"}
+    ],
+    "dos": [
+      "**Do** bruk de semantiske fargeparene samlet i lyst og mørkt tema.",
+      "**Do** behold tydelige etiketter, native kontroller og synlig tastaturfokus.",
+      "**Do** bruk linjer, avstander og skriftvekt til å skille innholdsnivåer.",
+      "**Do** la merker oppsummere faktiske valg og la tekst forklare begrunnelser, kostnader og forbehold.",
+      "**Do** la komponenter bryte og stable uten å endre meningsfull lese- og fokusrekkefølge.",
+      "**Do** respekter redusert bevegelse, tvungne farger og innhold uten bilder."
+    ],
+    "donts": [
+      "**Don't** innfør dekorative kort, skygger, glass eller salgsmerker som konkurrerer med matvalgene.",
+      "**Don't** gjør oppsummeringsmerker til erstatning for vanlige avkrysninger.",
+      "**Don't** bytt ut etiketter, begrunnelser eller advarsler med bare farge eller ikoner.",
+      "**Don't** framhev leverandørrangering eller KI som et dekorativt kvalitetsstempel.",
+      "**Don't** gjør middagsvelgerens kolonnetall, innholdsrekkefølge eller klebrige handling til en universell sidemal.",
+      "**Don't** bruk sidefilens syntetiske fargeramper som nye produksjonsfarger."
+    ]
+  }
+}

@@ -1,54 +1,53 @@
 <!doctype html>
 <html lang="nb">
+<!--
+THESIS: Et arbeidsverktøy for egne matvalg, ikke en salgsside eller en KI-demonstrasjon.
+OWN-WORLD: Hvit handleliste, grafittgrå tekst og blått blekk. Vanlige avkrysninger,
+rette skillelinjer og kostnader ved hver rett; ingen dekorative kort eller merker.
+STORY: Velg meny, sett grenser, les et begrunnet utvalg og bestill selv.
+FIRST VIEWPORT: Kompakt overskrift, menyvalg, filterkolonne til venstre og
+middagsliste til høyre. Finn middager avslutter filtrene. Mobil følger samme leserekkefølge.
+FORM: Handlelisten, kandidat 5, nøkkel 62663e91. Filter og resultat vises side om side
+som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
+-->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Middagskos – Hva skal vi ha til middag?</title>
-  <meta name="description" content="Finn middager som passer dere. Beskriv hva dere liker, eller kryss av selv, og lagre filteret i nettleseren så du slipper KI neste gang.">
-  <script src="tema.js?v=3"></script>
-  <link rel="stylesheet" href="stil.css?v=3">
-  <script src="config.js?v=3"></script>
-  <script src="eksempler.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <title>Middagskos – Middager på dine vilkår</title>
+  <meta name="description" content="Finn middager fra ukemenyen med dine egne filtre. Velg bort mat og pristillegg, se hvorfor rettene passer, og bestill selv hos leverandøren.">
+  <script src="tema.js?v=4"></script>
+  <link rel="stylesheet" href="stil.css?v=4">
+  <script src="config.js?v=4"></script>
+  <script src="eksempler.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
-  <svg class="ikon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs><linearGradient id="gnist-farge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset=".55" stop-color="#DB2777"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs>
-    <symbol id="ikon-gnist" viewBox="0 0 24 24"><path d="M9.5 5.5C10.3 10 12.9 12.7 17.5 13.5 12.9 14.3 10.3 17 9.5 21.5 8.7 17 6.1 14.3 1.5 13.5 6.1 12.7 8.7 10 9.5 5.5ZM18 1.5C18.4 3.8 19.7 5.1 22 5.5 19.7 5.9 18.4 7.2 18 9.5 17.6 7.2 16.3 5.9 14 5.5 16.3 5.1 17.6 3.8 18 1.5ZM19 16.5C19.25 18 20 18.75 21.5 19 20 19.25 19.25 20 19 21.5 18.75 20 18 19.25 16.5 19 18 18.75 18.75 18 19 16.5Z"/></symbol>
-  </svg>
   <a class="hopp" href="#planlegg">Hopp til middagsvelgeren</a>
   <header class="topp">
-    <a class="logo" href="#" aria-label="Middagskos, til toppen"><span class="logo-merke" aria-hidden="true">m.</span>Middagskos</a>
-    <nav aria-label="Hovedmeny"><a href="#planlegg">Finn middager</a><a href="#inspirasjon">Eksempler</a><a href="#veiledning">Slik virker det</a></nav>
-    <button id="utvikler-lenke" class="utvikler-lenke" type="button" aria-expanded="false" aria-controls="utvikler">Utvikler? Interessert i hvordan vi bruker beslutningsmodellen?</button>
+    <a class="logo" href="#" aria-label="Middagskos, til toppen">middagskos<span aria-hidden="true">.</span></a>
+    <nav aria-label="Hovedmeny"><a href="#veiledning">Slik virker det</a></nav>
   </header>
-
   <main>
     <noscript><p class="melding">Du må slå på JavaScript for å finne middager og lagre filteret. Bruksanvisningen nederst kan leses uten JavaScript.</p></noscript>
     <section id="planlegg" class="planlegg" aria-labelledby="hovedtittel">
       <div class="innledning">
-        <h1 id="hovedtittel">Hva skal vi ha til <span class="markor">middag?</span></h1>
-        <p class="ingress">Fortell hva dere liker, så finner vi middager fra matkassen deres.</p>
-        <div class="innledning-dekor" aria-hidden="true"><span>🍝</span><span>🥑</span><span>🍅</span><span>🐟</span></div>
+        <h1 id="hovedtittel">Middager på dine vilkår.</h1>
+        <p class="ingress">Dine filtre styrer utvalget. Ikke leverandørens anbefalinger.</p>
       </div>
       <div id="melding" role="status" class="melding" hidden></div>
-
       <section id="lagret-filter" class="lagret-filter" aria-labelledby="lagret-tittel" hidden>
         <div class="lagret-hode">
-          <span class="lagret-ikon" aria-hidden="true">✓</span>
-          <div>
-            <h2 id="lagret-tittel">Ditt lagrede filter</h2>
-            <p class="lagret-melding"><strong>Neste gang trenger du ikke KI</strong> – filteret er allerede fylt inn under «Velg selv».</p>
-          </div>
+          <h2 id="lagret-tittel">Ditt lagrede filter</h2>
+          <p class="lagret-melding">Neste gang trenger du ikke KI – valgene er fylt inn under «Velg selv».</p>
         </div>
-        <ul id="lagret-chips" class="chips" aria-label="Valgene i filteret"></ul>
         <div class="knapper">
           <button id="bruk-lagret" class="knapp sekundaer" type="button">Finn middager med filteret</button>
           <button id="slett" class="knapp diskret" type="button">Slett filter</button>
         </div>
+        <details class="lagret-detaljer"><summary>Se lagrede valg</summary><ul id="lagret-chips" class="chips" aria-label="Valgene i filteret"></ul></details>
       </section>
 
-      <div class="planlegger kort">
+      <div class="planlegger">
         <fieldset id="arbeidsfelt" class="arbeidsfelt" disabled>
           <legend class="sr-only">Planlegg middager</legend>
           <div class="grunnvalg">
@@ -58,117 +57,128 @@
               <label for="porsjoner">Personer<select id="porsjoner" data-profil="porsjoner"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
               <label for="antall_retter">Middager<select id="antall_retter" data-profil="antall_retter"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
             </div>
-            <label class="avkrysning pris-valg" for="unnga_tillegg"><input id="unnga_tillegg" data-profil="unnga_tillegg" type="checkbox" checked><span><strong>Unngå retter med pristillegg</strong><span class="felthjelp">Noen retter koster ekstra.</span></span></label>
+            <p id="leverandorinfo" class="felthjelp"></p>
           </div>
-
-          <div class="faner" role="tablist" aria-label="Hvordan vil du velge?">
-            <button id="fane-ki" class="fane fane-ki" type="button" role="tab" aria-selected="true" aria-controls="panel-ki" tabindex="0"><span class="fane-tittel"><svg class="gnist" aria-hidden="true" focusable="false"><use href="#ikon-gnist"/></svg><strong>Beskriv hva dere liker</strong></span><span class="fane-under">Skriv fritt · bruker KI</span></button>
-            <button id="fane-regler" class="fane fane-regler" type="button" role="tab" aria-selected="false" aria-controls="panel-regler" tabindex="-1"><span class="fane-tittel"><strong>Velg selv</strong></span><span class="fane-under">Kryss av · alltid gratis</span></button>
-          </div>
-
-          <div id="panel-ki" class="panel panel-ki" role="tabpanel" aria-labelledby="fane-ki">
-            <div class="ki-venstre">
-            <label for="onsker" class="skrivelabel">Beskriv hva dere liker</label>
-            <p id="onsker-hjelp" class="felthjelp">Skriv som du ville fortalt det til en venn: favoritter, hva dere vil unngå og hvor mange dere er.</p>
-            <textarea id="onsker" rows="4" maxlength="2000" aria-describedby="onsker-hjelp ki-info" placeholder="Vi er fire personer og vil ha fem middager. Ingen svin, gjerne pasta og taco. Ingen pristillegg."></textarea>
-            <div class="tekstinfo">
-              <div class="ideer"><span id="ideer-tittel" class="ideer-tittel">Trenger du ideer?</span><div id="ideer" class="ideebrikker" role="group" aria-labelledby="ideer-tittel"></div><a href="#inspirasjon" class="tekstlenke">Se alle eksempler</a></div>
+          <div class="filterflate">
+            <div class="filterhode"><h2>Dine matvalg</h2><button id="nullstill" class="knapp diskret" type="button">Nullstill</button></div>
+            <label class="avkrysning pris-valg" for="unnga_tillegg"><input id="unnga_tillegg" data-profil="unnga_tillegg" type="checkbox" checked><span><strong>Unngå retter med pristillegg</strong><span class="felthjelp">For antall personer du har valgt.</span></span></label>
+            <div class="faner" role="tablist" aria-label="Hvordan vil du velge?">
+              <button id="fane-regler" class="fane" type="button" role="tab" aria-selected="true" aria-controls="panel-regler" tabindex="0">Velg selv</button>
+              <button id="fane-ki" class="fane" type="button" role="tab" aria-selected="false" aria-controls="panel-ki" tabindex="-1">Skriv ønsker <span>· KI</span></button>
+            </div>
+            <div id="panel-regler" class="panel" role="tabpanel" aria-labelledby="fane-regler">
+              <p class="panelintro">Kryss av for det som er viktig. Resten kan stå åpent.</p>
+              <div class="feltgrid en"><label for="kosthold">Hva spiser dere?<select id="kosthold" data-profil="kosthold"></select></label></div>
+              <fieldset class="valggruppe">
+                <legend>Velg bort</legend>
+                <p id="protein-hjelp" class="felthjelp">Disse hovedproteinene utelukkes. Ikke en allergigaranti.</p>
+                <div id="unnga_protein" class="valgbrikker" aria-describedby="protein-hjelp"></div>
+              </fieldset>
+              <details class="filterdetaljer" id="tilbehor-valg">
+                <summary>Tilbehør å unngå <span class="valgt-antall" id="antall-tilbehor"></span></summary>
+                <fieldset class="valggruppe"><legend class="sr-only">Tilbehør vi vil unngå</legend><div id="unnga_tilbehor" class="valgbrikker"></div></fieldset>
+              </details>
+              <details class="filterdetaljer" id="favoritt-valg">
+                <summary>Favoritter <span class="valgt-antall" id="antall-favoritter"></span></summary>
+                <fieldset class="valggruppe"><legend class="sr-only">Dette vil vi gjerne ha</legend><p class="felthjelp">Prioriteres blant rettene som passer filtrene. Ikke et krav.</p><div id="favoritter" class="valgbrikker"></div></fieldset>
+              </details>
+              <details class="filterdetaljer utvidet">
+                <summary>Fisk, variasjon og kostholdsbehov <span class="valgt-antall" id="antall-utvidet"></span></summary>
+                <div class="feltgrid to">
+                  <label for="fisk_min">Minst fisk-/sjømatmiddager<input id="fisk_min" data-profil="fisk_min" type="number" min="0" max="7" step="1" value="0"><span class="felthjelp">0 = ikke noe krav. Vi sier fra hvis menyen ikke strekker til.</span></label>
+                  <label for="pasta_maks">Maks pastamiddager<input id="pasta_maks" data-profil="pasta_maks" type="number" min="0" max="7" step="1" placeholder="Ingen grense"><span class="felthjelp">Tomt = ingen grense. 0 velger pasta bort.</span></label>
+                  <label for="maks_kcal">Maks kcal per porsjon<input id="maks_kcal" data-profil="maks_kcal" type="number" min="100" max="2000" step="1" placeholder="Ingen grense"></label>
+                  <label for="min_protein">Minst gram protein per porsjon<input id="min_protein" data-profil="min_protein" type="number" min="1" max="200" step="1" placeholder="Ikke noe krav"></label>
+                </div>
+                <div class="valgbrikker allergivalg"><label><input id="glutenfri" data-profil="glutenfri" type="checkbox"><span>Uten oppgitt gluten</span></label><label><input id="laktosefri" data-profil="laktosefri" type="checkbox"><span>Uten oppgitt melk/laktose</span></label></div>
+                <p class="merknad">Ved allergi: ukjente allergener velges bort, men merking kan være ufullstendig. Sjekk alltid ingredienser og allergener hos leverandøren. Ingen allergigaranti.</p>
+              </details>
+              <div class="lagring"><button id="lagre" class="knapp diskret" type="button">Lagre filteret</button><p id="lagringsstatus" class="liten" aria-live="polite">Ikke lagret ennå. Bare valgene lagres i denne nettleseren, aldri teksten du skriver til KI.</p></div>
+            </div>
+            <div id="panel-ki" class="panel" role="tabpanel" aria-labelledby="fane-ki" hidden>
+              <label for="onsker" class="skrivelabel">Beskriv hva dere liker</label>
+              <p id="onsker-hjelp" class="felthjelp">Ta med både favoritter og det dere ikke spiser.</p>
+              <textarea id="onsker" rows="5" maxlength="2000" aria-describedby="onsker-hjelp ki-info" placeholder="For eksempel: Ingen svin, gjerne pasta og minst én middag med fisk."></textarea>
               <span id="tegn" class="tegn">0 / 2000 tegn</span>
-            </div>
-            </div>
-            <div class="ki-hoyre">
-            <p id="ki-info" class="ki-info"><svg class="gnist" aria-hidden="true" focusable="false"><use href="#ikon-gnist"/></svg><span><strong>Dette valget bruker KI.</strong> Teksten din sendes til en beslutningsmodell som gjør ønskene om til vanlige valg og vurderer hver rett på ukemenyen. Ikke skriv navn, diagnoser eller andre personopplysninger.</span></p>
-            <p class="ki-merknad">KI lager filteret ut fra teksten din – ta med alt dere vil unngå. Valgene under «Velg selv» brukes ikke her.</p>
-            <label class="avkrysning lagre-valg" for="lagre-filter"><input id="lagre-filter" type="checkbox" checked><span><strong>Lagre som filter jeg kan bruke uten KI</strong><span class="felthjelp">Vi husker valgene (ikke teksten) i denne nettleseren, så du slipper KI neste gang. <span id="lagre-erstatter" hidden>Erstatter filteret du har lagret.</span></span></span></label>
-            <div class="handlingsrad ki-handling">
-              <button class="knapp primaer ki-knapp" id="knapp-ki" type="button"><svg class="gnist" aria-hidden="true" focusable="false"><use href="#ikon-gnist"/></svg>Velg middager med KI</button>
+              <details class="tekstideer"><summary>Trenger du ideer?</summary><div id="ideer" class="ideebrikker" role="group" aria-label="Eksempeltekster"></div><a href="#inspirasjon" class="tekstlenke">Se alle 24 eksempler</a></details>
+              <p id="ki-info" class="ki-info"><strong>Dette valget bruker KI.</strong> Teksten sendes til en beslutningsmodell. Ikke skriv navn, diagnoser eller andre personopplysninger.</p>
+              <p class="ki-merknad">KI lager filteret ut fra teksten din. Valgene under «Velg selv» brukes ikke her. Kontroller tolkningen i resultatet.</p>
+              <label class="avkrysning lagre-valg" for="lagre-filter"><input id="lagre-filter" type="checkbox" checked><span><strong>Lagre som filter jeg kan bruke uten KI</strong><span class="felthjelp">Bare valgene huskes i denne nettleseren, ikke teksten. <span id="lagre-erstatter" hidden>Erstatter filteret du har lagret.</span></span></span></label>
               <p id="kvote" class="liten" aria-live="polite"></p>
             </div>
-            </div>
-          </div>
-
-          <div id="panel-regler" class="panel panel-regler" role="tabpanel" aria-labelledby="fane-regler" hidden>
-            <p class="panelintro">Kryss av for det som er viktig, og la resten stå åpent. Her brukes ingen KI, og det er alltid gratis.</p>
-            <div class="feltgrid en">
-              <label for="kosthold">Hva spiser dere?<select id="kosthold" data-profil="kosthold"></select></label>
-            </div>
-            <fieldset class="valggruppe"><legend>Dette vil vi helst slippe</legend><p class="felthjelp">Velges bort, ikke bare nedprioriteres. Gjelder klassifisert hovedprotein, ikke en allergigaranti.</p><div id="unnga_protein" class="valgbrikker"></div></fieldset>
-            <fieldset class="valggruppe"><legend>Dette blir vi glade for</legend><p class="felthjelp">Favorittene får et lite forsprang. Du kan velge flere.</p><div id="favoritter" class="valgbrikker"></div></fieldset>
-            <fieldset class="valggruppe"><legend>Tilbehør vi vil unngå</legend><div id="unnga_tilbehor" class="valgbrikker"></div></fieldset>
-            <details class="utvidet"><summary>Fisk, variasjon og kostholdsbehov <span>Valgfritt</span></summary>
-              <div class="feltgrid to">
-                <label for="fisk_min">Minst fisk-/sjømatmiddager<input id="fisk_min" data-profil="fisk_min" type="number" min="0" max="7" step="1" value="0"><span class="felthjelp">0 = ikke noe krav. Vi sier fra hvis menyen ikke strekker til.</span></label>
-                <label for="pasta_maks">Maks pastamiddager<input id="pasta_maks" data-profil="pasta_maks" type="number" min="0" max="7" step="1" placeholder="Ingen grense"><span class="felthjelp">Tomt felt = ingen grense. 0 velger pasta bort.</span></label>
-                <label for="maks_kcal">Maks kcal per porsjon<input id="maks_kcal" data-profil="maks_kcal" type="number" min="100" max="2000" step="1" placeholder="Ingen grense"></label>
-                <label for="min_protein">Minst gram protein per porsjon<input id="min_protein" data-profil="min_protein" type="number" min="1" max="200" step="1" placeholder="Ikke noe krav"></label>
+            <div class="filterhandling">
+              <div id="handling-regler" class="handlingsrad">
+                <button class="knapp primaer" id="knapp-regler" type="button">Finn middager <span aria-hidden="true">→</span></button>
+                <span class="felthjelp">Alltid gratis. Ingen KI.</span>
               </div>
-              <div class="valgbrikker allergivalg"><label><input id="glutenfri" data-profil="glutenfri" type="checkbox"><span>Uten oppgitt gluten</span></label><label><input id="laktosefri" data-profil="laktosefri" type="checkbox"><span>Uten oppgitt melk/laktose</span></label></div>
-              <p class="merknad">Viktig ved allergi: ukjente allergener velges bort. Merking og næringsdata kan være ufullstendige. Sjekk alltid leverandørens informasjon; dette er ikke medisinske råd eller en garanti.</p>
-            </details>
-            <div class="handlingsrad">
-              <div><strong>Klart for litt middagskos?</strong><p>Vi bruker bare valgene du ser her.</p></div>
-              <div class="knapper"><button class="knapp primaer" id="knapp-regler" type="button">Finn middager</button><button id="lagre" class="knapp sekundaer" type="button">Lagre filteret</button></div>
+              <div id="handling-ki" class="handlingsrad" hidden><button class="knapp primaer" id="knapp-ki" type="button">Velg middager med KI</button></div>
             </div>
-            <p id="lagringsstatus" class="liten" aria-live="polite">Ikke lagret ennå. Bare valgene lagres i denne nettleseren, aldri teksten du skriver til KI.</p>
           </div>
         </fieldset>
-        <div id="arbeidsstatus" class="arbeidsstatus" role="status" hidden></div>
-        <p class="kildenotat" id="menystatus" aria-live="polite">Henter publisert meny …</p>
-        <p id="leverandorinfo" class="merknad"></p>
-      </div>
 
-      <section id="utvikler" class="utvikler" aria-labelledby="utvikler-tittel" hidden>
-        <div class="utvikler-hode">
-          <div>
-            <p class="overlinje">FOR UTVIKLERE</p>
-            <h2 id="utvikler-tittel" tabindex="-1">Slik snakker vi med beslutningsmodellen</h2>
-            <p class="utvikler-ingress">Når du trykker «Velg middager med KI», sender vi JSON til beslutningsmodellen: ett kall som gjør teksten om til et vanlig filter, og ett som vurderer hver rett på menyen. Her ser du forespørslene, svarene og antall tokens.</p>
-          </div>
-          <div class="knapper">
-            <button id="utvikler-kopier" class="knapp sekundaer liten" type="button">Kopier som JSON</button>
-            <button id="utvikler-tom" class="knapp sekundaer liten" type="button">Tøm</button>
-            <button id="utvikler-lukk" class="knapp diskret liten" type="button">Lukk</button>
-          </div>
+        <div class="resultatflate" id="middagsliste">
+          <div id="arbeidsstatus" class="arbeidsstatus" role="status" hidden></div>
+          <section id="tomtilstand" aria-labelledby="tom-tittel">
+            <h2 id="tom-tittel">Fra ukemeny til middagsliste.</h2>
+            <p class="tom-ingress">Velg bort det som ikke passer.<br>Vi finner forslag blant rettene som er igjen.</p>
+            <div class="sokeoppsummering">
+              <h3>Dette søker du etter</h3>
+              <ul id="aktive-valg" class="chips" aria-label="Gjeldende matvalg"></ul>
+              <p id="filterstatus" class="liten" aria-live="polite">Bruk «Finn middager» når valgene passer dere.</p>
+            </div>
+            <div class="slik-velger-vi">
+              <h3>Matvalgene dine kommer først</h3>
+              <p>Mat du velger bort, fjernes først. Så prioriteres dine favoritter og variasjon i hovedprotein – ikke leverandørens rangering eller kundevurderinger.</p>
+              <p>Du bestemmer til slutt. Ingen bestilling skjer her.</p>
+            </div>
+          </section>
+          <section id="resultat" aria-labelledby="resultat-tittel" hidden></section>
+          <p class="kildenotat" id="menystatus" aria-live="polite">Henter publisert meny …</p>
         </div>
-        <dl id="utvikler-tokens" class="utvikler-tokens" aria-label="Tokenbruk">
-          <div><dt>Siste kall · inn</dt><dd id="tok-siste-inn">0</dd></div>
-          <div><dt>Siste kall · ut</dt><dd id="tok-siste-ut">0</dd></div>
-          <div><dt>Totalt inn</dt><dd id="tok-sum-inn">0</dd></div>
-          <div><dt>Totalt ut</dt><dd id="tok-sum-ut">0</dd></div>
-          <div><dt>Totalt tokens</dt><dd id="tok-sum">0</dd></div>
-        </dl>
-        <div id="utvikler-logg" class="utvikler-logg" role="log" aria-label="Logg over kall til beslutningsmodellen" tabindex="0">
-          <p class="logg-tom">Ingen kall ennå. Trykk «Velg middager med KI» mens dette panelet er åpent.</p>
-        </div>
-        <p class="utvikler-merknad liten">Azure Functions kan ikke strømme svar, så modellkallene vises når serveren har svart. Tidspunktene er målt i nettleseren. Nøkler og adresser til modellen sendes aldri til nettleseren.</p>
-      </section>
-
-      <section id="resultat" aria-labelledby="resultat-tittel" hidden></section>
-    </section>
-
-    <section id="inspirasjon" class="inspirasjon" aria-labelledby="inspirasjon-tittel">
-      <div class="seksjonshode"><div><p class="overlinje">LÅN EN TEKST</p><h2 id="inspirasjon-tittel">Hva slags middagsuke er dere?</h2><p>Lån en tekst og gjør den til deres. Ingenting sendes før du trykker «Velg middager med KI».</p></div><label for="eksempel-filter">Vis eksempler<select id="eksempel-filter"><option value="alle">Alle 24 eksempler</option></select></label></div>
-      <div id="eksempler" class="eksempelgrid"></div>
-    </section>
-
-    <section id="veiledning" class="veiledning" aria-labelledby="veiledning-tittel">
-      <div class="seksjonshode"><div><p class="overlinje">EN LITEN BRUKSANVISNING</p><h2 id="veiledning-tittel">Slik virker det</h2><p>Alt du trenger å vite om å beskrive, velge selv og ta vare på filteret ditt.</p></div><span class="veiledning-merke">«Velg selv» er alltid gratis</span></div>
-      <ol class="veiledningssteg"><li><strong>Velg matkasse og uke</strong><p>Antall personer må finnes hos leverandøren. Velg hvor mange middager du ønsker, og om du vil unngå retter med pristillegg.</p></li><li><strong>Beskriv eller kryss av</strong><p>Skriv med egne ord hva dere liker (bruker KI), eller velg «Velg selv» og kryss av. Du trenger ikke fylle ut alt.</p></li><li><strong>Se forslag og lagre filteret</strong><p>Trykk «Velg middager med KI» eller «Finn middager». Filteret kan lagres i nettleseren. Bestill alltid hos leverandøren.</p></li></ol>
-      <div class="hjelpegrid">
-        <details><summary>Hva bruker KI, og hva bruker den ikke?</summary><p>«Beskriv hva dere liker» bruker KI. Teksten sendes til en beslutningsmodell som i ett kall gjør ønskene om til vanlige valg (filteret) og vurderer hver rett på ukemenyen mot teksten. Resultatet er forslag, ikke fasit: KI kan misforstå, så les hele forslaget og filteret.</p><p>Antall personer, antall middager og «Unngå retter med pristillegg» øverst brukes som utgangspunkt. De andre valgene under «Velg selv» brukes ikke når du bruker KI, så ta med alt dere vil unngå i teksten. Tidsbruk, bestemte ingredienser, andre allergier, totalbudsjett, ukedager og «hvis … så …» kan ikke bli til faste valg.</p><p>Ikke skriv navn, diagnoser eller andre personopplysninger. Du har et lite antall gratis KI-valg i uka. «Velg selv» er alltid gratis.</p></details>
-        <details><summary>Hvordan fungerer det lagrede filteret?</summary><p>Når «Lagre som filter jeg kan bruke uten KI» er på (standard), husker nettleseren valgene KI fant i teksten din – ikke selve teksten. Neste gang vises filteret øverst på siden, og det er allerede fylt inn under «Velg selv». Da trenger du ikke KI: trykk «Finn middager med filteret».</p><p>Filteret følger ikke med til en annen telefon, nettleser eller mellom middagskos.no og www-adressen. Privat nettlesing, sletting av nettleserdata eller blokkert lagring kan fjerne eller hindre det. Du kan også lage et filter selv under «Velg selv» og trykke «Lagre filteret».</p></details>
-        <details><summary>Kan jeg endre eller slette filteret?</summary><p>Ja. Endre valgene under «Velg selv» og trykk «Lagre filteret» for å erstatte det, eller beskriv på nytt med KI. «Slett filter» fjerner bare Middagskos-filteret fra nettleseren og setter skjemaet tilbake til de vanlige valgene.</p><p>Det sletter ikke andre nettleserdata og nullstiller ikke KI-kvoten. Ikke lagre følsomme kostholdsvalg på en felles datamaskin.</p></details>
-        <details><summary>Hva gjør de ulike valgene?</summary><p><strong>Personer og middager:</strong> hvor mange porsjoner og retter du ønsker. Menyen kan ha færre som passer.</p><p><strong>Kosthold:</strong> «Alt passer» utelukker ingen matretning. «Vegetar» krever klassifisert vegetar; «Fisk og vegetar» velger kjøtt og ukjent hovedprotein bort.</p><p><strong>Dette vil vi slippe / tilbehør:</strong> velges bort. Opplysninger bygger på rettens klassifisering, ikke en full allergenkontroll. <strong>Favoritter:</strong> prioriteres, men er ikke et løfte om et bestemt antall.</p></details>
-        <details><summary>Hva betyr pristillegg?</summary><p>Enkelte retter har et tillegg: det ekstra leverandøren tar for én rett, for alle valgte porsjoner. Når «Unngå retter med pristillegg» er på, velger vi bort retter med tillegg, også der tillegget er ukjent. Slår du det av, kan retter med tillegg komme med.</p><p>Dette er ikke totalprisen på matkassen. Grunnpris, levering og eventuelle rabatter kommer i tillegg. Sjekk sluttprisen hos leverandøren.</p></details>
-        <details><summary>Fisk, pasta og næringsvalg</summary><p><strong>Minst fisk/sjømat:</strong> vi forsøker å fylle dette antallet, og sier fra hvis det ikke går. Laks, annen fisk og sjømat teller. <strong>Maks pasta:</strong> en øvre grense, der 0 betyr ingen pasta og tomt betyr ingen grense.</p><p><strong>Kcal og protein:</strong> gjelder per porsjon. Retter uten nødvendige næringsdata velges bort. Beregnede verdier er anslag, ikke presise målinger. La feltene stå tomme hvis de ikke er viktige for deg.</p></details>
-        <details><summary>Allergier og mat vi ikke spiser</summary><p>Gluten- og melk/laktosevalgene bruker leverandørens allergenopplysninger. Ukjente opplysninger velges bort. Det kan derfor bli få eller ingen treff hos Oda.</p><p>Vegetar og hovedprotein er klassifiseringer; de bekrefter ikke vegansk eller halal mat. Tilbehørsvalg er ikke allergifiltre. Ved allergi eller cøliaki må du alltid kontrollere leverandørens ingredienser, allergenmerking og informasjon om spor.</p></details>
-        <details><summary>Hvorfor får jeg færre middager?</summary><p>Få retter, strenge kostholdsvalg, ukjente data eller feil porsjonsstørrelse kan gi få treff. Les forklaringene under resultatet. Prøv en annen publisert uke eller fjern et valgfritt ønske – ikke et nødvendig allergikrav.</p><p>Oda har fire middagstips for inneværende uke, ikke en matkasse med framtidige salgsuker.</p></details>
-        <details><summary>Er dette det samme som å bestille?</summary><p>Nei. Middagskos foreslår retter, men endrer ikke matkassen eller abonnementet ditt. Åpne rettene hos leverandøren, kontroller meny, pris og bestillingsfrist, og gjør valget der.</p><p>En menyuke er ikke nødvendigvis denne kalenderuka. Leverandørene kan endre menyer og tilgjengelighet. Vi viser når menydataene ble publisert hos oss, men kan ikke garantere at en rett fortsatt kan bestilles.</p></details>
-        <details><summary>Hva viser utviklerpanelet?</summary><p>Lenken øverst på siden åpner et panel med JSON-en vi sender til beslutningsmodellen, svaret den gir og antall tokens per kall og totalt. Nøkler og adresser til modellen vises aldri. Azure Functions kan ikke strømme svar, så kallene dukker opp når serveren har svart.</p></details>
-        <details><summary>Noe virker ikke – hva gjør jeg?</summary><p>Ved nettverksfeil: prøv igjen om litt. Ved tom meny: bytt leverandør eller uke. Hvis KI-kvoten er brukt opp eller KI feiler, kan du alltid bruke «Velg selv».</p><p>Hvis lagring er blokkert, kan du bruke siden, men valgene forsvinner når du lukker den. Feilmeldingen sier om du må endre et felt. Trenger du hjelp, skriv til <a href="mailto:salnikov@gmail.com">salnikov@gmail.com</a> med leverandør, uke og feilmelding – ikke sensitive kostholdsopplysninger.</p></details>
       </div>
     </section>
+
+    <section id="utvikler" class="utvikler" aria-labelledby="utvikler-tittel" hidden>
+      <div class="utvikler-hode">
+        <div>
+          <h2 id="utvikler-tittel" tabindex="-1">Slik snakker vi med beslutningsmodellen</h2>
+          <p class="utvikler-ingress">Når du trykker «Velg middager med KI», sender vi JSON til beslutningsmodellen: ett kall som gjør teksten om til et vanlig filter, og ett som vurderer hver rett på menyen. Her ser du forespørslene, svarene og antall tokens.</p>
+        </div>
+        <div class="knapper"><button id="utvikler-kopier" class="knapp sekundaer liten" type="button">Kopier som JSON</button><button id="utvikler-tom" class="knapp sekundaer liten" type="button">Tøm</button><button id="utvikler-lukk" class="knapp diskret liten" type="button">Lukk</button></div>
+      </div>
+      <dl id="utvikler-tokens" class="utvikler-tokens" aria-label="Tokenbruk">
+        <div><dt>Siste kall · inn</dt><dd id="tok-siste-inn">0</dd></div><div><dt>Siste kall · ut</dt><dd id="tok-siste-ut">0</dd></div>
+        <div><dt>Totalt inn</dt><dd id="tok-sum-inn">0</dd></div><div><dt>Totalt ut</dt><dd id="tok-sum-ut">0</dd></div><div><dt>Totalt tokens</dt><dd id="tok-sum">0</dd></div>
+      </dl>
+      <div id="utvikler-logg" class="utvikler-logg" role="log" aria-label="Logg over kall til beslutningsmodellen" tabindex="0"><p class="logg-tom">Ingen kall ennå. Trykk «Velg middager med KI» mens dette panelet er åpent.</p></div>
+      <p class="utvikler-merknad liten">Azure Functions kan ikke strømme svar, så modellkallene vises når serveren har svart. Tidspunktene er målt i nettleseren. Nøkler og adresser til modellen sendes aldri til nettleseren.</p>
+    </section>
+
+    <div class="sekundaert">
+      <details id="veiledning" class="veiledning">
+        <summary>Slik virker Middagskos</summary>
+        <div class="hjelpegrid">
+          <details><summary>Fra filtre til middager</summary><p>Velg leverandør, menyuke, personer og antall middager. Under «Velg selv» krysser du av for mat du vil unngå. Favoritter er ønsker, ikke krav. Trykk «Finn middager», les begrunnelsene og åpne rettene hos leverandøren for å bestille. Samme meny og samme filtre gir samme utvalg.</p></details>
+          <details><summary>Hva betyr pristillegg?</summary><p>Tillegget er ekstra pris for én rett for alle valgte porsjoner. Når «Unngå retter med pristillegg» er på, fjernes retter med tillegg og ukjent tillegg. Dette er ikke totalprisen på matkassen: grunnpris, levering og rabatter er ikke med.</p></details>
+          <details><summary>Allergier og ufullstendige opplysninger</summary><p>Hovedprotein og tilbehør er klassifiseringer, ikke fullstendige ingredienslister. Vegetar betyr ikke vegansk, og uten svin betyr ikke halal. Gluten- og melk/laktosefiltrene utelukker ukjente allergenopplysninger, men er ingen garanti. Sjekk alltid ingredienser, allergener og spor hos leverandøren.</p><p>Næring gjelder per porsjon. Ukjente nødvendige næringsdata velges bort; beregnede verdier er anslag. Oda kan mangle allergendata.</p></details>
+          <details><summary>Hvorfor får jeg færre middager?</summary><p>Menyen kan ha få retter som passer, eller mangle opplysninger filtrene trenger. Vi fyller ikke opp med retter som bryter grensene dine. Les forklaringene, bytt uke eller juster et valgfritt ønske. Behold nødvendige allergikrav.</p><p>Fiskemålet forsøkes oppfylt; du varsles om det ikke går. Maks pasta er en øvre grense: 0 betyr ingen pasta, tomt betyr ingen grense.</p></details>
+          <details><summary>Lagre, endre og slette filteret</summary><p>«Lagre filteret» husker valgene og leverandøren i denne nettleseren, ikke teksten til KI. Neste besøk er valgene fylt inn. Endre dem og lagre på nytt for å erstatte filteret. «Nullstill» endrer bare skjemaet, ikke det lagrede filteret.</p><p>«Slett filter» ber om bekreftelse og fjerner filteret, ikke andre nettleserdata eller KI-kvoten. Filteret følger ikke med til andre enheter eller nettlesere. Privat nettlesing eller blokkert lagring kan hindre at det huskes. Ikke lagre følsomme valg på en delt enhet.</p></details>
+          <details><summary>Hva bruker KI?</summary><p>«Skriv ønsker · KI» er valgfritt. Teksten og valgene for personer, middager og pristillegg sendes til en beslutningsmodell. Teksten tolkes til filtre, så vurderes rettene. Manuelle matvalg under «Velg selv» brukes ikke her. Ta med alt viktig i teksten og kontroller tolkningen.</p><p>Tidsbruk, bestemte ingredienser, andre allergier, totalbudsjett og «hvis … så …» kan ikke lagres som faste filtre. KI kan misforstå. Ikke skriv personopplysninger. «Velg selv» er gratis også når KI-kvoten er brukt opp.</p></details>
+          <details><summary>Om menyer og bestilling</summary><p>Middagskos er uavhengig av Godtlevert, HelloFresh og Oda. Eventuelle annonselenker merkes og påvirker ikke utvalget. Leverandørene står for menyer og bilder og kan endre tilgjengeligheten. Vi bestiller ikke og endrer ikke abonnementet ditt. Kontroller alltid pris og bestillingsfrist hos leverandøren.</p><p>Oda viser fire middagstips for inneværende uke, ikke en matkasse med framtidige salgsuker.</p></details>
+          <details><summary>Noe virker ikke</summary><p>Ved nettverksfeil: prøv igjen om litt. Ved tom meny: bytt leverandør eller uke. Ved lagringsfeil: du kan fortsatt bruke filtrene nå. Ved brukt KI-kvote: velg «Velg selv». Last siden på nytt hvis innstillingene ikke lastes.</p></details>
+        </div>
+      </details>
+      <details id="inspirasjon" class="inspirasjon">
+        <summary>Eksempeltekster for KI</summary>
+        <div class="seksjonshode"><p>Lån en tekst og gjør den til deres. Ingenting sendes før du trykker «Velg middager med KI».</p><label for="eksempel-filter">Vis eksempler<select id="eksempel-filter"><option value="alle">Alle 24 eksempler</option></select></label></div>
+        <div id="eksempler" class="eksempelgrid"></div>
+      </details>
+    </div>
   </main>
-  <footer class="bunn"><a class="logo" href="#">Middagskos<span aria-hidden="true">.</span></a><p>Litt mindre planlegging. Litt mer tid rundt bordet.</p><p class="liten">Uavhengig av Godtlevert, HelloFresh og Oda. Menyer og bilder kommer fra leverandørene. Sjekk alltid pris, innhold og tilgjengelighet før du bestiller. Eventuelle annonselenker merkes tydelig og påvirker ikke valgene.</p><a href="mailto:salnikov@gmail.com">Kontakt oss</a></footer>
+  <footer class="bunn">
+    <p>Uavhengig middagsvalg. Du bestiller hos leverandøren.</p>
+    <div class="bunnlenker"><a href="mailto:salnikov@gmail.com">Kontakt</a><button id="utvikler-lenke" class="utvikler-lenke" type="button" aria-expanded="false" aria-controls="utvikler">For utviklere</button></div>
+    <p class="liten">Menyer og bilder kommer fra leverandørene. Sjekk pris, innhold og tilgjengelighet før du bestiller. Eventuelle annonselenker merkes tydelig og påvirker ikke valgene.</p>
+  </footer>
 </body>
 </html>

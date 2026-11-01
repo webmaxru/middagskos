@@ -1,6 +1,6 @@
 # Middagskos 🍲
 
-*Kos deg med middagen – vi tar oss av velgingen.*
+*Middager på dine vilkår.*
 
 Middagskos hjelper norske husholdninger å velge ukens middager fra matkassene til
 **Godtlevert** og **HelloFresh**, og fra Odas «Ukens middagstips». Du forteller hva dere liker – ved å
@@ -11,34 +11,37 @@ Prosjektet ble til hjemme hos en familie som brukte for mye tid hver søndag på
 retter, sjekke pristillegg for riktig porsjonsstørrelse og huske hvem som ikke spiser hva. Nå gjør
 Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 
-**Prøv nettsiden:** https://middagskos.no – ✨ **Beskriv hva dere liker** (bruker KI, Microsoft-Decision-1)
-eller **Velg selv** (kryss av, alltid gratis).
+**Prøv nettsiden:** https://middagskos.no – **Velg selv** med tydelige, gratis filtre.
+**Skriv ønsker · KI** er et valgfritt alternativ (Microsoft-Decision-1).
 
 **Veien videre:** [Roadmap – Middagskos for hele Norge](ROADMAP.md) beskriver prioriterte forbedringer,
 nye funksjoner og hvordan tjenesten skal bli nyttig for norske matkassehusholdninger i stor skala.
 
 ## For deg som bare vil finne middag
 
-På nettsiden trenger du ingen konto eller tekniske forkunnskaper, og planleggeren ligger på første
-skjermbilde:
+På nettsiden trenger du ingen konto eller tekniske forkunnskaper. Egne matvalg er hovedoppgaven:
 
 1. Velg matkasse, menyuke, personer og antall middager. **Unngå retter med pristillegg** er på fra start.
-2. Velg hvordan du vil finne middager:
-   - **✨ Beskriv hva dere liker** (valgt fra start): skriv med vanlige ord og trykk
-     **Velg middager med KI**. Dette valget bruker KI: teksten sendes til en beslutningsmodell.
-     Under **Eksempler** kan du låne en av **24 eksempeltekster**.
-   - **Velg selv**: kryss av for det som passer og trykk **Finn middager**. Her brukes ingen KI, og det
-     er alltid gratis.
-3. La **Lagre som filter jeg kan bruke uten KI** stå på, så gjør samme klikk teksten om til et vanlig
-   filter. Nettleseren lagrer filteret (aldri teksten) og viser det øverst som **Ditt lagrede filter**.
-   Neste gang trenger du ikke KI: bruk **Finn middager med filteret**. **Slett filter** fjerner det igjen.
+2. Under **Velg selv** (valgt fra start) velger du kosthold og hovedprotein du vil unngå.
+   Tilbehør, favoritter og kostholdsgrenser åpnes ved behov. Trykk **Finn middager**.
+   Leverandørens rekkefølge og kundevurderinger påvirker ikke profilens utvalg.
+3. Se rettene, filtrene som ble brukt og hvorfor andre retter ble valgt bort. **Endre matvalg**
+   tar deg tilbake; endringer skjuler utdaterte forslag. Du bestiller selv hos leverandøren.
+   **Se andre retter** viser flere godkjente kandidater, så du ikke er låst til forslaget.
+4. **Lagre filteret** husker valgene lokalt. Neste besøk kan du bruke
+   **Finn middager med filteret**. **Nullstill** endrer bare skjemaet; **Slett filter** fjerner lagringen.
+
+Hvis du heller vil skrive, velg **Skriv ønsker · KI** og trykk **Velg middager med KI**.
+Teksten sendes til en beslutningsmodell. Avkrysningen **Lagre som filter jeg kan bruke uten KI**
+lagrer de tolkede valgene, ikke teksten. De **24 eksempeltekstene**, veiledningen og utviklerverktøyene
+er tilgjengelige som sekundære valg, ikke innhold du må gjennom før du finner middag.
 
 Ett klikk på KI-knappen bruker høyst ett av de gratis KI-valgene i uka, og nøyaktig samme klikk på nytt
 er gratis. Nettsiden har nøytrale standardvalg, ikke familiens eksempelregler. Den innebygde
 veiledningen forklarer alle valg, lagring og begrensninger. Se også
 [full brukerveiledning](docs/BRUKERVEILEDNING.md). Bare filteret lagres, og bare i denne nettleseren.
-Middagskos bestiller ikke for deg. Lenken øverst på siden, **Utvikler? Interessert i hvordan vi bruker
-beslutningsmodellen?**, viser JSON-en som sendes til og fra modellen, med antall tokens.
+Middagskos bestiller ikke for deg. **For utviklere** i bunnteksten viser JSON-en som sendes til og fra
+modellen, med antall tokens.
 
 ## Dette kan Middagskos
 
@@ -59,10 +62,11 @@ beslutningsmodellen?**, viser JSON-en som sendes til og fra modellen, med antall
     vurderer hver rett som er igjen etter de harde filtrene, og koden velger fem med variasjonsreglene.
     Modellen kan bare svare på retter vi har sendt inn, så den kan ikke finne på retter – og alle valg
     sjekkes mot ukemenyen og filtrene til slutt. Se [docs/KI.md](docs/KI.md).
-- **Innsyn for utviklere:** en liten lenke øverst på nettsiden åpner en logg over JSON-en som sendes til
+- **Innsyn for utviklere:** en lenke i bunnteksten åpner en logg over JSON-en som sendes til
   og fra beslutningsmodellen, med antall tokens (input og output) per kall og til sammen. Nøkler og
   adresser vises ikke. Azure Functions kan ikke strømme, så kallene vises når serveren har svart.
-- **Lyst og fargerikt design** uten hero-seksjon, i lyst og mørkt tema.
+- **Filterstyrt arbeidsflate** i lyst og mørkt tema: vanlige avkrysninger, en synlig hovedhandling
+  og middager som en oversiktlig liste. Ingen leverandørrangering eller kundevurderingspoeng i nettsidens profil.
 - **Min leverandør eller «det spiller ingen rolle» i kommandolinjen:** velg én leverandør, eller `alle` for å få de
   beste fem *per leverandør* pluss en samlet anbefaling om hvilken kasse som passer best den uka.
 - **Tre leverandører:** Godtlevert (~150 retter/uke), HelloFresh (~30–60) og Oda (4 middagstips).
@@ -186,9 +190,9 @@ Kjerne- og API-testene bruker lagrede svar og går ikke mot leverandørene:
 `python3 -m pytest -q tests api/tests --ignore=tests/browser`.
 API-testene alene: `python3 -m pytest -q api/tests`.
 
-Nettlesertestene kjører mot lokale menyer og en testmodell, og dekker første skjermbilde uten hero,
-KI-valg med ett klikk og lagret filter (lagring, gjenlasting og sletting), avkrysningen for
-pristillegg, Velg selv, utviklerpanelet, feiltilstander og kvote, kontrast i lyst og mørkt tema og mobilvisning:
+Nettlesertestene kjører mot lokale menyer og en testmodell. De dekker filtre som standard,
+sekundære valg bak utvidbare felt, synlig hovedhandling, utdaterte og tomme resultater,
+nullstilling, KI-valg og lagrede filtre, leverandører, feil, kvote, tastatur, kontrast og mobilvisning:
 
 ```bash
 python3 -m pip install -r requirements-browser.txt

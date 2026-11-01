@@ -3,18 +3,8 @@
 (() => {
   const API = (window.MIDDAGSKOS_API || "/api").replace(/\/$/, "");
   const PROFIL_NOKKEL = "middagskos-profil-v1";
-  const SVG_NS = "http://www.w3.org/2000/svg";
   const MAKS_JSON_TEGN = 200000;
   const VALGGRUPPER = ["unnga_protein", "favoritter", "unnga_tilbehor"];
-  const VALGIKON = {
-    unnga_protein: { svin: "🐖", storfe: "🐄", kylling: "🐔", lam: "🐑", vilt: "🦌", fisk: "🐟", vegetar: "🥦" },
-    favoritter: { pasta: "🍝", burger: "🍔", taco: "🌮", gryte: "🍲", suppe: "🥣", wok: "🥡", pizza: "🍕" },
-    unnga_tilbehor: { couscous: "🌾", bulgur: "🌾", ris: "🍚", potet: "🥔", pasta: "🍝", quinoa: "🌱", "brød": "🍞" },
-  };
-  const KATEGORIIKON = {
-    "Hverdagsfavoritter": "🍝", "Fisk og grønt": "🥗", "Smak og tilbehør": "🥔",
-    "Tillegg og budsjett": "🏷️", "Kostholdsvalg": "🥦", "Små og store uker": "📅",
-  };
   const IDEER = ["Ingen svin", "Grønn middagsuke", "Mer fisk i hverdagen", "Litt av det alle liker"];
   const TOMT_FILTER = "Fant ingen faste valg å lagre i teksten – KI valgte likevel ut fra ordene dine.";
   const $ = (id) => document.getElementById(id);
@@ -37,21 +27,6 @@
     if (tekst !== undefined) e.textContent = tekst;
     if (klasse) e.className = klasse;
     return e;
-  }
-
-  function ikon(tegn, klasse) {
-    const e = element("span", tegn, klasse);
-    e.setAttribute("aria-hidden", "true");
-    return e;
-  }
-
-  function gnist() {
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("class", "gnist"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
-    const bruk = document.createElementNS(SVG_NS, "use");
-    bruk.setAttribute("href", "#ikon-gnist");
-    svg.append(bruk);
-    return svg;
   }
 
   function melding(tekst, feil = false) {
@@ -151,6 +126,7 @@
     }
     for (const k of VALGGRUPPER)
       for (const e of $(k).querySelectorAll("input")) e.checked = p[k].includes(e.value);
+    oppdaterMatvalg();
   }
 
   function lesLagret() {
@@ -174,31 +150,51 @@
     return true;
   }
 
-  function lagChip(klasse, tekst, symbol) {
-    const li = element("li", undefined, `chip ${klasse}`);
-    if (symbol) li.append(ikon(symbol, "chip-ikon"), " ");
-    li.append(tekst);
-    return li;
+  function lagChip(klasse, tekst) {
+    return element("li", tekst, `chip ${klasse}`);
   }
 
   function lagChips(p, sk) {
     const valg = sk.valg, chips = [];
     const antall = (n, ent, fl) => `${n} ${n === 1 ? ent : fl}`;
     const navn = (gruppe, v) => (valg[gruppe][v] || v).toLowerCase();
-    chips.push(lagChip("chip-info", `${antall(p.porsjoner, "person", "personer")} · ${antall(p.antall_retter, "middag", "middager")}`, "👥"));
-    chips.push(lagChip("chip-pris", p.unnga_tillegg ? "Unngår pristillegg" : "Pristillegg er greit", "🏷️"));
-    if (p.kosthold !== "alle") chips.push(lagChip("chip-info", valg.kosthold[p.kosthold] || p.kosthold, "🥗"));
-    for (const v of p.unnga_protein) chips.push(lagChip("chip-unnga", `Ingen ${navn("unnga_protein", v)}`, "🚫"));
-    for (const v of p.unnga_tilbehor) chips.push(lagChip("chip-unnga", `Uten ${navn("unnga_tilbehor", v)}`, "🚫"));
-    for (const v of p.favoritter) chips.push(lagChip("chip-liker", `Liker ${navn("favoritter", v)}`, VALGIKON.favoritter[v] || "💛"));
-    if (p.fisk_min) chips.push(lagChip("chip-info", `Minst ${antall(p.fisk_min, "fiskemiddag", "fiskemiddager")}`, "🐟"));
-    if (p.pasta_maks === 0) chips.push(lagChip("chip-unnga", "Ingen pastamiddager", "🚫"));
-    else if (p.pasta_maks != null) chips.push(lagChip("chip-info", `Maks ${antall(p.pasta_maks, "pastamiddag", "pastamiddager")}`, "🍝"));
-    if (p.maks_kcal != null) chips.push(lagChip("chip-info", `Maks ${tall(p.maks_kcal)} kcal`, "🔥"));
-    if (p.min_protein != null) chips.push(lagChip("chip-info", `Minst ${tall(p.min_protein)} g protein`, "💪"));
-    if (p.glutenfri) chips.push(lagChip("chip-info", "Uten oppgitt gluten", "🌾"));
-    if (p.laktosefri) chips.push(lagChip("chip-info", "Uten oppgitt melk/laktose", "🥛"));
+    chips.push(lagChip("chip-info", `${antall(p.porsjoner, "person", "personer")} · ${antall(p.antall_retter, "middag", "middager")}`));
+    chips.push(lagChip("chip-pris", p.unnga_tillegg ? "Unngår pristillegg" : "Pristillegg er greit"));
+    if (p.kosthold !== "alle") chips.push(lagChip("chip-info", valg.kosthold[p.kosthold] || p.kosthold));
+    for (const v of p.unnga_protein) chips.push(lagChip("chip-unnga", `Ingen ${navn("unnga_protein", v)}`));
+    for (const v of p.unnga_tilbehor) chips.push(lagChip("chip-unnga", `Uten ${navn("unnga_tilbehor", v)}`));
+    for (const v of p.favoritter) chips.push(lagChip("chip-liker", `Liker ${navn("favoritter", v)}`));
+    if (p.fisk_min) chips.push(lagChip("chip-info", `Minst ${antall(p.fisk_min, "fiskemiddag", "fiskemiddager")}`));
+    if (p.pasta_maks === 0) chips.push(lagChip("chip-unnga", "Ingen pastamiddager"));
+    else if (p.pasta_maks != null) chips.push(lagChip("chip-info", `Maks ${antall(p.pasta_maks, "pastamiddag", "pastamiddager")}`));
+    if (p.maks_kcal != null) chips.push(lagChip("chip-info", `Maks ${tall(p.maks_kcal)} kcal`));
+    if (p.min_protein != null) chips.push(lagChip("chip-info", `Minst ${tall(p.min_protein)} g protein`));
+    if (p.glutenfri) chips.push(lagChip("chip-info", "Uten oppgitt gluten"));
+    if (p.laktosefri) chips.push(lagChip("chip-info", "Uten oppgitt melk/laktose"));
     return chips;
+  }
+
+  function oppdaterMatvalg() {
+    for (const [gruppe, id] of [["favoritter", "antall-favoritter"], ["unnga_tilbehor", "antall-tilbehor"]]) {
+      const n = $(gruppe).querySelectorAll("input:checked").length;
+      $(id).textContent = n ? `(${n} valgt)` : "";
+    }
+    const n = ["fisk_min", "pasta_maks", "maks_kcal", "min_protein", "glutenfri", "laktosefri"]
+      .filter((id) => $(id).type === "checkbox" ? $(id).checked : $(id).value !== "" && (id !== "fisk_min" || Number($(id).value) > 0)).length;
+    $("antall-utvidet").textContent = n ? `(${n} valgt)` : "";
+    if (!skjema) return;
+    try {
+      $("aktive-valg").replaceChildren(...lagChips(lesProfil(), skjema));
+      $("filterstatus").textContent = "Bruk «Finn middager» når valgene passer dere.";
+    } catch (feil) {
+      $("aktive-valg").replaceChildren();
+      $("filterstatus").textContent = feil.message;
+    }
+  }
+
+  function ugyldigResultat() {
+    $("resultat").hidden = true;
+    $("tomtilstand").hidden = false;
   }
 
   function oppdaterErstatter() {
@@ -219,9 +215,7 @@
       $(k).replaceChildren(...Object.entries(skjema.valg[k]).map(([id, navn]) => {
         const label = element("label");
         const input = element("input"); input.type = "checkbox"; input.value = id; input.id = `${k}-${id}`;
-        const tekst = element("span");
-        if (VALGIKON[k][id]) tekst.append(ikon(VALGIKON[k][id], "valg-ikon"), " ");
-        tekst.append(navn);
+        const tekst = element("span", navn);
         label.append(input, tekst); return label;
       }));
     }
@@ -232,6 +226,10 @@
     $("arbeidsfelt").disabled = opptatt || !skjema;
     for (const id of ["knapp-regler", "knapp-ki", "lagre", "bruk-lagret"]) $(id).disabled = opptatt || !menyKlar;
     $("slett").disabled = opptatt;
+    $("nullstill").disabled = opptatt || !skjema;
+    $("middagsliste").setAttribute("aria-busy", String(opptatt));
+    $("knapp-regler").firstChild.textContent = opptatt ? "Finner middager … " : "Finn middager ";
+    $("knapp-ki").textContent = opptatt ? "Velger middager …" : "Velg middager med KI";
   }
 
   async function lastKvote() {
@@ -246,7 +244,10 @@
   }
 
   function endret() {
-    $("resultat").hidden = true;
+    ugyldigResultat();
+    oppdaterMatvalg();
+    $("tom-tittel").textContent = "Klar for et nytt utvalg.";
+    if ($("aktive-valg").children.length) $("filterstatus").textContent = "Matvalgene er endret. Trykk «Finn middager» for nye forslag.";
     $("lagringsstatus").textContent = "Valgene er endret. Lagre hvis du vil bruke dem neste gang.";
   }
 
@@ -257,6 +258,7 @@
     if (!tilgjengeligePorsjoner.includes(naverende)) {
       const antall = tilgjengeligePorsjoner.includes(4) ? 4 : tilgjengeligePorsjoner[0];
       $("porsjoner").value = String(antall);
+      oppdaterMatvalg();
       const tekst = `Denne menyen finnes for ${tilgjengeligePorsjoner.join(", ")} personer. Vi har satt ${antall}; se over valget før du fortsetter.`;
       melding(tekst);
       return tekst;
@@ -265,7 +267,7 @@
 
   async function lastMeny(byttUker = false) {
     const sekvens = ++menySekvens;
-    menyKlar = false; settTilgjengelighet(); $("resultat").hidden = true;
+    menyKlar = false; settTilgjengelighet(); ugyldigResultat();
     $("menystatus").textContent = "Henter publisert meny …";
     $("kvote").textContent = "";
     ++kvoteSekvens;
@@ -273,13 +275,13 @@
     const info = indeks.leverandorer[lev];
     if (byttUker) {
       $("uke").replaceChildren(...Object.keys(info.uker || {}).sort().map((uke) => {
-        const o = element("option", ukeTekst(uke) + (uke === info.standard ? (lev === "oda" ? " · siste tips" : " · anbefalt uke") : ""));
+        const o = element("option", ukeTekst(uke));
         o.value = uke; o.selected = uke === info.standard; return o;
       }));
     }
     $("leverandorinfo").textContent = lev === "oda"
       ? "Oda viser fire middagstips for inneværende uke. Dette er ikke en matkasse eller en framtidig salgsuke."
-      : "Forslagene bestiller du selv hos leverandøren. Kontroller alltid pris, frist og tilgjengelighet der.";
+      : "";
     try {
       if (!$("uke").value) throw new Error("Ingen meny er publisert for denne leverandøren ennå.");
       const data = await hent(`/meny/${encodeURIComponent(lev)}/${encodeURIComponent($("uke").value)}`);
@@ -310,6 +312,11 @@
       if (aktiv && fokuser) $(id).focus();
     }
     $("panel-ki").hidden = !ki; $("panel-regler").hidden = ki;
+    $("handling-ki").hidden = !ki; $("handling-regler").hidden = ki;
+    $("aktive-valg").hidden = ki;
+    $("filterstatus").textContent = ki
+      ? "I KI-modus styrer teksten matvalgene. Kontroller tolkningen når forslagene kommer."
+      : "Bruk «Finn middager» når valgene passer dere.";
     if (ki) lastKvote();
   }
 
@@ -333,24 +340,48 @@
     return blokk;
   }
 
-  function visResultat(res, filterTekst) {
+  function visResultat(res, filterTekst, profil) {
     const ki = res.modus === "ki";
     const r = $("resultat"); r.replaceChildren(); r.hidden = false;
+    $("tomtilstand").hidden = true;
     const lev = indeks.leverandorer[res.leverandor]?.navn || res.leverandor;
     const hode = element("div", undefined, "resultathode");
     const tekst = element("div");
     const overlinje = element("p", undefined, "overlinje");
     if (ki) {
       const merke = element("span", undefined, "ki-merke");
-      merke.append(gnist(), `Valgt med KI-hjelp · ${lev}`);
+      merke.textContent = `Valgt med KI-hjelp · ${lev}`;
       overlinje.append(merke);
     } else overlinje.textContent = `Valgt etter filteret ditt · ${lev}`;
     const antall = res.valgt.length;
     const tittel = element("h2", `${antall} ${antall === 1 ? "middag" : "middager"} som passer`); tittel.id = "resultat-tittel"; tittel.tabIndex = -1;
-    tekst.append(overlinje, tittel, element("p", `${ukeTekst(res.uke)} · ${res.porsjoner} ${res.porsjoner === 1 ? "person" : "personer"}. Forslag, ikke en bestilling.`, "liten"));
+    tekst.append(tittel, overlinje, element("p", `${ukeTekst(res.uke)} · ${res.porsjoner} ${res.porsjoner === 1 ? "person" : "personer"}. Forslag, ikke en bestilling.`, "liten"));
     const skriv = element("button", "Skriv ut forslagene", "knapp sekundaer"); skriv.type = "button";
     skriv.addEventListener("click", () => window.print());
-    hode.append(tekst, skriv); r.append(hode);
+    const endre = element("button", "Endre matvalg", "knapp diskret"); endre.type = "button";
+    endre.addEventListener("click", () => {
+      document.querySelector(".filterhode").scrollIntoView({ block: "start", behavior: rulling() });
+      $(ki ? "fane-ki" : "fane-regler").focus({ preventScroll: true });
+    });
+    const handlinger = element("div", undefined, "knapper"); handlinger.append(endre, skriv);
+    const alternativer = Array.isArray(res.ikke_valgt) ? res.ikke_valgt : [];
+    if (alternativer.length) {
+      const andre = element("button", `Se andre retter (${alternativer.length})`, "knapp sekundaer");
+      andre.type = "button";
+      andre.addEventListener("click", () => {
+        $("alternativer").open = true;
+        $("alternativer").scrollIntoView({ block: "start", behavior: rulling() });
+        $("alternativer").querySelector("summary").focus({ preventScroll: true });
+      });
+      handlinger.prepend(andre);
+    }
+    hode.append(tekst, handlinger); r.append(hode);
+    if (!ki && profil) {
+      const detaljer = element("details", undefined, "resultatfiltre");
+      detaljer.append(element("summary", "Se filtrene som ble brukt"));
+      const ul = element("ul", undefined, "chips"); ul.append(...lagChips(profil, skjema));
+      detaljer.append(ul); r.append(detaljer);
+    }
     if (ki && res.filter && typeof res.filter === "object") r.append(filterBlokk(res.filter, filterTekst));
     const vist = new Set(ki && res.filter ? res.filter.advarsler || [] : []);
     for (const a of res.advarsler || []) if (!vist.has(a)) r.append(element("p", a, "advarsel"));
@@ -366,7 +397,7 @@
       }
       const innhold = element("div", undefined, "rettinnhold");
       const tillegg = v.tillegg_kr == null ? "Tillegg ukjent" : v.tillegg_kr ? `+${v.tillegg_kr} kr per rett` : "Ingen pristillegg";
-      innhold.append(element("p", `MIDDAG ${nr + 1} · ${tillegg}`, "rettmeta"));
+      innhold.append(element("p", `Middag ${nr + 1} · ${tillegg}`, "rettmeta"));
       const h3 = element("h3"); const url = tryggUrl(v.lenke);
       if (url) {
         const a = element("a", v.navn); a.href = url; a.target = "_blank"; a.rel = v.annonselenke ? "sponsored noopener" : "noopener";
@@ -375,7 +406,8 @@
       innhold.append(h3);
       if (v.annonselenke) innhold.append(element("span", "Annonselenke", "merke"));
       const hvorfor = element("ul", undefined, "hvorfor");
-      for (const grunn of (v.hvorfor_valgt || []).slice(0, 4)) hvorfor.append(element("li", grunn));
+      for (const grunn of (v.hvorfor_valgt || []).slice(0, 4))
+        hvorfor.append(element("li", grunn.replace(/\s+\([+-]\d+(?:[.,]\d+)?\)$/, "")));
       if (!hvorfor.children.length) hvorfor.append(element("li", "Passer valgene dine og gir variasjon i uka."));
       innhold.append(hvorfor);
       if (url) {
@@ -385,6 +417,33 @@
       li.append(innhold); liste.append(li);
     }
     r.append(liste);
+    if (alternativer.length) {
+      const detaljer = element("details", undefined, "alternativer"); detaljer.id = "alternativer";
+      detaljer.append(element("summary", `${alternativer.length} andre retter som passer matfiltrene`));
+      detaljer.append(element("p", "Disse er godkjent av matfiltrene, men er ikke med i forslaget. Fiskemål og pastagrense gjelder hele middagslisten, så kontroller dem hvis du velger andre retter.", "liten"));
+      const ul = element("ul", undefined, "alternativliste");
+      for (const v of alternativer) {
+        const li = element("li");
+        const url = tryggUrl(v.lenke);
+        if (url) {
+          const a = element("a", v.navn); a.href = url; a.target = "_blank";
+          a.rel = v.annonselenke ? "sponsored noopener" : "noopener"; li.append(a);
+        } else li.append(element("span", v.navn));
+        if (v.annonselenke) li.append(element("span", "Annonselenke", "merke"));
+        const tillegg = v.tillegg_kr == null ? "Tillegg ukjent" : v.tillegg_kr ? `+${v.tillegg_kr} kr per rett` : "Ingen pristillegg";
+        li.append(element("p", tillegg, "liten"));
+        if (v.hvorfor_ikke_valgt) li.append(element("p", `Ikke med i forslaget: ${v.hvorfor_ikke_valgt}`, "liten"));
+        ul.append(li);
+      }
+      detaljer.append(ul); r.append(detaljer);
+    }
+    if (res.valgt.some((v) => (v.hvorfor_valgt || []).some((g) => /\([+-]\d/.test(g)))) {
+      const detaljer = element("details", undefined, "poengdetaljer");
+      detaljer.append(element("summary", "Poeng og prioritering"));
+      const ul = element("ul");
+      for (const v of res.valgt) ul.append(element("li", `${v.navn}: ${(v.hvorfor_valgt || []).join("; ")}`));
+      detaljer.append(ul); r.append(detaljer);
+    }
     if ((res.forkastet || []).length) {
       const detaljer = element("details", undefined, "resultatdetaljer");
       detaljer.append(element("summary", `Hvorfor ble ${res.forkastet.length} andre retter valgt bort?`));
@@ -423,7 +482,7 @@
     $("arbeidsstatus").textContent = "Finner middager som passer dere …"; $("arbeidsstatus").hidden = false;
     let feilet = false;
     try {
-      visResultat(await hent("/velg", { method: "POST", body: JSON.stringify(kropp) }));
+      visResultat(await hent("/velg", { method: "POST", body: JSON.stringify(kropp) }), undefined, kropp.profil);
       rullTilResultat();
     } catch (feil) {
       feilet = true;
@@ -576,7 +635,7 @@
       const rader = spor.flatMap(modellRader);
       if (!spor.length) rader.push(() => loggRad("klient", { tekst: "Svaret inneholder ingen modellogg. Er API-et oppdatert?" }));
       rader.push(() => loggRad("total", {
-        tekst: `Totalt for dette valget · ${spor.length} modellkall · ${tall(inn + ut)} tokens. Forslagene ligger under panelet.`,
+        tekst: `Totalt for dette valget · ${spor.length} modellkall · ${tall(inn + ut)} tokens. Forslagene ligger i middagslisten.`,
         tokens: `inn ${tall(inn)} · ut ${tall(ut)}`,
       }));
       loggSekvens(rader, gen);
@@ -647,9 +706,8 @@
     }
     for (const [kategori, navn, tekst] of alle) {
       const kort = element("article", undefined, "eksempelkort"); kort.dataset.kategori = kategori;
-      const etikett = element("span", undefined, "etikett");
-      etikett.append(ikon(KATEGORIIKON[kategori] || "🍽️", "kategori-ikon"), " ", kategori);
-      kort.append(etikett, element("h3", navn), element("p", tekst));
+      const etikett = element("span", kategori, "etikett");
+      kort.append(element("h3", navn), element("p", tekst));
       const knapp = element("button", "Bruk denne teksten ↗", "knapp sekundaer"); knapp.type = "button";
       knapp.setAttribute("aria-label", `Bruk eksempel: ${navn}`);
       knapp.addEventListener("click", () => {
@@ -659,7 +717,7 @@
         $("onsker").scrollIntoView({ block: "center", behavior: rulling() });
         $("onsker").focus({ preventScroll: true });
       });
-      kort.append(knapp); $("eksempler").append(kort);
+      kort.append(knapp, etikett); $("eksempler").append(kort);
     }
   }
 
@@ -683,18 +741,18 @@
   $("fane-regler").addEventListener("click", () => byttFane(false));
   for (const id of ["fane-ki", "fane-regler"]) $(id).addEventListener("keydown", (e) => {
     if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
-      e.preventDefault(); byttFane(e.key === "Home" || (e.key !== "End" && id === "fane-regler"), true);
+      e.preventDefault(); byttFane(e.key === "End" || (e.key !== "Home" && id === "fane-regler"), true);
     }
   });
   $("knapp-ki").addEventListener("click", kjorKi);
   $("knapp-regler").addEventListener("click", () => kjorRegler($("knapp-regler")));
-  $("onsker").addEventListener("input", oppdaterTegn);
+  $("onsker").addEventListener("input", () => { oppdaterTegn(); ugyldigResultat(); });
   $("lagre-filter").addEventListener("change", oppdaterErstatter);
-  $("arbeidsfelt").addEventListener("change", (e) => {
+  $("arbeidsfelt").addEventListener("input", (e) => {
     if (e.target.matches("[data-profil], .valgbrikker input")) endret();
   });
   $("leverandor").addEventListener("change", () => { endret(); lastMeny(true); });
-  $("uke").addEventListener("change", () => lastMeny());
+  $("uke").addEventListener("change", () => { endret(); lastMeny(); });
   $("eksempel-filter").addEventListener("change", () => {
     for (const kort of $("eksempler").children) kort.hidden = $("eksempel-filter").value !== "alle" && kort.dataset.kategori !== $("eksempel-filter").value;
   });
@@ -702,6 +760,11 @@
     if (!lagretFilter || opptatt) return;
     byttFane(false);
     visProfil(lagretFilter.profil);
+    if ($("leverandor").value !== lagretFilter.leverandor && Object.hasOwn(indeks.leverandorer, lagretFilter.leverandor)) {
+      $("leverandor").value = lagretFilter.leverandor;
+      lastMeny(true).then(() => kjorRegler($("bruk-lagret"), true));
+      return;
+    }
     kjorRegler($("bruk-lagret"), Boolean(tilpassPorsjoner()));
   });
   $("lagre").addEventListener("click", () => {
@@ -720,7 +783,7 @@
     catch (_) { melding("Kunne ikke slette filteret. Sjekk nettleserens innstillinger for nettsteddata.", true); return; }
     lagretFilter = null; visProfil(skjema.standard); tilpassPorsjoner(); oppdaterLagret();
     $("lagringsstatus").textContent = "Filteret er slettet. Du bruker standardvalgene.";
-    $("resultat").hidden = true;
+    ugyldigResultat();
     melding("Det lagrede filteret er slettet fra denne nettleseren.");
     document.querySelector("[role=tab][aria-selected=true]").focus();
   });
@@ -728,13 +791,32 @@
   $("utvikler-lukk").addEventListener("click", () => settUtvikler(false));
   $("utvikler-kopier").addEventListener("click", kopierLogg);
   $("utvikler-tom").addEventListener("click", tomLogg);
+  $("nullstill").addEventListener("click", () => {
+    const porsjoner = Number($("porsjoner").value), antall_retter = Number($("antall_retter").value);
+    visProfil({ ...skjema.standard, porsjoner, antall_retter });
+    byttFane(false); endret(); melding("");
+    $("lagringsstatus").textContent = "Matvalgene er nullstilt. Et lagret filter er ikke endret.";
+  });
   $("utvikler").addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); settUtvikler(false); }
   });
-  window.addEventListener("hashchange", () => { if (location.hash === "#utvikler") settUtvikler(true); });
+  function apneAnker() {
+    if (location.hash === "#utvikler") settUtvikler(true);
+    for (const id of ["inspirasjon", "veiledning"]) {
+      if (location.hash === `#${id}`) {
+        $(id).open = true;
+        $(id).scrollIntoView({ block: "start", behavior: rulling() });
+      }
+    }
+  }
+  window.addEventListener("hashchange", apneAnker);
+  document.querySelectorAll('a[href="#inspirasjon"], a[href="#veiledning"]').forEach((a) => a.addEventListener("click", () => {
+    $(a.hash.slice(1)).open = true;
+  }));
 
   async function start() {
     eksempler(); ideer(); oppdaterTegn();
+    if (["#inspirasjon", "#veiledning"].includes(location.hash)) apneAnker();
     if (location.hash === "#utvikler") {
       settUtvikler(true, false);
       // Nettleseren tømmer fokus når den ruller til adressens mål etter innlasting, så overskriften får det etterpå.

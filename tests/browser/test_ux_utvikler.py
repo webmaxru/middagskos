@@ -153,7 +153,7 @@ def test_ett_klikk_viser_foresporsel_svar_modellkall_og_tokens(side, nettsted):
 
     # Summen, og tokenflisene med norsk tallformat.
     assert norm(rader.nth(6).locator(".logg-tekst").inner_text()) == (
-        "Totalt for dette valget · 2 modellkall · 4 503 tokens. Forslagene ligger under panelet.")
+        "Totalt for dette valget · 2 modellkall · 4 503 tokens. Forslagene ligger i middagslisten.")
     assert norm(rader.nth(6).locator(".logg-tokens").inner_text()) == "inn 4 230 · ut 273"
     assert tiler(side) == ["4 230", "273", "4 230", "273", "4 503"]
     # Forslagene vises fortsatt under panelet.

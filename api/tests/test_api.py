@@ -120,6 +120,17 @@ def test_noytral_profil_og_personlige_valg(cache):
     assert sum("pasta" in r["rettstyper"] for r in res["valgt"]) <= 1
     assert "GL-2" in {r["id"] for r in res["valgt"]}
 
+def test_nettsideprofil_ignorerer_leverandorens_rekkefolge_og_kundevurdering(lager):
+    a = _rett("a", "A kyllinggryte", "kylling", vurdering=1)
+    b = _rett("b", "B kyllinggryte", "kylling", vurdering=5)
+    for retter in ([a, b], [b, a]):
+        lager.skriv_json(menynavn("godtlevert", UKE),
+                         {"leverandor": "godtlevert", "uke": UKE, "retter": [r.til_dict() for r in retter]})
+        res = tjenester.velg_regler(Minnecache(lager), {
+            "leverandor": "godtlevert", "uke": UKE, "profil": {"antall_retter": 1}})
+        assert res["valgt"][0]["id"] == "GL-a"
+        assert not any("kundevurdering" in grunn for grunn in res["valgt"][0]["hvorfor_valgt"])
+
 
 @pytest.mark.parametrize("profil", [
     {"porsjoner": True}, {"porsjoner": 4.2}, {"antall_retter": 100000},

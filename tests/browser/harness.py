@@ -285,6 +285,9 @@ def chips(side, rot: str) -> list[str]:
 def til_regler(side):
     side.locator("#fane-regler").click()
     expect(side.locator("#panel-regler")).to_be_visible()
+    for id_ in ("favoritt-valg", "tilbehor-valg"):
+        if not side.locator(f"#{id_}").get_attribute("open") == "":
+            side.locator(f"#{id_} > summary").click()
 
 
 def finn_middager(side):
@@ -294,11 +297,13 @@ def finn_middager(side):
 
 def ki_klikk(side, tekst: str = TEKST):
     """Skriver teksten, trykker «Velg middager med KI» og venter på forslagene."""
+    side.locator("#fane-ki").click()
     side.locator("#onsker").fill(tekst)
     side.locator("#knapp-ki").click()
     expect(side.locator("#resultat")).to_be_visible()
 
 
 def apne_utvikler(side):
+    side.locator("#fane-ki").click()
     side.locator("#utvikler-lenke").click()
     expect(side.locator("#utvikler")).to_be_visible()

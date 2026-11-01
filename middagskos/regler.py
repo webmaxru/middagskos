@@ -416,7 +416,8 @@ def velg(retter: list[Rett], regler: Regelsett, *, leverandor: str = "", uke: st
         return v.poeng - regler.samme_protein_straff * like
 
     def sorteringsnokkel(v: Vurdering):
-        return (-effektiv(v), -(v.rett.vurdering or 0), v.rett.navn)
+        vurdering = (v.rett.vurdering or 0) if regler.vurdering_vekt else 0
+        return (-effektiv(v), -vurdering, v.rett.navn, v.rett.id)
 
     def ledige(kandidater):
         return [v for v in kandidater if v not in valgt and len(valgt) < regler.antall]

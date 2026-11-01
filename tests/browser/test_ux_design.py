@@ -24,10 +24,10 @@ KORTE_MOBILER = [(375, 667), (360, 640)]
 BREDDER = [320, 344, 390, 1280]
 TEMAER = ["light", "dark"]
 
-FORSIDE = ["nav a", ".logo", "h1", ".markor", ".ingress", ".felthjelp", ".avkrysning", ".fane-tittel", ".fane-under",
-           ".utvikler-lenke", ".skrivelabel", ".ki-info", ".ki-merknad", ".ideer-tittel", ".ideebrikke", ".tekstlenke",
-           ".tegn", "#knapp-ki", "#kvote", ".eksempelkort .etikett", ".eksempelkort h3", ".eksempelkort p",
-           ".veiledningssteg li", ".bunn"]
+FORSIDE = ["nav a", ".logo", "h1", ".ingress", ".felthjelp", ".avkrysning", ".fane",
+           ".utvikler-lenke", "#knapp-regler", ".panelintro", "#tom-tittel", "#aktive-valg .chip",
+           "#filterstatus", ".bunn"]
+KI_PANEL = [".skrivelabel", ".ki-info", ".ki-merknad", ".tegn", "#knapp-ki", "#kvote", ".ideebrikke"]
 LAGRET = [".lagret-hode h2", ".lagret-melding", ".chip-info", ".chip-unnga", ".chip-liker", ".chip-pris",
           "#bruk-lagret", "#slett"]
 UTVIKLER_TOMT = ["#utvikler h2", ".utvikler-ingress", ".utvikler-merknad", ".logg-tom", "#utvikler-tokens dt",
@@ -64,43 +64,45 @@ def ingen_overlapp(side, velger):
 
 
 @pytest.mark.parametrize(("bredde", "hoyde"), [*FORMATER, *KORTE_MOBILER])
-def test_ferskt_besok_har_hele_tekstfeltet_i_forste_skjerm(lag_side, bredde, hoyde):
+def test_ferskt_besok_viser_meny_og_egne_matvalg_forst(lag_side, bredde, hoyde):
     side = lag_side(bredde=bredde, hoyde=hoyde)
-    andel, boks = synlig_andel(side, "#onsker")
-    assert andel == 1, f"#onsker går fra {boks['y']:.0f} til {boks['y'] + boks['height']:.0f} px, skjermen er {hoyde} px"
-    assert ingen_overlapp(side, "#onsker")
+    for velger in ("#leverandor", "#uke", "#unnga_tillegg"):
+        andel, boks = synlig_andel(side, velger)
+        assert andel == 1, f"{velger}: {boks} utenfor {hoyde}px"
+        assert ingen_overlapp(side, velger)
+    expect(side.locator("#panel-regler")).to_be_visible()
+    expect(side.locator("#panel-ki")).to_be_hidden()
     bilde(side, f"forste-skjerm-ferskt-{bredde}")
 
 
-@pytest.mark.parametrize(("bredde", "hoyde"), [
-    (1280, 800),
-    pytest.param(390, 844, marks=pytest.mark.xfail(strict=False, reason="kravet sier «helst» også knappen; på mobil ligger "
-                                                  "innstillingene mellom tekstfeltet og knappen (se meldingen)")),
-])
-def test_ki_knappen_er_helst_ogsa_i_forste_skjerm(lag_side, bredde, hoyde):
+@pytest.mark.parametrize(("bredde", "hoyde"), FORMATER)
+def test_mobil_og_desktop_har_en_tydelig_filterhandling(lag_side, bredde, hoyde):
     side = lag_side(bredde=bredde, hoyde=hoyde)
-    andel, boks = synlig_andel(side, "#knapp-ki")
-    assert andel == 1, f"#knapp-ki går ned til {boks['y'] + boks['height']:.0f} px, skjermen er {hoyde} px"
-    assert ingen_overlapp(side, "#knapp-ki")
+    expect(side.locator(".primaer:visible")).to_have_count(1)
+    andel, boks = synlig_andel(side, "#knapp-regler")
+    assert andel == 1, boks
+    assert ingen_overlapp(side, "#knapp-regler")
+    assert side.locator("#knapp-regler").bounding_box()["height"] >= 44
 
 
 @pytest.mark.parametrize(("bredde", "hoyde"), FORMATER)
-def test_med_lagret_filter_er_minst_80_prosent_av_tekstfeltet_i_forste_skjerm(lag_side, bredde, hoyde):
+def test_lagret_filter_har_snartilgang_i_forste_skjerm(lag_side, bredde, hoyde):
     side = lag_side(bredde=bredde, hoyde=hoyde, lagret=TYPISK_FILTER)
     expect(side.locator("#lagret-filter")).to_be_visible()
     expect(side.locator("#lagret-chips .chip")).not_to_have_count(0)
-    andel, boks = synlig_andel(side, "#onsker")
-    assert andel >= 0.8, (f"bare {andel:.0%} av #onsker er synlig (y {boks['y']:.0f}–{boks['y'] + boks['height']:.0f} "
-                          f"av {hoyde} px); det lagrede kortet er {side.locator('#lagret-filter').bounding_box()['height']:.0f} px høyt")
+    andel, _ = synlig_andel(side, "#bruk-lagret")
+    assert andel == 1
+    assert ingen_overlapp(side, "#bruk-lagret")
     bilde(side, f"forste-skjerm-lagret-{bredde}")
 
 
 @pytest.mark.parametrize(("bredde", "hoyde"), FORMATER)
-def test_selv_et_stort_lagret_filter_lar_tekstfeltet_starte_i_forste_skjerm(lag_side, bredde, hoyde):
+def test_stort_lagret_filter_holder_detaljene_lukket(lag_side, bredde, hoyde):
     side = lag_side(bredde=bredde, hoyde=hoyde, lagret=RIKT_FILTER)
     expect(side.locator("#lagret-chips .chip")).to_have_count(14)
-    _, boks = synlig_andel(side, "#onsker")
-    assert boks["y"] < hoyde, f"tekstfeltet starter først på {boks['y']:.0f} px, skjermen er {hoyde} px"
+    expect(side.locator("#lagret-chips")).to_be_hidden()
+    andel, _ = synlig_andel(side, "#bruk-lagret")
+    assert andel == 1
     bilde(side, f"forste-skjerm-stort-filter-{bredde}")
 
 
@@ -191,10 +193,12 @@ def lag_tema_side(lag_side, tema, **valg):
 @pytest.mark.parametrize("tema", TEMAER)
 def test_kontrast_forside_og_tomt_utviklerpanel(lag_side, tema):
     side = lag_tema_side(lag_side, tema)
-    expect(side.locator("#kvote")).to_contain_text("gratis")
     samling = []
     kontroller(side, "forside", tema, FORSIDE, samling)
     apne_utvikler(side)
+    expect(side.locator("#kvote")).to_contain_text("gratis")
+    side.locator(".tekstideer > summary").click()
+    kontroller(side, "KI-panel", tema, KI_PANEL, samling)
     kontroller(side, "tomt utviklerpanel", tema, UTVIKLER_TOMT, samling)
     bilde(side, f"utviklerpanel-tomt-{tema}")
     assert not samling, "\n".join(samling)
@@ -204,6 +208,7 @@ def test_kontrast_forside_og_tomt_utviklerpanel(lag_side, tema):
 def test_kontrast_lagret_filter_og_velg_selv(lag_side, tema):
     side = lag_tema_side(lag_side, tema, lagret=RIKT_FILTER)
     expect(side.locator("#lagret-chips .chip")).to_have_count(14)
+    side.locator(".lagret-detaljer > summary").click()
     samling = []
     kontroller(side, "forside med lagret filter", tema, [*FORSIDE, *LAGRET], samling)
     bilde(side, f"forside-lagret-{tema}")
@@ -227,6 +232,7 @@ def test_kontrast_ki_resultat_og_utviklerlogg(lag_side, tema):
     side = lag_tema_side(lag_side, tema)
     apne_utvikler(side)
     ki_klikk(side)
+    side.locator(".lagret-detaljer > summary").click()
     expect(side.locator("#utvikler-logg .logg-total")).to_have_count(1)
     for sammendrag in side.locator("#utvikler-logg .logg-json > summary").all():
         sammendrag.click()
@@ -264,10 +270,10 @@ def test_kontrast_advarsler_og_feilmeldinger(lag_side, nettsted, tema):
     assert not samling, "\n".join(samling)
 
 
-def test_scouttheme_i_adressen_velger_temaet_uansett_nettleserinnstilling(lag_side):
-    side = lag_side(farge="light", sok="?scoutTheme=dark")
-    assert side.evaluate("() => document.documentElement.dataset.theme") == "dark"
-    expect(side.locator("#kvote")).to_contain_text("gratis")
+@pytest.mark.parametrize("tema, system", [("dark", "light"), ("light", "dark")])
+def test_scouttheme_i_adressen_velger_temaet_uansett_nettleserinnstilling(lag_side, tema, system):
+    side = lag_side(farge=system, sok=f"?scoutTheme={tema}")
+    assert side.evaluate("() => document.documentElement.dataset.theme") == tema
     samling = []
-    kontroller(side, "forside med ?scoutTheme=dark", "dark", FORSIDE[:12], samling)
+    kontroller(side, f"forside med ?scoutTheme={tema}", tema, FORSIDE, samling)
     assert not samling, "\n".join(samling)

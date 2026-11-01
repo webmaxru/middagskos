@@ -108,5 +108,8 @@ grunn = "lite protein"
 2. Retter som bare er lov som reserve settes til side; `[[forkast_hvis]]` vurderes.
 3. Poeng beregnes (`[[poeng]]` + kundevurdering; i KI-modus: KI-sannsynlighet × 10).
 4. Kravene fylles først (med reserver), deretter resten etter poeng innenfor kvotene, med et lite trekk for
-   gjentatt protein. Likt poeng avgjøres av kundevurdering og så navn, så resultatet er alltid det samme.
+   gjentatt protein. Likt poeng avgjøres av kundevurdering (når vekten er på), så navn og rett-ID.
+   `vurdering_vekt = 0` slår av kundevurderinger både som poeng og ved lik poengsum.
+   Nettsidens husholdningsprofil setter alltid denne vekten til 0: egne valg, ikke leverandørens
+   kundevurderinger eller menyrekkefølge, styrer utvalget. Kommandolinjens standardvekt er uendret.
 5. Utdata forklarer hvorfor hver rett ble valgt, forkastet eller ikke valgt.

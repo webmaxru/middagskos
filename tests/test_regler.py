@@ -87,6 +87,25 @@ class TestRegelmotor(unittest.TestCase):
         b = [v.rett.id for v in velg(list(reversed(m.retter)), self.regler).valgt]
         self.assertEqual(a, b)
 
+    def test_avslatt_kundevurdering_brukes_heller_ikke_ved_lik_poengsum(self):
+        a = rett("a", "A kyllinggryte", vurdering=1)
+        b = rett("b", "B kyllinggryte", vurdering=5)
+        regler = Regelsett.fra_dict({"husholdning": {"antall_retter": 1},
+                                     "innstillinger": {"vurdering_vekt": 0}})
+        for retter in ([a, b], [b, a]):
+            res = velg(retter, regler)
+            self.assertEqual(res.valgt[0].rett.id, "a")
+            self.assertFalse(any("kundevurdering" in g for g in res.valgt[0].grunner))
+        regler.vurdering_vekt = 0.5
+        self.assertEqual(velg([a, b], regler).valgt[0].rett.id, "b")
+
+    def test_like_navn_sorteres_stabilt_uten_leverandorrekkefolge(self):
+        a, b = rett("a", "Kyllinggryte"), rett("b", "Kyllinggryte")
+        regler = Regelsett.fra_dict({"husholdning": {"antall_retter": 1},
+                                     "innstillinger": {"vurdering_vekt": 0}})
+        self.assertEqual(velg([a, b], regler).valgt[0].rett.id, "a")
+        self.assertEqual(velg([b, a], regler).valgt[0].rett.id, "a")
+
     def test_uke45_godtlevert_eksempel(self):
         res = velg(meny("godtlevert").retter, self.regler, leverandor="godtlevert", uke="2026-W45")
         navn = [v.rett.navn for v in res.valgt]
