@@ -28,8 +28,8 @@ middagskos oppdater --historikk --maks-detaljkall -1    # HelloFresh: hent detal
 middagskos dekning                                      # uker, retter og næringsdekning per leverandør
 ```
 
-- Hvor langt tilbake: `tidligste_uke` per adapter – Godtlevert 2024-W01, HelloFresh 2024-W40,
-  Kokkeløren 2025-W50. Oda har bare inneværende uke.
+- Hvor langt tilbake: `tidligste_uke` per adapter – Godtlevert 2024-W01, HelloFresh 2024-W40.
+  Oda har bare inneværende uke.
 - Uker som allerede ligger i databasen hoppes over **uten nettkall**, så importen kan avbrytes og
   fortsettes. Tomme historiske uker huskes (`uke.status = 'tom'`). `--tving` henter på nytt.
 - Høflighet: minst 2 sekunder mellom kall til samme vert, svar bufres på disk (meny per uke,
@@ -37,7 +37,7 @@ middagskos dekning                                      # uker, retter og nærin
 - HelloFresh-menysvaret har næring, men tomme ingredienslister. Ingredienser, mengder og allergener
   krever ett kall per oppskrift (`/gw/recipes/recipes/<id>`). Standard tak: 60 nye detaljkall per
   kjøring (`--maks-detaljkall`), slik at den ukentlige jobben holder seg kort; resten tas neste gang.
-- Næring som mangler hos leverandøren (Kokkeløren, Oda) beregnes fra ingrediensmengdene via
+- Næring som mangler hos leverandøren (Oda) beregnes fra ingrediensmengdene via
   Matvaretabellen og merkes «beregnet» (`--uten-beregning` slår det av). Leverandørens tall
   overskrives aldri.
 
@@ -45,7 +45,7 @@ middagskos dekning                                      # uker, retter og nærin
 
 | Tabell | Innhold |
 |---|---|
-| `leverandor` | id (godtlevert, hellofresh, kokkeloren, oda) og visningsnavn |
+| `leverandor` | id (godtlevert, hellofresh, oda) og visningsnavn |
 | `uke` | leverandør + ISO-uke, antall retter, når den ble hentet, `status` (ok/tom) |
 | `rett` | én rad per rett: navn, protein, tilbehør, rettstyper, lenke, bilde, vurdering, `allergener_kjent` |
 | `meny` | hvilke retter som var på menyen hvilken uke, med tillegg per porsjonsstørrelse |
@@ -55,8 +55,19 @@ middagskos dekning                                      # uker, retter og nærin
 | `allergen` | allergener per rett (bare det leverandøren oppgir, ikke «kan inneholde spor av») |
 
 Rett-ID-ene er leverandørens egne oppskrifts-ID-er med prefiks (`GL-133865`, `HF-6a95a1ea…`,
-`KL-…`, `ODA-4696`) og er stabile på tvers av kjøringer. Eldre databasefiler får nye kolonner
+`ODA-4696`) og er stabile på tvers av kjøringer. Eldre databasefiler får nye kolonner
 automatisk.
+
+## Fjernede leverandører
+
+Kokkeløren er fjernet: fast meny, kunden velger ikke selv (se [LEVERANDORER.md](LEVERANDORER.md)).
+Oppdateringsjobben i API-et tar leverandører som ikke lenger finnes i `LEVERANDORER` ut av
+`indeks.json` ved neste kjøring, også når ingen nye uker publiseres (rapporten har feltet
+`fjernet_fra_indeks`). Gamle menyfiler i blob-lageret (`meny/kokkeloren/…`) og gamle rader i en
+eksisterende lokal database (`leverandor`, `uke`, `rett`, `meny` …) slettes **ikke**: lageret har ingen
+slettefunksjon, API-et avviser ukjente leverandører, og `velg`/`meny` leser bare de registrerte.
+`middagskos dekning` viser de gamle radene med leverandør-ID-en til databasefilen lages på nytt eller
+ryddes for hånd.
 
 ## Beregnet næring (Matvaretabellen)
 

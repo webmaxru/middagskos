@@ -44,7 +44,7 @@ class Kvoteteller:
         if self.gjenstaar(bruker, uke) <= 0:
             raise KvoteOverskredet(
                 f"Gratiskvoten på {self.gratis_per_uke} KI-valg for {uke} er brukt opp. "
-                "Prøv igjen neste uke, eller bruk regelmodus (uten KI), som alltid er gratis."
+                "Prøv igjen neste uke, eller bruk «Velg selv», som alltid er gratis."
             )
 
     def registrer(self, bruker: str, uke: str) -> int:

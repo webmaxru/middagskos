@@ -1,12 +1,16 @@
 # Monetisering – realistiske muligheter
 
-*Status 27.10.2026. Ingen avtaler er inngått og ingen leverandører er kontaktet. Tall merket «målt» er
+*Status 27.10.2026; prinsippene og avsnitt 4 er oppdatert 01.11.2026 etter nettsideutgaven med ett
+KI-klikk. Ingen avtaler er inngått og ingen leverandører er kontaktet. Tall merket «målt» er
 fra egne kjøringer; «estimat» er regnestykker; «ikke offentlig» betyr at vi ikke har funnet tallet.*
 
 ## Prinsipper
 
-- **Ingen abonnement.** Regelmodus (uten KI) er gratis for alle, alltid.
-- KI-modus er gratis innenfor en liten kvote, betalt av tjenesten selv (brukerne trenger ingen nøkkel).
+- **Ingen abonnement.** **Velg selv** er gratis for alle, alltid, og det samme gjelder et lagret filter
+  (ingen modellkall).
+- **Beskriv hva dere liker** (KI) er gratis innenfor en liten kvote, betalt av tjenesten selv (brukerne
+  trenger ingen nøkkel). Ett klikk bruker høyst ett KI-valg, og lagrer brukeren filteret, slipper de KI
+  neste gang.
 - Inntekter fra **annonser** og **integrasjoner/partnerlenker** – tydelig merket, og de skal aldri påvirke
   hvilke retter som velges.
 
@@ -70,12 +74,20 @@ En typisk kjøring med «alle leverandører» og regelfil = 5 488 + 1 946 = **7 
 *(Estimat ut fra målingene over. Gjentatte kjøringer med samme ønsker og meny hentes fra bufferen og koster
 0. Hosting, lagring og nettverk kommer i tillegg og er ikke regnet med her.)*
 
+**To modellkall per klikk på nettsiden (fra 01.11.2026).** Ett klikk på **Velg middager med KI** gjør nå
+både et kall som gjør teksten om til et filter og et kall som vurderer rettene. Tabellen over er målt for
+utvalget alene. Tolkingen sender teksten pluss faste instruksjoner; tokenbruken er **ikke målt**, men
+anslås til rundt 2 000 input-tokens (estimat), ca. 0,00008 USD. Det er ca. 24–36 % mer for en stor
+meny som Godtleverts og omtrent det dobbelte for en liten som HelloFresh. Identiske klikk hentes
+fortsatt fra bufferen, og utviklerpanelet på nettsiden viser faktiske tokens per kall.
+
 Til sammenligning (estimat fra publiserte priser, ikke målt): en liten tekstgenererende modell med
 ca. 6 000 tokens inn og 600 ut koster ca. 0,0009 USD per kjøring – omtrent 3 ganger mer, men gir ferdige
 norske forklaringer. Beslutningsmodellen gir ikke tekst, så forklaringene lages av koden.
 
 **Konklusjon:** KI-kostnaden er så lav at en gratiskvote på 3 kjøringer per uke er trygg selv ved
-100 000 brukere. Den virkelige kostnaden er drift og utvikling, ikke tokens.
+100 000 brukere, også med tolkingen i tillegg (øvre grense ≈ 515 USD/mnd, estimat). Den virkelige
+kostnaden er drift og utvikling, ikke tokens.
 
 ## 5. Vilkår og juridisk risiko (ærlig vurdering)
 

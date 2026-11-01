@@ -3,12 +3,14 @@
 Endepunkter (alle under /api):
 
     GET  /helse                      – status og versjon
-    GET  /uker                       – hvilke uker som finnes per leverandør
+    GET  /uker                       – hvilke uker som finnes per leverandør (bare leverandører med adapter)
     GET  /meny/{leverandor}/{uke}    – ukemenyen (uke = 2026-W45 eller «neste»)
-    POST /velg                       – regelmodus (uten KI), gratis
-    POST /velg-ki                    – KI-modus med serverens nøkkel og gratis kvote
+    POST /velg                       – «Velg selv»: filteret/profilen fra klienten, alltid gratis
+    POST /velg-ki                    – KI-valg med serverens nøkkel og gratis kvote. Med «tolk» gjøres teksten
+                                       først om til et filter (returneres som «filter») som brukes som harde
+                                       regler; med «logg» følger modellkallene med i info.ki.logg
     GET  /innstillinger              – tilgjengelige, nøytrale husholdningsvalg
-    POST /tolk-onsker                – KI-ønsker til kontrollerbare innstillinger
+    POST /tolk-onsker                – KI-ønsker til kontrollerbare innstillinger (egen tolking uten valg)
     GET  /kvote?bruker=…             – gjenstående gratis KI-valg denne uka
     POST /oppdater                   – kjør oppdateringen nå (krever funksjonsnøkkel)
 

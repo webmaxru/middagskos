@@ -1,252 +1,240 @@
-"""Nettlesertester mot ekte profillogikk og lokale meny-/KI-erstatninger."""
+"""Nettsiden slik den ser ut og oppfører seg uten KI: førsteinntrykk, faner, «Velg selv», eksempler og leverandører."""
 
-import functools
-import json
-import os
-import sys
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+import re
 
 import pytest
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "api"))
+from harness import ROOT, TILLATT_FRASE, TILLEGG_KR, finn_middager, navn_pa_kort, norm, til_regler
 
-from middagskos.ki.klient import Svar
-from middagskos.modell import Rett
-from middagskos_api import profil, tjenester
-from middagskos_api.datalager import INDEKS, LokaltLager, Minnecache, menynavn
-from middagskos_api.kvote import KvoteVakt, Minnetellere
-
-UKE = "2026-W46"
+KJENTE_RETTER = ["Pasta med biff", "Kyllinggryte", "Laks med ris", "Vegetartaco", "Svinekotelett"]
 
 
-class Modell:
-    def vurder(self, tilstand, sporsmal):
-        svar = {}
-        for navn, data in sporsmal.items():
-            instruks = data["instructions"]
-            svar[navn] = 0.99 if instruks.endswith(("based on: Svin", "maximum): Pasta", "dinners: 3")) else 0.01
-        return Svar(svar, "nettlesertest", input_tokens=100)
+def test_ki_er_standardfane_med_gnist_og_en_primaerknapp(side):
+    expect(side.locator("#fane-ki")).to_have_attribute("aria-selected", "true")
+    expect(side.locator("#fane-regler")).to_have_attribute("aria-selected", "false")
+    expect(side.locator("#panel-ki")).to_be_visible()
+    expect(side.locator("#panel-regler")).to_be_hidden()
+    expect(side.locator("#fane-ki svg.gnist")).to_be_visible()
+    expect(side.locator("#knapp-ki svg.gnist")).to_be_visible()
+    expect(side.locator("#panel-ki .knapp.primaer")).to_have_count(1)
+    expect(side.locator("#knapp-ki")).to_have_class(re.compile(r"\bprimaer\b"))
+    assert side.locator("symbol#ikon-gnist").count() == 1
+    expect(side.locator("#kvote")).to_have_text(re.compile(r"^3 av 3 gratis KI-valg igjen for uke 46, 2026\. «Velg selv» er alltid gratis\.$"))
 
 
-@pytest.fixture(scope="module")
-def nettsted(tmp_path_factory):
-    lager = LokaltLager(tmp_path_factory.mktemp("menyer"))
-    leverandorer = {}
-    for lev, navn in [("godtlevert", "Godtlevert"), ("hellofresh", "HelloFresh"),
-                      ("kokkeloren", "Kokkeløren"), ("oda", "Oda")]:
-        porsjoner = [4] if lev == "oda" else [2, 4]
-        retter = [
-            Rett(leverandor=lev, id=f"{lev}-{i}", navn=navn_rett, uke=UKE, hovedprotein=protein,
-                 rettstyper=[type_], porsjoner=porsjoner, tillegg={4: 0, 2: 0})
-            for i, (navn_rett, protein, type_) in enumerate([
-                ("Pasta med biff", "storfe", "pasta"), ("Kyllinggryte", "kylling", "gryte"),
-                ("Laks med ris", "laks", "wok"), ("Vegetartaco", "vegetar", "taco"),
-                ("Svinekotelett", "svin", "gryte"),
-            ])
-        ]
-        lager.skriv_json(menynavn(lev, UKE), {"retter": [r.til_dict() for r in retter], "uke": UKE})
-        leverandorer[lev] = {"navn": navn, "standard": UKE, "uker": {UKE: {}}}
-    lager.skriv_json(INDEKS, {"leverandorer": leverandorer, "oppdatert": "2026-11-01T00:00:00Z"})
-    cache = Minnecache(lager)
-    tellere = Minnetellere()
-    poster = []
-
-    class Handler(SimpleHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-        def json(self, data, status=200):
-            self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(json.dumps(data).encode())
-
-        def do_GET(self):
-            if self.path.startswith("/config.js"):
-                self.send_response(200)
-                self.send_header("Content-Type", "application/javascript")
-                self.end_headers()
-                self.wfile.write(b'window.MIDDAGSKOS_API = "/api";')
-                return
-            if self.path == "/api/innstillinger":
-                return self.json(profil.skjema())
-            if self.path == "/api/uker":
-                return self.json(tjenester.uker(cache))
-            if self.path.startswith("/api/meny/"):
-                _, _, _, lev, uke = self.path.split("/")
-                return self.json(tjenester.meny(cache, lev, uke))
-            if self.path.startswith("/api/kvote?"):
-                return self.json({"uke": UKE, "gjenstaar": 3, "gratis_per_uke": 3})
-            return super().do_GET()
-
-        def do_POST(self):
-            data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            poster.append((self.path, data))
-            try:
-                if self.path == "/api/tolk-onsker":
-                    resultat = tjenester.tolk_onsker(cache, data, KvoteVakt(tellere), Modell)
-                else:
-                    resultat = tjenester.velg_regler(cache, data)
-                return self.json(resultat)
-            except tjenester.ApiFeil as feil:
-                return self.json({"feil": feil.melding}, feil.status)
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(ROOT / "web")))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    yield f"http://127.0.0.1:{server.server_port}", poster
-    server.shutdown()
-    server.server_close()
-    thread.join()
+def test_standardvalg_er_trygge(side):
+    expect(side.locator("#lagre-filter")).to_be_checked()
+    expect(side.locator("#unnga_tillegg")).to_be_checked()
+    expect(side.locator("#lagre-erstatter")).to_be_hidden()
+    expect(side.locator("#lagret-filter")).to_be_hidden()
+    expect(side.locator("#utvikler")).to_be_hidden()
+    expect(side.locator("#utvikler-lenke")).to_have_attribute("aria-expanded", "false")
+    expect(side.locator("#porsjoner")).to_have_value("4")
+    expect(side.locator("#antall_retter")).to_have_value("5")
+    expect(side.locator("#onsker")).to_be_enabled()  # fieldset-et rundt er ikke låst lenger
+    expect(side.locator("#onsker")).to_have_value("")
+    expect(side.locator("#tegn")).to_have_text("0 / 2000 tegn")
 
 
-@pytest.fixture(scope="module")
-def nettleser():
-    with sync_playwright() as p:
-        kwargs = {"channel": "msedge"} if sys.platform == "win32" else {}
-        browser = p.chromium.launch(headless=True, **kwargs)
-        yield browser
-        browser.close()
+def test_ingen_hero_ingen_kokkeloren_og_bare_den_tillatte_uten_ki_frasen(side, nettsted):
+    assert side.locator(".hero, .hero-kort, .leverandorstripe, .trygghet, .profilbar").count() == 0
+    for fil in ("index.html", "app.js", "eksempler.js"):
+        assert "kokkel" not in (ROOT / "web" / fil).read_text("utf-8").lower(), fil
+    html = side.evaluate("document.documentElement.outerHTML")
+    assert "kokkel" not in html.lower()
+    assert TILLATT_FRASE in html
+    assert not re.search(r"uten\s+KI", html.replace(TILLATT_FRASE, ""), re.I)
+    til_regler(side)
+    finn_middager(side)
+    html = side.evaluate("document.documentElement.outerHTML")
+    assert "kokkel" not in html.lower()
+    assert not re.search(r"uten\s+KI", html.replace(TILLATT_FRASE, ""), re.I)
 
 
-@pytest.fixture
-def side(nettsted, nettleser):
-    context = nettleser.new_context(viewport={"width": 1280, "height": 960})
-    page = context.new_page()
-    feil = []
-    page.on("pageerror", lambda e: feil.append(str(e)))
-    page.goto(nettsted[0])
-    expect(page.locator("#knapp-regler"), page.locator("#melding").inner_text()).to_be_enabled()
-    yield page
-    assert not feil, feil
-    context.close()
+def test_leverandorlista_er_godtlevert_hellofresh_og_oda(side, nettsted):
+    assert side.locator("#leverandor option").all_inner_texts() == ["Godtlevert", "HelloFresh", "Oda"]
+    assert side.evaluate("document.getElementById('leverandor').value") == "godtlevert"
 
 
-def test_tolk_kontroller_lagre_last_og_velg_uten_ki(side, nettsted):
-    poster = nettsted[1]
-    start = len(poster)
-    side.locator("#fane-ki").click()
-    side.locator("#onsker").fill("Tre middager. Ingen svin, gjerne pasta.")
-    side.locator("#knapp-tolk").click()
-    expect(side.locator("#tolking")).to_be_visible()
-    expect(side.locator("#bruk-tolking")).to_be_disabled()
-    assert side.evaluate("localStorage.getItem('middagskos-profil-v1')") is None
-    side.locator("#tolk-bekreft").check()
-    side.locator("#bruk-tolking").click()
+def test_faner_kan_styres_med_tastaturet(side):
+    ki, regler = side.locator("#fane-ki"), side.locator("#fane-regler")
+    expect(ki).to_have_attribute("tabindex", "0")
+    expect(regler).to_have_attribute("tabindex", "-1")
+    ki.focus()
+    side.keyboard.press("ArrowRight")
+    expect(regler).to_be_focused()
+    expect(regler).to_have_attribute("aria-selected", "true")
+    expect(regler).to_have_attribute("tabindex", "0")
+    expect(ki).to_have_attribute("tabindex", "-1")
     expect(side.locator("#panel-regler")).to_be_visible()
-    expect(side.locator("#unnga_protein-svin")).to_be_checked()
-    expect(side.locator("#favoritter-pasta")).to_be_checked()
-    expect(side.locator("#antall_retter")).to_have_value("3")
-    side.locator("#lagre").click()
-    lagret = side.evaluate("JSON.parse(localStorage.getItem('middagskos-profil-v1'))")
-    assert "onsker" not in lagret and "regler" not in lagret
-    side.reload()
-    expect(side.locator("#knapp-regler")).to_be_enabled()
-    expect(side.locator("#unnga_protein-svin")).to_be_checked()
-    expect(side.locator("#antall_retter")).to_have_value("3")
-    with side.expect_response(lambda r: r.url.endswith("/api/velg")) as svar:
-        side.locator("#knapp-regler").click()
-    assert svar.value.json()["leverandor"] == "godtlevert"
-    expect(side.locator(".rettkort")).to_have_count(3)
-    assert [p[0] for p in poster[start:]] == ["/api/tolk-onsker", "/api/velg"]
-    assert "Svinekotelett" not in side.locator(".retter").inner_text()
-    side.on("dialog", lambda d: d.accept())
-    side.locator("#slett").click()
-    assert side.evaluate("localStorage.getItem('middagskos-profil-v1')") is None
-    expect(side.locator("#unnga_protein-svin")).not_to_be_checked()
-
-
-def test_eksempler_mobil_tastatur_og_fire_leverandorer(side, nettsted):
-    start = len(nettsted[1])
-    expect(side.locator(".eksempelkort")).to_have_count(24)
-    side.locator("#eksempel-filter").select_option("Fisk og grønt")
-    expect(side.locator(".eksempelkort:visible")).to_have_count(4)
-    side.get_by_role("button", name="Bruk eksempel: Grønn middagsuke").click()
-    expect(side.locator("#onsker")).to_have_value("Bare vegetarretter, takk. Fem middager for to personer, gjerne supper, gryter og taco. Ingen pristillegg.")
-    assert len(nettsted[1]) == start  # inspirasjon sender ingen forespørsel til KI
-    side.locator("#fane-ki").focus()
+    expect(side.locator("#panel-ki")).to_be_hidden()
+    side.keyboard.press("ArrowRight")  # runder rundt
+    expect(ki).to_be_focused()
+    side.keyboard.press("End")
+    expect(regler).to_be_focused()
+    side.keyboard.press("Home")
+    expect(ki).to_be_focused()
     side.keyboard.press("ArrowLeft")
-    expect(side.locator("#fane-regler")).to_be_focused()
-    for lev in ("godtlevert", "hellofresh", "kokkeloren", "oda"):
-        side.locator("#leverandor").select_option(lev)
-        expect(side.locator("#knapp-regler")).to_be_enabled()
-        with side.expect_response(lambda r: r.url.endswith("/api/velg")) as svar:
-            side.locator("#knapp-regler").click()
-        assert svar.value.json()["leverandor"] == lev
-        expect(side.locator(".rettkort")).to_have_count(5)
-    expect(side.locator("#leverandorinfo")).to_contain_text("ikke en matkasse")
-    side.set_viewport_size({"width": 390, "height": 844})
-    assert side.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    for d in side.locator(".hjelpegrid details").all():
-        d.locator("summary").click()
-    assert side.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    if os.environ.get("MIDDAGSKOS_TEST_BILDE"):
-        side.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-        side.screenshot(path=os.environ["MIDDAGSKOS_TEST_BILDE"])
+    expect(regler).to_be_focused()
+    expect(side.locator("#panel-regler")).to_be_visible()
+    ki.click()
+    expect(side.locator("#panel-ki")).to_be_visible()
+    expect(side.locator("#panel-regler")).to_be_hidden()
+    assert side.evaluate("document.getElementById('fane-ki').getAttribute('aria-controls')") == "panel-ki"
 
 
-@pytest.mark.parametrize("tema", ["light", "dark"])
-def test_hjelpetekst_har_lesbar_kontrast(side, nettsted, tema):
-    side.goto(nettsted[0] + "/?scoutTheme=" + tema)
-    expect(side.locator("html")).to_have_attribute("data-theme", tema)
-    kontrast = side.evaluate(r"""() => {
-      const rgb = color => color.match(/[\d.]+/g).map(Number);
-      const luminance = color => color.map(v => {
-        const s = v / 255;
-        return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
-      }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-      return ["nav a", ".ingress", ".trygghet", ".profilbar p"].map(selector => {
-        const el = document.querySelector(selector);
-        const layers = [];
-        for (let node = el; node; node = node.parentElement) {
-          layers.unshift(rgb(getComputedStyle(node).backgroundColor));
-        }
-        let bg = [255, 255, 255];
-        for (const layer of layers) {
-          const alpha = layer[3] ?? 1;
-          bg = bg.map((v, i) => layer[i] * alpha + v * (1 - alpha));
-        }
-        const a = luminance(rgb(getComputedStyle(el).color));
-        const b = luminance(bg);
-        return {selector, ratio: (Math.max(a, b) + .05) / (Math.min(a, b) + .05)};
-      });
-    }""")
-    assert all(k["ratio"] >= 4.5 for k in kontrast), kontrast
+def test_ideebrikker_fyller_tekstfeltet_og_teller_tegn(side, nettsted):
+    brikker = side.locator("#ideer button.ideebrikke")
+    assert 3 <= brikker.count() <= 4
+    for i in range(brikker.count()):
+        expect(brikker.nth(i)).to_have_attribute("type", "button")
+    navn = brikker.first.inner_text()
+    eksempler = side.evaluate("window.MIDDAGSKOS_EKSEMPLER")
+    tekst = next(e[2] for e in eksempler if e[1] == navn)
+    brikker.first.click()
+    expect(side.locator("#onsker")).to_have_value(tekst)
+    expect(side.locator("#onsker")).to_be_focused()
+    expect(side.locator("#tegn")).to_have_text(f"{len(tekst)} / 2000 tegn")
+    side.locator("#onsker").fill("Hei")
+    expect(side.locator("#tegn")).to_have_text("3 / 2000 tegn")
+    assert not nettsted.poster()
 
 
-def test_ingen_treff_feil_og_blokkert_lagring(side):
-    side.locator(".utvidet summary").click()
-    side.locator("#glutenfri").check()
-    side.locator("#knapp-regler").click()
-    expect(side.locator("#resultat")).to_contain_text("Ingen retter passer")
+def test_eksemplene_er_24_og_kronegrensene_er_skrevet_om(side, nettsted):
+    kort = side.locator("#eksempler article.eksempelkort")
+    expect(kort).to_have_count(24)
+    kategorier = side.evaluate("[...new Set(window.MIDDAGSKOS_EKSEMPLER.map((e) => e[0]))]")
+    assert len(kategorier) == 6
+    assert side.locator("#eksempel-filter option").all_inner_texts() == ["Alle 24 eksempler", *kategorier]
+    for kategori in kategorier:
+        assert side.locator(f'#eksempler article[data-kategori="{kategori}"]').count() == 4, kategori
+    alle = [(e[0], e[1], e[2]) for e in side.evaluate("window.MIDDAGSKOS_EKSEMPLER")]
+    assert len(alle) == 24
+    pris = [tekst for kategori, _, tekst in alle if kategori == "Tillegg og budsjett"]
+    assert len(pris) == 4
+    for kategori, navn, tekst in alle:
+        assert not re.search(r"\bmaks\s+\d+\s*(kr|kroner)\b|\b\d+\s*(kr|kroner)\b", tekst, re.I), (navn, tekst)
+    assert sum("pristillegg" in tekst.lower() for tekst in pris) >= 2
+    side.select_option("#eksempel-filter", "Fisk og grønt")
+    synlige = side.locator("#eksempler article.eksempelkort:visible")
+    expect(synlige).to_have_count(4)
+    assert "Grønn middagsuke" in synlige.locator("h3").all_inner_texts()
+    side.select_option("#eksempel-filter", "alle")
+    expect(side.locator("#eksempler article.eksempelkort:visible")).to_have_count(24)
+    assert not nettsted.poster()
+
+
+@pytest.mark.parametrize("fra_regler", [False, True])
+def test_bruk_fyller_tekstfeltet_og_bytter_til_ki_uten_a_sende_noe(side, nettsted, fra_regler):
+    if fra_regler:
+        til_regler(side)
+    tekst = next(e[2] for e in side.evaluate("window.MIDDAGSKOS_EKSEMPLER") if e[1] == "Grønn middagsuke")
+    side.get_by_role("button", name="Bruk eksempel: Grønn middagsuke").click()
+    expect(side.locator("#onsker")).to_have_value(tekst)
+    expect(side.locator("#fane-ki")).to_have_attribute("aria-selected", "true")
+    expect(side.locator("#panel-ki")).to_be_visible()
+    expect(side.locator("#onsker")).to_be_focused()
+    expect(side.locator("#melding")).to_contain_text("ingenting sendes før du trykker")
+    box = side.locator("#onsker").bounding_box()
+    assert 0 <= box["y"] and box["y"] + box["height"] <= side.viewport_size["height"], box
+    assert not nettsted.poster()
+
+
+def test_velg_selv_bruker_regler_uten_ki(side, nettsted):
+    til_regler(side)
+    finn_middager(side)
+    (post,) = nettsted.poster()
+    assert post.sti == "/api/velg"
+    assert set(post.kropp) == {"leverandor", "uke", "profil"}
+    assert post.kropp["profil"]["unnga_tillegg"] is True
+    assert "maks_tillegg_kr" not in post.kropp["profil"]
+    assert post.kropp["profil"]["antall_retter"] == 5
+    assert sorted(navn_pa_kort(side)) == sorted(KJENTE_RETTER)
+    expect(side.locator("#resultat .overlinje")).to_have_text("Valgt etter filteret ditt · Godtlevert")
+    expect(side.locator("#resultat .ki-merke")).to_have_count(0)
+    expect(side.locator("#resultat-tittel")).to_have_text("5 middager som passer")
+    expect(side.locator("#resultat-tittel")).to_be_focused()
+    assert not nettsted.poster("/velg-ki")
+    expect(side.locator("#resultat .rettmeta").first).to_contain_text("Ingen pristillegg")
+
+
+def test_pristillegg_av_og_paa_paa_regelsporet(side, nettsted):
+    til_regler(side)
+    side.select_option("#antall_retter", "6")
+    side.locator("#unnga_tillegg").uncheck()
+    finn_middager(side)
+    assert nettsted.poster()[-1].kropp["profil"]["unnga_tillegg"] is False
+    assert "Lammefilet med tillegg" in navn_pa_kort(side)
+    assert len(navn_pa_kort(side)) == 6
+    expect(side.locator("#resultat")).to_contain_text(f"+{TILLEGG_KR} kr per rett")
+    side.locator("#unnga_tillegg").check()
+    expect(side.locator("#resultat")).to_be_hidden()
+    finn_middager(side)
+    assert nettsted.poster()[-1].kropp["profil"]["unnga_tillegg"] is True
+    assert "Lammefilet med tillegg" not in navn_pa_kort(side)
+    assert len(navn_pa_kort(side)) == 5
+    detaljer = side.locator("#resultat details.resultatdetaljer")
+    expect(detaljer).to_contain_text("Hvorfor ble 1 andre retter valgt bort?")
+    detaljer.locator("summary").click()
+    expect(detaljer).to_contain_text("Lammefilet med tillegg")
+
+
+@pytest.mark.parametrize("leverandor, navn", [("godtlevert", "Godtlevert"), ("hellofresh", "HelloFresh"), ("oda", "Oda")])
+def test_hver_leverandor_gir_forslag(side, nettsted, leverandor, navn):
+    til_regler(side)
+    if leverandor != "oda":
+        side.select_option("#porsjoner", "2")
+    side.select_option("#leverandor", leverandor)
+    expect(side.locator("#menystatus")).to_contain_text("6 retter")
+    expect(side.locator("#knapp-regler")).to_be_enabled()
+    if leverandor == "oda":
+        assert side.evaluate("[...document.getElementById('porsjoner').options].filter(o => !o.disabled).map(o => o.value)") == ["4"]
+        expect(side.locator("#leverandorinfo")).to_contain_text("ikke en matkasse")
+    else:
+        expect(side.locator("#porsjoner")).to_have_value("2")
+    finn_middager(side)
+    assert len(navn_pa_kort(side)) == 5
+    expect(side.locator("#resultat .overlinje")).to_have_text(f"Valgt etter filteret ditt · {navn}")
+    assert nettsted.poster()[-1].kropp["leverandor"] == leverandor
+
+
+def test_porsjoner_settes_om_naar_leverandoren_ikke_har_valget(side, nettsted):
+    til_regler(side)
+    side.select_option("#porsjoner", "2")
+    side.select_option("#leverandor", "oda")
+    expect(side.locator("#porsjoner")).to_have_value("4")
+    expect(side.locator("#melding")).to_contain_text("Denne menyen finnes for 4 personer")
+
+
+def test_klientvalidering_stopper_umulige_fiskekrav(side, nettsted):
+    til_regler(side)
+    side.locator("details.utvidet summary").click()
     side.locator("#fisk_min").fill("7")
     side.locator("#knapp-regler").click()
-    expect(side.locator("#melding")).to_contain_text("flere fiskemiddager")
-    side.locator("#fisk_min").fill("0")
-    side.evaluate("() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; }")
-    side.locator("#lagre").click()
-    expect(side.locator("#melding")).to_contain_text("tillater ikke lagring")
-    side.locator("#fane-ki").click()
-    side.locator("#onsker").fill("Liker pasta.")
-    side.route("**/api/tolk-onsker", lambda r: r.fulfill(status=429, content_type="application/json",
-                                                       body='{"feil":"Gratiskvoten er brukt opp."}'))
-    side.locator("#knapp-tolk").click()
-    expect(side.locator("#melding")).to_contain_text("Gratiskvoten er brukt opp")
-    expect(side.locator("#tolking")).not_to_be_visible()
-    side.locator("#fane-regler").click()
-    expect(side.locator("#knapp-regler")).to_be_enabled()
+    expect(side.locator("#melding")).to_have_text(re.compile("flere fiskemiddager enn middager totalt"))
+    expect(side.locator("#melding")).to_have_class(re.compile(r"\bfeil\b"))
+    assert not nettsted.poster()
 
 
-def test_skadet_lagret_profil_kan_slettes(side):
-    side.evaluate("localStorage.setItem('middagskos-profil-v1', 'ikke json')")
-    side.reload()
-    expect(side.locator("#knapp-regler")).to_be_enabled()
-    expect(side.locator("#lagringsstatus")).to_contain_text("kunne ikke leses")
-    expect(side.locator("#slett")).to_be_enabled()
-    side.on("dialog", lambda d: d.accept())
-    side.locator("#slett").click()
-    assert side.evaluate("localStorage.getItem('middagskos-profil-v1')") is None
+def test_valgbrikkene_har_ikon_avkrysning_og_tilgjengelig_navn(side):
+    til_regler(side)
+    for gruppe in ("unnga_protein", "favoritter", "unnga_tilbehor"):
+        etiketter = side.locator(f"#{gruppe} > label")
+        assert etiketter.count() >= 5, gruppe
+        assert side.locator(f"#{gruppe} > label > input[type=checkbox]").count() == etiketter.count()
+        assert side.locator(f"#{gruppe} > label > span .valg-ikon[aria-hidden=true]").count() >= 3, gruppe
+    side.get_by_label("Svin", exact=False).first.check()
+    assert side.evaluate("[...document.querySelectorAll('#unnga_protein input:checked')].map((i) => i.value)") == ["svin"]
+    assert norm(side.locator("#unnga_protein label", has_text="Svin").inner_text()).endswith("Svin")
+
+
+def test_sidens_overskrifter_og_landemerker(side):
+    expect(side.locator("h1")).to_have_count(1)
+    expect(side.locator("h1")).to_contain_text("middag")
+    assert side.locator("nav a").count() >= 3
+    assert all(href.startswith("#") for href in side.eval_on_selector_all("nav a", "(a) => a.map((x) => x.getAttribute('href'))"))
+    assert side.evaluate("document.documentElement.lang") == "nb"
+    expect(side.locator("main")).to_have_count(1)
+    expect(side.locator("header nav")).to_have_attribute("aria-label", re.compile("."))
+    assert "Utvikler" in side.locator("#utvikler-lenke").inner_text()

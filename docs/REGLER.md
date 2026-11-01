@@ -72,8 +72,8 @@ ikke oppgitt allergener for retten»). Med `godta_ukjent = true` slipper slike r
 `pescetariansk` forkastes retter med usikkert hovedprotein («ukjent»), med mindre `godta_ukjent = true`.
 
 **Hvor kommer tallene fra?** Næring per porsjon kommer fra leverandøren der den finnes
-(Godtlevert: kcal, protein, fett, karbohydrater, fiber, salt; HelloFresh: det samme). Kokkeløren
-og Oda oppgir ikke næring – der beregnes den fra ingrediensmengdene via Matvaretabellen og merkes
+(Godtlevert: kcal, protein, fett, karbohydrater, fiber, salt; HelloFresh: det samme). Oda oppgir
+ikke næring – der beregnes den fra ingrediensmengdene via Matvaretabellen og merkes
 `naering_kilde = "beregnet"` (se `middagskos/matvaretabellen.py`). Allergener kommer bare fra
 leverandøren (Godtlevert; HelloFresh når oppskriften er publisert og hentet med `oppdater`).
 Beregnede tall er anslag: mot Godtlevert sine egne tall for uke 45 var median avvik i kcal 12 %.

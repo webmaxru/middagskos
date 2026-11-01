@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import copy
-import hashlib
-import json
 import sys
 from dataclasses import dataclass
 
 from middagskos.ki.klient import Beslutningsklient, KIFeil, pris_per_million
 from middagskos.ki.kvote import Kvoteteller
+from middagskos.ki.sporing import buffernavn, klientnavn, loggpost
 from middagskos.modell import PROTEIN_VISNING, Rett
 from middagskos.nett import Hurtigbuffer
 from middagskos.regler import Kvote, Matcher, Regelsett, Resultat, harde_filtre, valider_valg, velg
@@ -67,8 +66,10 @@ class KIForbruk:
 def ki_velg(retter: list[Rett], onsker: str, klient: Beslutningsklient, *, regler: Regelsett | None = None,
             leverandor: str = "", uke: str = "", buffer: Hurtigbuffer | None = None,
             kvote: Kvoteteller | None = None, bruker: str = "lokal", kombiner_regelpoeng: bool = False,
-            logg=sys.stderr) -> Resultat:
-    """Velger retter med KI. Kaster ``KIFeil`` ved feil og ``KvoteOverskredet`` når kvoten er brukt opp."""
+            logg=sys.stderr, sporing: list | None = None) -> Resultat:
+    """Velger retter med KI. Kaster ``KIFeil`` ved feil og ``KvoteOverskredet`` når kvoten er brukt opp.
+
+    ``sporing`` er en liste som får ett innslag per modellkall (forespørsel, svar og tokens)."""
     if not onsker or not onsker.strip():
         raise KIFeil("Ønskene (prompten) er tomme.")
     regler = regler or standard_regler()
@@ -78,32 +79,34 @@ def ki_velg(retter: list[Rett], onsker: str, klient: Beslutningsklient, *, regle
         raise KIFeil("Ingen retter igjen etter de harde filtrene – ingenting å vurdere.")
 
     tilstand, sporsmal, navn_til_id = bygg_foresporsel(kandidater, onsker, regler.porsjoner)
-    nokkel = hashlib.sha256(json.dumps(
-        {"modell": f"{klient.navn}/{klient.modell}", "state": tilstand, "questions": sporsmal},
-        ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
-    buffernavn = f"ki-{nokkel}"
+    navn_i_buffer = buffernavn(klient, tilstand, sporsmal)
+    tittel = f"Vurderer {len(sporsmal)} retter"
 
-    lagret = buffer.les(leverandor or "ukjent", uke or "ukjent", buffernavn, ignorer_ttl=True) if buffer else None
+    lagret = buffer.les(leverandor or "ukjent", uke or "ukjent", navn_i_buffer, ignorer_ttl=True) if buffer else None
     if lagret is not None:
         sannsynligheter = lagret["sannsynligheter"]
         forbruk = KIForbruk(lagret["modell"], 0, 0, 0.0, True, len(sporsmal))
+        if sporing is not None:
+            sporing.append(loggpost("velg", tittel, klient, tilstand, sporsmal, lagret=lagret))
     else:
         if kvote is not None:
             kvote.sjekk(bruker, uke or "ukjent")
         svar = klient.vurder(tilstand, sporsmal)
+        if sporing is not None:
+            sporing.append(loggpost("velg", tittel, klient, tilstand, sporsmal, svar=svar))
         sannsynligheter = svar.sannsynligheter
         kostnad = svar.input_tokens / 1_000_000 * pris_per_million()
         forbruk = KIForbruk(svar.modell, svar.input_tokens, svar.output_tokens, kostnad, False,
                             len(sporsmal), svar.varighet_s)
         if buffer is not None:
-            buffer.skriv(leverandor or "ukjent", uke or "ukjent", buffernavn,
+            buffer.skriv(leverandor or "ukjent", uke or "ukjent", navn_i_buffer,
                          {"sannsynligheter": sannsynligheter, "modell": svar.modell,
                           "input_tokens": svar.input_tokens, "output_tokens": svar.output_tokens},
-                         kilde=klient.navn)
+                         kilde=klientnavn(klient))
         if kvote is not None:
             kvote.registrer(bruker, uke or "ukjent")
         if logg is not None:
-            print(f"[KI] {klient.navn}/{svar.modell}: {svar.input_tokens} input-tokens, "
+            print(f"[KI] {klientnavn(klient)}/{svar.modell}: {svar.input_tokens} input-tokens, "
                   f"{svar.output_tokens} output-tokens, ca. {kostnad:.6f} USD, {svar.varighet_s:.1f} s",
                   file=logg)
 

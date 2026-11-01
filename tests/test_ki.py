@@ -7,7 +7,9 @@ from pathlib import Path
 from unittest import mock
 
 from middagskos.ki import KIFeil, MockKlient, SystemOneKlient, ki_velg, klient_fra_miljo
+from middagskos.ki.klient import Svar as KISvar
 from middagskos.ki.kvote import Kvoteteller, KvoteOverskredet
+from middagskos.ki.sporing import loggpost
 from middagskos.ki.velger import bygg_foresporsel, standard_regler
 from middagskos.nett import Hurtigbuffer
 from middagskos.regler import Regelsett
@@ -15,6 +17,20 @@ from tests.hjelp import meny
 
 EKSEMPEL = Path(__file__).resolve().parent.parent / "eksempler" / "regler.toml"
 PROMPT = (Path(__file__).resolve().parent.parent / "eksempler" / "prompt.txt").read_text(encoding="utf-8")
+
+
+class KlientUtenForesporsel:
+    """Modell som ikke oppgir forespørselen i svaret (slik eldre klienter svarte)."""
+
+    navn = "stub"
+    modell = "g-1"
+
+    def __init__(self):
+        self.kall = []
+
+    def vurder(self, tilstand, sporsmal):
+        self.kall.append(sporsmal)
+        return KISvar({navn: 0.5 for navn in sporsmal}, "g-1", 10, 2, 0.5)
 
 
 class TestKIModus(unittest.TestCase):
@@ -64,8 +80,10 @@ class TestKIModus(unittest.TestCase):
         andre = ki_velg(self.meny.retter, PROMPT, klient, **args)  # samme ønsker → fra buffer, gratis
         self.assertTrue(andre.info["ki"]["fra_buffer"])
         self.assertEqual(len(klient.kall), 1)
-        with self.assertRaises(KvoteOverskredet):
+        with self.assertRaises(KvoteOverskredet) as feil:
             ki_velg(self.meny.retter, PROMPT + " Gjerne mer fisk.", klient, **args)
+        self.assertIn("«Velg selv»", str(feil.exception))
+        self.assertNotIn("regelmodus", str(feil.exception))
 
     def test_tomme_onsker(self):
         with self.assertRaises(KIFeil):
@@ -113,6 +131,62 @@ class TestKIModus(unittest.TestCase):
         self.assertEqual(sendt["headere"]["Authorization"], "Bearer x")
         self.assertEqual(svar.sannsynligheter, {"r1": 0.9})
         self.assertEqual(svar.input_tokens, 1234)
+        self.assertEqual(svar.foresporsel, sendt["kropp"])  # akkurat det som ble sendt – ikke URL eller headere
+        self.assertEqual(set(svar.foresporsel), {"model", "state", "questions"})
+        lekkasje = json.dumps(svar.foresporsel)
+        for hemmelig in ("Bearer x", "api.typesafe.ai", "Authorization"):
+            self.assertNotIn(hemmelig, lekkasje)
+
+
+class TestSpor(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.meny = meny("godtlevert")
+        cls.regler = Regelsett.fra_fil(EKSEMPEL)
+
+    def test_svar_uten_foresporsel_virker_som_for(self):
+        self.assertEqual(KISvar({"r1": 0.5}, "m-1", input_tokens=3).foresporsel, {})
+
+    def test_mockklienten_oppgir_foresporselen(self):
+        tilstand, sporsmal = {"husholdningens_onsker": "laks"}, {"r1": {"type": "noul", "instructions": "laks?"}}
+        svar = MockKlient().vurder(tilstand, sporsmal)
+        self.assertEqual(svar.foresporsel, {"model": "mock-1", "state": tilstand, "questions": sporsmal})
+
+    def test_ki_velg_gir_ett_innslag_per_kall_ogsa_for_bufrede(self):
+        buffer = Hurtigbuffer(Path(tempfile.mkdtemp()))
+        klient, sporing = KlientUtenForesporsel(), []
+        args = dict(regler=self.regler, leverandor="godtlevert", uke="2026-W45", buffer=buffer, logg=None,
+                    sporing=sporing)
+        ki_velg(self.meny.retter, PROMPT, klient, **args)
+        ki_velg(self.meny.retter, PROMPT, klient, **args)
+        self.assertEqual(len(klient.kall), 1)
+        ekte, bufret = sporing
+        self.assertEqual((ekte["trinn"], ekte["fra_buffer"], ekte["input_tokens"], ekte["output_tokens"],
+                          ekte["varighet_s"]), ("velg", False, 10, 2, 0.5))
+        self.assertEqual((bufret["fra_buffer"], bufret["input_tokens"], bufret["output_tokens"],
+                          bufret["varighet_s"]), (True, 0, 0, 0))
+        self.assertEqual(ekte["tittel"], f"Vurderer {len(klient.kall[0])} retter")
+        # Mangler klienten forespørselen i svaret, bygges den av det den fikk
+        self.assertEqual(set(ekte["foresporsel"]), {"model", "state", "questions"})
+        self.assertEqual(ekte["foresporsel"]["model"], "g-1")
+        self.assertEqual(ekte["foresporsel"]["questions"], klient.kall[0])
+        self.assertEqual(bufret["foresporsel"], ekte["foresporsel"])
+        self.assertEqual(bufret["svar"]["answers"], ekte["svar"]["answers"])
+        self.assertEqual(ekte["svar"]["usage"], {"input_tokens": 10, "output_tokens": 2})
+        self.assertTrue(all(a == {"type": "noul", "noul": 0.5} for a in ekte["svar"]["answers"].values()))
+        json.dumps(sporing, allow_nan=False)
+
+    def test_sporing_er_valgfri(self):
+        klient = KlientUtenForesporsel()
+        ki_velg(self.meny.retter, PROMPT, klient, regler=self.regler, logg=None)
+        self.assertEqual(len(klient.kall), 1)
+
+    def test_ikke_endelige_sannsynligheter_blir_null_i_sporet(self):
+        svar = KISvar({"r1": float("nan"), "r2": float("inf"), "r3": 0.25}, "g-1")
+        post = loggpost("velg", "x", KlientUtenForesporsel(), {"a": 1}, {"r1": {}, "r2": {}, "r3": {}}, svar=svar)
+        self.assertEqual({n: a["noul"] for n, a in post["svar"]["answers"].items()},
+                         {"r1": None, "r2": None, "r3": 0.25})
+        json.dumps(post, allow_nan=False)
 
 
 if __name__ == "__main__":

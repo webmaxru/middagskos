@@ -62,6 +62,8 @@ class Svar:
     output_tokens: int = 0
     varighet_s: float = 0.0
     raa: dict = field(default_factory=dict)
+    # Nøyaktig forespørsel som ble sendt: {"model", "state", "questions"}. Aldri URL, headere eller nøkler.
+    foresporsel: dict = field(default_factory=dict)
 
 
 class Beslutningsklient:
@@ -88,7 +90,8 @@ class SystemOneKlient(Beslutningsklient):
         return f"SystemOneKlient(navn={self.navn!r}, url={self.url!r}, modell={self.modell!r})"
 
     def vurder(self, tilstand, sporsmal: dict[str, dict]) -> Svar:
-        kropp = json.dumps({"model": self.modell, "state": tilstand, "questions": sporsmal}).encode("utf-8")
+        sendt = {"model": self.modell, "state": tilstand, "questions": sporsmal}
+        kropp = json.dumps(sendt).encode("utf-8")
         foresporsel = urllib.request.Request(self.url, data=kropp, method="POST", headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
@@ -121,7 +124,7 @@ class SystemOneKlient(Beslutningsklient):
                 sannsynligheter[navn] = float(svar["score"])
         bruk = data.get("usage") or {}
         return Svar(sannsynligheter, data.get("model", self.modell), int(bruk.get("input_tokens", 0)),
-                    int(bruk.get("output_tokens", 0)), varighet, data)
+                    int(bruk.get("output_tokens", 0)), varighet, data, sendt)
 
 
 class MockKlient(Beslutningsklient):
@@ -151,7 +154,8 @@ class MockKlient(Beslutningsklient):
             sannsynligheter[navn] = round(min(0.95, 0.2 + 0.15 * treff), 3)
         sannsynligheter.update(self.ekstra_svar)  # f.eks. et svar på et spørsmål vi aldri stilte
         tokens = len(json.dumps({"state": tilstand, "questions": sporsmal}, ensure_ascii=False)) // 4
-        return Svar(sannsynligheter, self.modell, tokens, len(sporsmal) * 2, 0.0, {})
+        return Svar(sannsynligheter, self.modell, tokens, len(sporsmal) * 2, 0.0, {},
+                    {"model": self.modell, "state": tilstand, "questions": sporsmal})
 
 
 def klient_fra_miljo(leverandor: str | None = None) -> Beslutningsklient:

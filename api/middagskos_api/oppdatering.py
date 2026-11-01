@@ -9,7 +9,9 @@ Flyt (kjøres av tidsutløseren i ``function_app.py``, eller manuelt via
    (høflig klient med buffer og hastighetsbegrensning).
 3. For hver uke som ble hentet: skriv ferdig normalisert meny til ``meny/<lev>/<uke>.json``
    (leses fra bufferen fra trinn 2 – ingen ekstra kall mot leverandørene).
-4. Oppdater ``indeks.json`` og last databasen opp igjen. Rapporten lagres i ``rapporter/``.
+4. Oppdater ``indeks.json`` og last databasen opp igjen. Leverandører som ikke lenger finnes i
+   ``LEVERANDORER`` tas ut av indeksen (gamle menyfiler og databaserader slettes ikke).
+   Rapporten lagres i ``rapporter/``.
 
 Én leverandør eller uke som feiler stopper ikke resten.
 """
@@ -32,6 +34,15 @@ def _naa() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
+def _fjern_ukjente_leverandorer(indeks: dict, kjente) -> list[str]:
+    """Tar leverandører uten adapter ut av indeksen. Oppføringen (navn, uker, standardvalg) går samlet."""
+    leverandorer = indeks.setdefault("leverandorer", {})
+    borte = sorted(lev for lev in leverandorer if lev not in kjente)
+    for lev in borte:
+        del leverandorer[lev]
+    return borte
+
+
 def kjor(lager: Datalager, *, antall_uker: int | None = None, leverandorer: list[str] | None = None) -> dict:
     from middagskos import bibliotek
     from middagskos.leverandorer import LEVERANDORER
@@ -51,6 +62,10 @@ def kjor(lager: Datalager, *, antall_uker: int | None = None, leverandorer: list
             indeks = lager.les_json(INDEKS)
         except IkkeFunnet:
             indeks = {"leverandorer": {}}
+        fjernet = _fjern_ukjente_leverandorer(indeks, LEVERANDORER)
+        rapport["fjernet_fra_indeks"] = fjernet
+        if fjernet:
+            logg.info("Fjernet fra indeksen (ingen adapter lenger): %s", ", ".join(fjernet))
         publisert = []
         for rad in rapport.get("uker", []):
             if rad.get("status") != "ok":

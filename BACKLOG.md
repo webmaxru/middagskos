@@ -9,20 +9,24 @@ en konkurrerende leveranserekkefølge. Historiske datamålinger er datert separa
 
 Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert 151 uker
 (2024-W01–2026-W47), HelloFresh 112 uker (2024-W40–2026-W47), Kokkeløren 47 uker (2025-W50–2026-W47,
-3 tomme sommeruker), Oda 1 uke. Næring: 99,4 % av rettene fra leverandøren, 0,3 % beregnet, 0,3 % mangler.
+3 tomme sommeruker; leverandøren er senere tatt ut, se under), Oda 1 uke. Næring: 99,4 % av rettene
+fra leverandøren, 0,3 % beregnet, 0,3 % mangler (historiske tall som også omfatter Kokkeløren).
 
 ## Data og leverandører
 
 - [x] Beregnet næring fra ingredienser via Matvaretabellen (27.10.2026): `middagskos/matvaretabellen.py`,
       merket «beregnet». Godtlevert viste seg å ha full næring (også fett, fiber, salt) i API-et.
 - [ ] Bedre treff i Matvaretabellen: synonymlista (≈200 nøkkelord) mangler mange ferdigprodukter og
-      krydderposer (f.eks. «Kokkelørens Kerala Krydderblanding», «lett urtedressing», «piadina»-varianter),
+      krydderposer (f.eks. «lett urtedressing», «piadina»-varianter og ferdige krydderblandinger),
       og pakningsstørrelser er antatt. Median kcal-avvik 12 % mot Godtleverts egne tall. Ideer: bruk
       leverandørens egne pakningsvekter, egen synonymfil som kan redigeres uten kode, og logg de vanligste
       ukjente ingrediensene fra databasen (`rett_ingrediens` der `matvare` er tom).
-- [ ] Kokkeløren: 62 av 117 retter (53 %) i historikken fikk godkjent beregning; resten har for mange
-      ukjente ingredienser (egne krydderblandinger, pastaer, sauser). Oda: 3 av 4. Kokkeløren/Oda har ingen
-      allergener – `glutenfri`/`laktosefri` forkaster dem derfor (med mindre `godta_ukjent = true`).
+- [x] Kokkeløren tatt ut som leverandør (01.11.2026): kassen har en fast meny med tre retter, så brukeren
+      har ingenting å velge mellom. Adapteren, testene og testdataene er fjernet, og den utdaterte
+      `kokkeloren`-oppføringen i den publiserte `indeks.json` fjernes/filtreres bort. Eldre importerte
+      data og tallet fra før uttaket (62 av 117 retter hadde godkjent næringsberegning) er historikk.
+- [ ] Oda: 3 av 4 retter har godkjent næringsberegning. Oda har ingen allergener – `glutenfri`/`laktosefri`
+      forkaster dem derfor (med mindre `godta_ukjent = true`).
 - [ ] HelloFresh-detaljer (ingredienser, mengder, allergener) for hele historikken: krever ett kall per
       oppskrift. Engangsimporten tok de 300 nyeste kallene; resten (≈4 200 oppskrifter, ≈2,5 timer med
       2 s mellom kall) kan tas med `middagskos oppdater --historikk -l hellofresh --maks-detaljkall -1`
@@ -44,9 +48,15 @@ Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert
 - [x] Ferdige kostholdsfiltre i `[kosthold]` (maks_kcal, min_protein, lavkarbo, glutenfri, laktosefri,
       pescetariansk) – 27.10.2026.
 - [x] Kostholdsvalg i nettsiden som enkle kontroller (01.11.2026): nøytral profil, favoritter,
-      utelukkelser, fisk/pasta, næringsgrenser og lokale nettleserprofiler.
-- [x] KI-tekst til godkjennbare innstillinger som kan gjenbrukes uten KI, med 24 eksempeltekster
-      og full veiledning for ikke-tekniske brukere (01.11.2026).
+      utelukkelser, fisk/pasta, næringsgrenser og lokalt lagret filter.
+- [x] KI-tekst til godkjennbare innstillinger som kan gjenbrukes uten modellkall, med 24 eksempeltekster
+      og full veiledning for ikke-tekniske brukere (01.11.2026). Erstattet av flyten med ett klikk
+      (se «KI-modus»): det gamle løpet «Gjør teksten til faste valg → kryss av → Bruk disse valgene»
+      er fjernet fra nettsiden, men endepunktet `/api/tolk-onsker` finnes fortsatt.
+- [x] Pristillegg som avkrysning (01.11.2026): profilnøkkelen `unnga_tillegg` (standard på) erstatter
+      `maks_tillegg_kr` i nettsiden. Gamle lagrede profiler flyttes over (0 kr → på, andre grenser →
+      av). En bestemt kronegrense støttes ikke fra nettsiden og gir en advarsel i KI-flyten;
+      TOML-filen og kommandolinjen har fortsatt `maks_tillegg_kr`.
 - [ ] Pescetariansk/vegetar bygger på klassifisert hovedprotein; retter med «ukjent» protein forkastes.
       Bedre klassifisering (ingredienslisten) vil slippe gjennom flere riktige retter.
 - [ ] «Unngå retter vi hadde nylig» ved hjelp av databasen.
@@ -60,6 +70,24 @@ Database etter engangsimporten 27.10.2026 (lokal fil, ikke i repoet): Godtlevert
 - [x] Kvoteteller i database for sky-API-et (01.11.2026): Azure Table Storage er i produksjon.
       Kommandolinjens lokale kvoteteller er fortsatt filbasert; større samtidighet og kapasitet
       inngår i roadmapens lasttesting.
+- [x] Én knapp for KI-valg (01.11.2026): **Velg middager med KI** gjør teksten om til et vanlig filter
+      og velger middager i samme kall (`POST /velg-ki` med `tolk: true`). Avkrysningen «Lagre som filter
+      jeg kan bruke uten KI» er på fra start; nettleseren lagrer filteret (aldri teksten) og viser det
+      som «Ditt lagrede filter», med «Finn middager med filteret» og «Slett filter». Ett klikk bruker
+      høyst ett gratis KI-valg i uka, og et identisk klikk er gratis takket være bufferen. I KI-modus
+      brukes ikke de andre valgene under «Velg selv»; teksten er kilden, og bare personer, middager og
+      pristillegg hentes fra feltene over fanene.
+- [x] Utviklerpanel (01.11.2026): viser JSON til og fra beslutningsmodellen og antall tokens (input og
+      output, per kall og totalt), uten nøkler eller adresser. Azure Functions kan ikke strømme svar, så
+      oppføringene vises når serveren har svart.
+
+## Nettside
+
+- [x] Nytt, lysere og mer fargerikt design for lyst og mørkt tema (01.11.2026). Hero-seksjonen er
+      fjernet, så planleggeren ligger på første skjermbilde både på skjerm og mobil.
+- [x] To veier i planleggeren (01.11.2026): ✨ **Beskriv hva dere liker** (valgt fra start, bruker KI og
+      sier det åpent) og **Velg selv** (alltid gratis). Ordet «uten KI» brukes ikke lenger som navn på
+      en valgmodus i nettsiden.
 
 ## Lansering og juss
 

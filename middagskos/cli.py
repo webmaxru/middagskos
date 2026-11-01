@@ -203,7 +203,7 @@ def kommando_velg(args) -> int:
 
 
 def liten_meny_advarsel(meny: Ukemeny, antall: int) -> list[str]:
-    """Kokkeløren har 3 faste retter, Oda 4 tips – si fra når menyen er mindre enn ønsket antall."""
+    """Oda har bare noen få middagstips per uke – si fra når menyen er mindre enn ønsket antall."""
     n = len([r for r in meny.retter if r.navn])
     if n >= antall:
         return []

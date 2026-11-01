@@ -126,6 +126,8 @@ def test_noytral_profil_og_personlige_valg(cache):
     {"maks_kcal": float("nan")}, {"kosthold": []}, {"favoritter": ["ukjent"]},
     {"glutenfri": "false"}, {"fisk_min": 3, "antall_retter": 2},
     {"kosthold": "vegetar", "fisk_min": 1}, {"versjon": 2}, {"hemmelig_regel": True},
+    {"unnga_tillegg": "false"}, {"unnga_tillegg": 0}, {"unnga_tillegg": None},
+    {"maks_tillegg_kr": 0}, {"maks_tillegg_kr": 50},
 ])
 def test_profil_avviser_ugyldige_og_motstridende_valg(cache, profil):
     with pytest.raises(tjenester.ApiFeil) as feil:
@@ -139,6 +141,29 @@ def test_profil_kosthold_forkaster_ukjente_allergener(cache):
     with pytest.raises(tjenester.ApiFeil) as feil:
         tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": {}, "regler": {}})
     assert feil.value.status == 400
+
+
+def test_unnga_tillegg_i_skjema_regler_og_oppsummering():
+    from middagskos_api import profil
+
+    skjema = profil.skjema()
+    assert skjema["standard"]["unnga_tillegg"] is True
+    assert "maks_tillegg_kr" not in skjema["tall"] and "maks_tillegg_kr" not in skjema["standard"]
+    assert profil.til_regler({})["filter"] == {"maks_tillegg_kr": 0, "godta_ukjent_tillegg": False}
+    assert profil.til_regler({"unnga_tillegg": False})["filter"] == {"maks_tillegg_kr": -1,
+                                                                    "godta_ukjent_tillegg": True}
+    assert profil.oppsummer(profil.valider({}))[1] == "Unngår retter med pristillegg"
+    assert profil.oppsummer(profil.valider({"unnga_tillegg": False}))[1] == "Pristillegg er greit"
+
+
+@pytest.mark.parametrize("unnga", [True, False])
+def test_unnga_tillegg_styrer_om_pristilleggsretter_kan_velges(cache, unnga):
+    res = tjenester.velg_regler(cache, {"leverandor": "godtlevert",
+                                       "profil": {"unnga_tillegg": unnga, "antall_retter": 7}})
+    forkastet = {r["id"] for r in res["forkastet"]}
+    vurdert = {r["id"] for r in res["valgt"] + res["ikke_valgt"]}
+    assert ("GL-9" in forkastet) is unnga
+    assert ("GL-9" in vurdert) is (not unnga)
 
 
 class TolkKlient:
@@ -173,6 +198,7 @@ def test_tolk_onsker_blir_gjenbrukbare_regler_uten_nye_ki_kall(cache):
     assert profil["antall_retter"] == 3
     assert profil["unnga_protein"] == ["svin"]
     assert profil["favoritter"] == ["pasta"]
+    assert resultat["tomt"] is False
     assert any("ikke sikkert" in a for a in resultat["advarsler"])
     for _ in range(2):
         res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "profil": profil})
@@ -260,15 +286,128 @@ def test_tolk_validerer_for_modellkall(cache, endring, status):
     assert klient.kall == 0
 
 
+UNNGA_TILLEGG = "avoid dishes with a surcharge or extra cost."
+TILLEGG_GREIT = "extra cost has no limit."
+
+
+class Svarer:
+    """Svarer 0.99 på tolkespørsmål som slutter på en av ``ja`` og 0.01 ellers; husker spørsmålene."""
+
+    def __init__(self, *ja, utenfor=0.01):
+        self.ja, self.utenfor, self.sporsmal = ja, utenfor, {}
+
+    def vurder(self, tilstand, sporsmal):
+        from middagskos.ki.klient import Svar
+
+        self.sporsmal = sporsmal
+        verdier = {n: 0.99 if s["instructions"].endswith(self.ja) else 0.01 for n, s in sporsmal.items()}
+        verdier["utenfor"] = self.utenfor
+        return Svar(verdier, "test")
+
+
+def test_tolk_stiller_tilleggssporsmal_bare_nar_teksten_nevner_tillegg():
+    from middagskos_api import profil
+
+    def tillegg_sporsmal(onsker):
+        modell = Svarer()
+        profil.tolk(onsker, modell, profil.STANDARD)
+        return [n for n, s in modell.sporsmal.items() if n != "utenfor" and "surcharge" in s["instructions"]]
+
+    assert tillegg_sporsmal("Ingen svin. Gjerne pasta.") == []
+    for tekst in ("Vi vil ikke betale tillegg.", "Extra cost is fine.", "Ekstra kostnad går bra.", "Ingen pristillegg."):
+        assert len(tillegg_sporsmal(tekst)) == 2, tekst
+
+
+@pytest.mark.parametrize("utgangspunkt,ja,forventet,oppsummering", [
+    (True, TILLEGG_GREIT, False, "Pristillegg er greit"),
+    (False, UNNGA_TILLEGG, True, "Unngår retter med pristillegg"),
+])
+def test_tolk_tillegg_kan_slas_av_og_pa_av_teksten(utgangspunkt, ja, forventet, oppsummering):
+    from middagskos_api import profil
+
+    resultat = profil.tolk("Tillegg bestemmer vi selv.", Svarer(ja),
+                           dict(profil.STANDARD, unnga_tillegg=utgangspunkt))
+    assert resultat["profil"]["unnga_tillegg"] is forventet
+    assert oppsummering in resultat["oppsummering"]
+    assert resultat["regler"]["filter"]["maks_tillegg_kr"] == (0 if forventet else -1)
+    assert resultat["tomt"] is False
+
+
+def test_tolk_tillegg_med_to_sikre_svar_beholder_grunnvalget_og_advarer():
+    from middagskos_api import profil
+
+    resultat = profil.tolk("Tillegg er greit, men vi vil unngå tillegg.", Svarer(UNNGA_TILLEGG, TILLEGG_GREIT),
+                           dict(profil.STANDARD, unnga_tillegg=False))
+    assert resultat["profil"]["unnga_tillegg"] is False
+    assert any("Flere mulige tolkninger av «Pristillegg»" in a for a in resultat["advarsler"])
+    assert resultat["tomt"] is True
+
+
+def test_tolk_grense_i_kroner_for_tillegg_stottes_ikke():
+    from middagskos_api import profil
+
+    modell = Svarer(utenfor=0.99)
+    resultat = profil.tolk("Maks 50 kr i tillegg per rett.", modell, profil.STANDARD)
+    assert "kroner" in modell.sporsmal["utenfor"]["instructions"]
+    assert not any("maximum surcharge" in s["instructions"] for s in modell.sporsmal.values())
+    assert resultat["profil"]["unnga_tillegg"] is True
+    assert any("ikke sikkert kan lagres som faste valg" in a for a in resultat["advarsler"])
+
+
+def test_tolk_tomt_betyr_ingen_sikre_innstillinger():
+    from middagskos_api import profil
+
+    tomt = profil.tolk("Vi vil ha noe godt.", Svarer(), profil.STANDARD)
+    assert tomt["tomt"] is True
+    assert tomt["profil"] == profil.valider({})
+    assert any("Fant ingen sikre innstillinger" in a for a in tomt["advarsler"])
+    assert profil.tolk("Ingen svin.", Svarer("based on: Svin"), profil.STANDARD)["tomt"] is False
+
+
+def test_tolk_gjenbruker_bufret_tolking_og_bufrer_ikke_ufullstendige_svar(tmp_path):
+    from middagskos.ki.klient import KIFeil
+    from middagskos.nett import Hurtigbuffer
+    from middagskos_api import profil
+
+    args = {"buffer": Hurtigbuffer(tmp_path), "leverandor": "godtlevert", "uke": UKE}
+    klient = TolkKlient()
+    forste = profil.tolk("Tre middager. Ingen svin.", klient, profil.STANDARD, **args)
+    andre = profil.tolk("Tre middager. Ingen svin.", klient, profil.STANDARD, **args)
+    assert klient.kall == 1
+    assert (forste["ki"]["fra_buffer"], andre["ki"]["fra_buffer"]) == (False, True)
+    assert (forste["ki"]["input_tokens"], andre["ki"]["input_tokens"]) == (100, 0)
+    assert andre["profil"] == forste["profil"]
+    ufullstendig = TolkKlient(ufullstendig=True)
+    for _ in range(2):
+        with pytest.raises(KIFeil):
+            profil.tolk("Pasta.", ufullstendig, profil.STANDARD, **args)
+    assert ufullstendig.kall == 2
+
+
 def test_velg_regler_med_kosthold(cache):
     toml = '[husholdning]\nantall_retter = 5\n[kosthold]\nmaks_kcal = 1\n'
     res = tjenester.velg_regler(cache, {"leverandor": "godtlevert", "uke": UKE, "regler_toml": toml})
     assert res["valgt"] == []  # ingen retter under 1 kcal (eller uten kjent næring)
 
 
-def test_alle_fire_leverandorer_kjennes(cache):
-    for lev in ("godtlevert", "hellofresh", "kokkeloren", "oda"):
+def test_alle_tre_leverandorer_kjennes(cache):
+    for lev in ("godtlevert", "hellofresh", "oda"):
         assert tjenester._leverandor(lev) == lev
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester._leverandor("kokkeloren")
+    assert feil.value.status == 400
+    assert "kokkeloren" not in feil.value.melding.split("Gyldige:")[1]
+
+
+def test_uker_tar_ikke_med_leverandorer_uten_adapter(lager):
+    indeks = lager.les_json(INDEKS)
+    indeks["leverandorer"]["kokkeloren"] = {"navn": "Kokkeløren", "uker": {UKE: {}}, "standard": UKE}
+    lager.skriv_json(INDEKS, indeks)
+    cache = Minnecache(lager)
+    assert set(tjenester.uker(cache)["leverandorer"]) == {"godtlevert"}
+    assert tjenester.uker(cache)["leverandorer"]["godtlevert"]["standard"] == UKE
+    assert "kokkeloren" in cache.les_json(INDEKS)["leverandorer"]  # den delte indeksen endres ikke
+    assert tjenester.uker(Minnecache(LokaltLager(lager.mappe / "tom")))["leverandorer"] == {}
 
 
 def test_velg_regler_ugyldig_toml(cache):
@@ -309,19 +448,282 @@ def test_velg_ki_validerer_input(cache):
         assert feil.value.status == status
 
 
+@pytest.fixture
+def buffer(tmp_path, monkeypatch):
+    monkeypatch.setenv("MIDDAGSKOS_BUFFER", str(tmp_path / "buffer"))
+    return tmp_path / "buffer"
+
+
+class KombiKlient:
+    """Stub for hele KI-flyten: svarer på tolkingen («household_text») og på vurderingen av rettene."""
+
+    navn = "stub"
+    modell = "stub-decision"
+
+    def __init__(self, *, ja=("based on: Svin", "dinners: 3"), tolk_feil="", ufullstendig=False, velg_feil=False):
+        self.kall = []
+        self.ja, self.tolk_feil, self.ufullstendig, self.velg_feil = ja, tolk_feil, ufullstendig, velg_feil
+
+    def vurder(self, tilstand, sporsmal):
+        from middagskos.ki.klient import KIFeil, Svar
+
+        if "household_text" in tilstand:
+            self.kall.append("tolk")
+            if self.tolk_feil:
+                raise KIFeil(self.tolk_feil)
+            verdier = {n: 0.99 if s["instructions"].endswith(self.ja) else 0.01 for n, s in sporsmal.items()}
+            verdier["utenfor"] = 0.01
+            if self.ufullstendig:
+                del verdier["utenfor"]
+            return Svar(verdier, self.modell, 100, 10, 0.25,
+                        foresporsel={"model": self.modell, "state": tilstand, "questions": sporsmal})
+        self.kall.append("velg")
+        if self.velg_feil:
+            raise KIFeil("Modellen er utilgjengelig.")
+        verdier = {n: 0.9 if "laks" in s["instructions"].lower() else 0.1 for n, s in sporsmal.items()}
+        return Svar(verdier, self.modell, 1000, 100, 0.5)  # uten foresporsel: sporet bygger den selv
+
+
+KI_NOKLER = {"modell", "input_tokens", "output_tokens", "kostnad_usd", "fra_buffer", "antall_sporsmal",
+             "varighet_s", "gjenstaende_gratis"}
+BRUKER = "kombi-bruker-1"
+
+
+def _kombi(**ekstra):
+    return {"leverandor": "godtlevert", "uke": UKE, "bruker": BRUKER, "tolk": True,
+            "onsker": "Tre middager. Ingen svin. Vi elsker laks.", **ekstra}
+
+
+def _vakt(gratis=3):
+    return KvoteVakt(Minnetellere(), gratis_per_uke=gratis, maks_per_ip=0, maks_per_dogn=0)
+
+
+def test_velg_ki_med_tolking_gir_valg_filter_og_en_kvoteenhet(cache, buffer):
+    from middagskos.ki.klient import pris_per_million
+    from middagskos_api import profil
+
+    klient, vakt = KombiKlient(), _vakt()
+    res = tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)
+    assert klient.kall == ["tolk", "velg"]
+    assert res["modus"] == "ki"
+    valgte = [v["id"] for v in res["valgt"]]
+    assert len(valgte) == 3 and "GL-1" in valgte
+    assert not {"GL-6", "GL-9"} & set(valgte)  # svin og pristillegg er harde filtre
+    assert set(res["filter"]) == {"profil", "oppsummering", "advarsler", "tomt"}
+    assert res["filter"]["profil"] == {**profil.STANDARD, "antall_retter": 3, "unnga_protein": ["svin"]}
+    assert "Unngår retter med pristillegg" in res["filter"]["oppsummering"]
+    assert res["filter"]["tomt"] is False
+    ki = res["info"]["ki"]
+    assert set(ki) == KI_NOKLER
+    assert (ki["input_tokens"], ki["output_tokens"], ki["fra_buffer"]) == (1100, 110, False)
+    assert ki["varighet_s"] == pytest.approx(0.75)
+    assert ki["modell"] == "stub-decision"
+    assert ki["kostnad_usd"] == pytest.approx(1100 / 1_000_000 * pris_per_million())
+    assert ki["gjenstaende_gratis"] == 2 == vakt.gjenstaar(BRUKER, UKE)  # bare én enhet for begge kallene
+    json.dumps(res, ensure_ascii=False)
+
+    igjen = tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)
+    assert klient.kall == ["tolk", "velg"]  # samme klikk én gang til: ingen modellkall
+    assert [v["id"] for v in igjen["valgt"]] == valgte
+    assert igjen["filter"] == res["filter"]
+    assert (igjen["info"]["ki"]["fra_buffer"], igjen["info"]["ki"]["input_tokens"]) == (True, 0)
+    assert igjen["info"]["ki"]["gjenstaende_gratis"] == 2
+
+
+def test_velg_ki_med_tolking_sjekker_kvoten_for_ekte_modellkall(cache, buffer):
+    klient, vakt = KombiKlient(), _vakt(1)
+    tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)
+    assert vakt.gjenstaar(BRUKER, UKE) == 0
+    igjen = tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)  # bufret: koster ingenting
+    assert igjen["info"]["ki"]["fra_buffer"] is True
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_ki(cache, _kombi(onsker="Fire middager. Ingen svin."), vakt, lambda: klient)
+    assert feil.value.status == 429
+    assert "«Velg selv»" in feil.value.melding and "regelmodus" not in feil.value.melding
+    assert klient.kall == ["tolk", "velg"]  # kvoten er brukt opp, så ingen nye modellkall
+
+
+def test_velg_ki_med_tolking_bufret_tolking_og_nytt_valg_koster_en_enhet(cache, buffer):
+    klient, vakt = KombiKlient(), _vakt()
+    tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)
+    res = tjenester.velg_ki(cache, _kombi(unnga_tillegg=False, logg=True), vakt, lambda: klient)
+    assert klient.kall == ["tolk", "velg", "velg"]  # samme tekst: tolkingen er bufret, valget er nytt
+    ki = res["info"]["ki"]
+    assert [post["fra_buffer"] for post in ki["logg"]] == [True, False]
+    assert (ki["fra_buffer"], ki["input_tokens"], ki["output_tokens"]) == (False, 1000, 100)
+    assert vakt.gjenstaar(BRUKER, UKE) == 1
+
+
+@pytest.mark.parametrize("unnga", [True, False])
+def test_velg_ki_med_tolking_bruker_filteret_som_harde_regler(cache, buffer, unnga):
+    res = tjenester.velg_ki(cache, _kombi(unnga_tillegg=unnga, logg=True), _vakt(), lambda: KombiKlient())
+    spurt = json.dumps(res["info"]["ki"]["logg"][-1]["foresporsel"]["questions"], ensure_ascii=False)
+    assert ("Entrecôte" in spurt) is (not unnga)  # pristilleggsretten blir bare vurdert når tillegg er greit
+    assert "Indrefilet av svin" not in spurt  # «Ingen svin» i teksten er et hardt filter
+    assert res["filter"]["profil"]["unnga_tillegg"] is unnga
+
+
+@pytest.mark.parametrize("feil,tokens,trinn", [
+    ({"ufullstendig": True}, 1100, ["tolk", "velg"]),
+    ({"tolk_feil": "Tolkemodellen er nede."}, 1000, ["velg"]),
+])
+def test_velg_ki_med_tolking_faller_tilbake_til_grunnvalg(cache, buffer, feil, tokens, trinn):
+    from middagskos_api import profil
+
+    klient, vakt = KombiKlient(**feil), _vakt()
+    res = tjenester.velg_ki(cache, _kombi(porsjoner=2, antall_retter=4, unnga_tillegg=False, logg=True), vakt,
+                            lambda: klient)
+    assert res["modus"] == "ki" and res["porsjoner"] == 2 and len(res["valgt"]) == 4
+    assert res["filter"]["tomt"] is True
+    assert res["filter"]["advarsler"] == [
+        "Vi klarte ikke å gjøre teksten om til et vanlig filter denne gangen, så ingenting kan lagres. "
+        "KI valgte likevel ut fra ordene dine."]
+    assert res["filter"]["profil"] == {**profil.STANDARD, "porsjoner": 2, "antall_retter": 4, "unnga_tillegg": False}
+    assert res["filter"]["oppsummering"] == profil.oppsummer(res["filter"]["profil"])
+    assert res["info"]["ki"]["input_tokens"] == tokens
+    assert [post["trinn"] for post in res["info"]["ki"]["logg"]] == trinn
+    assert vakt.gjenstaar(BRUKER, UKE) == 2  # én enhet, selv om tolkingen mislyktes
+
+
+@pytest.mark.parametrize("nevnt,brukt", [(6, 4), (2, 2)])
+def test_velg_ki_med_tolking_beholder_porsjoner_menyen_ikke_har_retter_for(cache, buffer, nevnt, brukt):
+    klient = KombiKlient(ja=(f"people: {nevnt}",))
+    res = tjenester.velg_ki(cache, _kombi(onsker=f"Vi er {nevnt} personer."), _vakt(), lambda: klient)
+    assert res["porsjoner"] == brukt and res["filter"]["profil"]["porsjoner"] == brukt
+    advarsler = [a for a in res["filter"]["advarsler"] if "personer" in a]
+    if nevnt != brukt:
+        assert advarsler == [f"Teksten nevner {nevnt} personer, men denne menyen har ikke retter for det. "
+                             f"Vi beholdt {brukt} personer."]
+        assert res["filter"]["tomt"] is True  # ingenting nytt igjen å lagre
+    else:
+        assert advarsler == [] and res["filter"]["tomt"] is False
+
+
+def test_velg_ki_med_tolking_uten_retter_igjen_gir_tomt_utvalg_og_teller_tolkingen(cache, buffer):
+    nei_til_alt = tuple(f"based on: {navn}" for navn in ("Svin", "Storfe", "Kylling", "Fisk og sjømat",
+                                                         "Vegetarretter"))
+    klient, vakt = KombiKlient(ja=nei_til_alt), _vakt()
+    kropp = _kombi(onsker="Ingen svin, storfe, kylling, fisk eller vegetar.", logg=True)
+    res = tjenester.velg_ki(cache, kropp, vakt, lambda: klient)
+    assert klient.kall == ["tolk"]  # uten kandidater er det ingenting å spørre modellen om
+    assert res["modus"] == "ki" and res["valgt"] == [] and len(res["forkastet"]) == len(RETTER)
+    assert res["advarsler"][0].startswith("Ingen retter på denne menyen passer filteret")
+    assert len(res["filter"]["profil"]["unnga_protein"]) == 5 and res["filter"]["tomt"] is False
+    ki = res["info"]["ki"]
+    assert (ki["modell"], ki["input_tokens"], ki["antall_sporsmal"], ki["gjenstaende_gratis"]) == (
+        "stub-decision", 100, 0, 2)  # tolkingen var et ekte modellkall og teller som ett valg
+    assert [post["trinn"] for post in ki["logg"]] == ["tolk"]
+    igjen = tjenester.velg_ki(cache, kropp, vakt, lambda: klient)  # samme tekst igjen er bufret og gratis
+    assert klient.kall == ["tolk"] and igjen["info"]["ki"]["gjenstaende_gratis"] == 2
+
+
+def test_velg_ki_med_tolking_koster_ingenting_naar_valget_feiler(cache, buffer):
+    klient, vakt = KombiKlient(velg_feil=True), _vakt()
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_ki(cache, _kombi(), vakt, lambda: klient)
+    assert feil.value.status == 502 and "KI-modus feilet" in feil.value.melding
+    assert vakt.gjenstaar(BRUKER, UKE) == 3
+
+
+def test_velg_ki_med_tolking_logg_viser_begge_modellkall_uten_hemmeligheter(cache, buffer):
+    klient, kropp = KombiKlient(), _kombi(logg=True)
+    res = tjenester.velg_ki(cache, kropp, _vakt(), lambda: klient)
+    logg = res["info"]["ki"]["logg"]
+    assert [post["trinn"] for post in logg] == ["tolk", "velg"]
+    tolk, velg = logg
+    assert tolk["tittel"] == "Tolker ønskene dine"
+    assert velg["tittel"] == f"Vurderer {len(velg['foresporsel']['questions'])} retter"
+    for post in logg:
+        assert set(post) == {"trinn", "tittel", "modell", "fra_buffer", "varighet_s", "input_tokens",
+                             "output_tokens", "foresporsel", "svar"}
+        assert set(post["foresporsel"]) == {"model", "state", "questions"}
+        assert post["foresporsel"]["model"] == post["svar"]["model"] == post["modell"] == "stub-decision"
+        assert set(post["svar"]) == {"model", "answers", "usage"}
+        assert set(post["svar"]["answers"]) == set(post["foresporsel"]["questions"])
+        assert all(a["type"] == "noul" and 0 <= a["noul"] <= 1 for a in post["svar"]["answers"].values())
+        assert post["svar"]["usage"] == {"input_tokens": post["input_tokens"],
+                                         "output_tokens": post["output_tokens"]}
+    assert tolk["foresporsel"]["state"]["household_text"] == kropp["onsker"]
+    assert velg["foresporsel"]["state"]["husholdningens_onsker"] == kropp["onsker"]
+    assert [(p["fra_buffer"], p["input_tokens"], p["output_tokens"], p["varighet_s"]) for p in logg] == [
+        (False, 100, 10, 0.25), (False, 1000, 100, 0.5)]
+    serialisert = json.dumps(logg, ensure_ascii=False)
+    for hemmelig in ("http", "Authorization", "api-key", "Bearer", "bruker", BRUKER):
+        assert hemmelig not in serialisert
+
+    igjen = tjenester.velg_ki(cache, kropp, _vakt(), lambda: klient)
+    logg2 = igjen["info"]["ki"]["logg"]
+    assert all(p["fra_buffer"] and p["input_tokens"] == p["output_tokens"] == 0 for p in logg2)
+    assert [p["foresporsel"] for p in logg2] == [p["foresporsel"] for p in logg]
+    assert [p["svar"]["answers"] for p in logg2] == [p["svar"]["answers"] for p in logg]
+    assert klient.kall == ["tolk", "velg"]
+    assert "logg" not in tjenester.velg_ki(cache, _kombi(logg=False), _vakt(), lambda: klient)["info"]["ki"]
+
+
+@pytest.mark.parametrize("endring", [
+    {"profil": {}}, {"regler": {}}, {"regler_toml": "[husholdning]\nantall_retter = 2\n"},
+    {"tolk": "ja"}, {"tolk": 1}, {"logg": "true"}, {"unnga_tillegg": "true"}, {"unnga_tillegg": 1},
+    {"antall_retter": 0}, {"antall_retter": 8}, {"antall_retter": True}, {"antall_retter": "3"},
+    {"antall_retter": 2.5}, {"porsjoner": 0}, {"porsjoner": 7}, {"porsjoner": "4"},
+])
+def test_velg_ki_med_tolking_validerer_nye_felt_for_modellkall(cache, buffer, endring):
+    klient = KombiKlient()
+    with pytest.raises(tjenester.ApiFeil) as feil:
+        tjenester.velg_ki(cache, _kombi(**endring), _vakt(), lambda: klient)
+    assert feil.value.status == 400
+    assert klient.kall == []
+
+
+def test_velg_ki_uten_tolk_er_uendret_og_stotter_logg_og_grunnvalg(cache, buffer):
+    kropp = {"leverandor": "godtlevert", "uke": UKE, "onsker": "Vi liker laks og storfe.", "bruker": BRUKER}
+    klient, vakt = KombiKlient(), _vakt()
+    res = tjenester.velg_ki(cache, kropp, vakt, lambda: klient)
+    assert klient.kall == ["velg"]
+    assert res["modus"] == "ki" and "filter" not in res
+    assert set(res["info"]["ki"]) == KI_NOKLER  # ingen «logg» uten ønske om det
+    assert res["info"]["ki"]["gjenstaende_gratis"] == 2
+    tjenester.velg_ki(cache, dict(kropp, tolk=False), vakt, lambda: klient)
+    assert klient.kall == ["velg"]  # «tolk: false» er det samme som å utelate feltet; svaret er bufret
+    for unnga in (True, False):
+        res = tjenester.velg_ki(cache, dict(kropp, onsker=f"Gryter og suppe {unnga}", antall_retter=2,
+                                            unnga_tillegg=unnga, logg=True), vakt, lambda: klient)
+        assert len(res["valgt"]) == 2
+        assert [post["trinn"] for post in res["info"]["ki"]["logg"]] == ["velg"]
+        spurt = json.dumps(res["info"]["ki"]["logg"][0]["foresporsel"]["questions"], ensure_ascii=False)
+        assert ("Entrecôte" in spurt) is (not unnga)
+    for endring in ({"antall_retter": 9}, {"unnga_tillegg": "nei"}, {"logg": 1}, {"tolk": "false"}):
+        with pytest.raises(tjenester.ApiFeil) as feil:
+            tjenester.velg_ki(cache, dict(kropp, **endring), vakt, lambda: klient)
+        assert feil.value.status == 400
+
+
+def test_velg_ki_med_tolking_virker_med_mockklienten(cache, buffer):
+    res = tjenester.velg_ki(cache, _kombi(onsker="Vi liker laks.", logg=True), _vakt(), _mock)
+    assert res["modus"] == "ki" and res["valgt"]
+    assert [post["trinn"] for post in res["info"]["ki"]["logg"]] == ["tolk", "velg"]
+    assert res["info"]["ki"]["input_tokens"] > 0 and res["info"]["ki"]["modell"] == "mock-1"
+    json.dumps(res, ensure_ascii=False)
+
+
 def test_kvote_ip_og_dogn():
     tellere = Minnetellere()
     idag = dt.date(2026, 11, 2)
     a = KvoteVakt(tellere, "1.2.3.4", gratis_per_uke=5, maks_per_ip=2, maks_per_dogn=3, idag=idag)
     a.registrer("bruker-a", UKE)
     a.registrer("bruker-b", UKE)
-    with pytest.raises(KvoteOverskredet):  # samme IP, ny «bruker»
+    with pytest.raises(KvoteOverskredet) as ip_feil:  # samme IP, ny «bruker»
         a.sjekk("bruker-c", UKE)
     b = KvoteVakt(tellere, "5.6.7.8", gratis_per_uke=5, maks_per_ip=2, maks_per_dogn=3, idag=idag)
     b.registrer("bruker-d", UKE)
-    with pytest.raises(KvoteOverskredet):  # globalt døgntak nådd (3)
+    with pytest.raises(KvoteOverskredet) as dogn_feil:  # globalt døgntak nådd (3)
         b.sjekk("bruker-e", UKE)
     assert a.gjenstaar("bruker-a", UKE) == 4
+    uke_vakt = KvoteVakt(Minnetellere(), gratis_per_uke=1, maks_per_ip=0, maks_per_dogn=0)
+    uke_vakt.registrer("bruker-f", UKE)
+    with pytest.raises(KvoteOverskredet) as uke_feil:
+        uke_vakt.sjekk("bruker-f", UKE)
+    for feil in (ip_feil, dogn_feil, uke_feil):  # «Velg selv» er alltid gratis og navngis slik
+        assert "«Velg selv»" in str(feil.value) and "regelmodus" not in str(feil.value)
 
 
 def test_ip_lagres_ikke_i_klartekst():

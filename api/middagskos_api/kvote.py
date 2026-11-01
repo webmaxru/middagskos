@@ -131,13 +131,13 @@ class KvoteVakt:
         if self.gjenstaar(bruker, uke) <= 0:
             raise KvoteOverskredet(
                 f"Gratiskvoten på {self.gratis_per_uke} KI-valg for {uke} er brukt opp. "
-                "Prøv igjen neste uke, eller bruk regelmodus (uten KI), som alltid er gratis.")
+                "Prøv igjen neste uke, eller bruk «Velg selv», som alltid er gratis.")
         if self.ip_nokkel and self.maks_per_ip > 0 and self.tellere.hent(uke, self.ip_nokkel) >= self.maks_per_ip:
             raise KvoteOverskredet("For mange KI-valg fra denne nettverksadressen denne uka. "
-                                   "Regelmodus (uten KI) virker fortsatt.")
+                                   "«Velg selv» virker fortsatt og er alltid gratis.")
         if self.maks_per_dogn > 0 and self.tellere.hent(self.dogn, "dogn") >= self.maks_per_dogn:
             raise KvoteOverskredet("KI-modus har nådd dagens tak for hele tjenesten. Prøv igjen i morgen, "
-                                   "eller bruk regelmodus (uten KI).")
+                                   "eller bruk «Velg selv», som alltid er gratis.")
 
     def registrer(self, bruker: str, uke: str) -> int:
         antall = self.tellere.ok(uke, self._bruker(bruker))

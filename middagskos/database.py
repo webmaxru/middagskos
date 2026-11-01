@@ -3,7 +3,7 @@
 Tabeller (stabile ID-er: rett-ID er leverandørens egen oppskrifts-ID med prefiks,
 f.eks. ``GL-133865`` eller ``HF-6a95a1ea…``):
 
-* ``leverandor``      – godtlevert, hellofresh, kokkeloren, oda
+* ``leverandor``      – godtlevert, hellofresh, oda
 * ``uke``             – ISO-uke per leverandør, når den sist ble hentet (``status``: ok/tom)
 * ``rett``            – én rad per rett (navn, protein, tilbehør, lenke, bilde …)
 * ``meny``            – hvilke retter som var på menyen hvilken uke, med tillegg per porsjonsstørrelse

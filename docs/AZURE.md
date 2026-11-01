@@ -111,11 +111,15 @@ Til sammenligning (samme last, 100 000 brukere): Container Apps med én replika 
 begge 0,042 USD per million input-tokens (output er gratis). Det gir ≈ 2,7–6,4 USD/mnd ved 1 000
 brukere, 27–64 USD ved 10 000 og 270–640 USD ved 100 000, hvis *alle* valg bruker KI. Bufrede svar
 (samme meny + samme ønsker) koster ingenting, og gratiskvoten (standard 3 per uke) setter et tak.
+Et KI-valg består nå av to modellkall: tolkingen av teksten og vurderingen av rettene. Tolkingen har færre
+spørsmål enn vurderingen (ett per rett) og er ikke regnet inn i anslagene.
 
 ### Innebygde kostnadsbremser
 - `maksInstanser` (standard 10): taket på antall Flex-instanser.
-- `kiGratisPerUke`, `kiMaksPerIpPerUke`, `kiMaksPerDogn`: KI-kall per bruker, per IP og globalt.
-  Med 5 000 per døgn og ~15 000 tokens per kall blir maks KI-kostnad ≈ 3 USD/døgn *(anslag)*.
+- `kiGratisPerUke`, `kiMaksPerIpPerUke`, `kiMaksPerDogn`: KI-valg per bruker, per IP og globalt. Ett klikk
+  er ett valg, også når det gjør to modellkall.
+  Med 5 000 per døgn og ~15 000 tokens per vurdering blir maks KI-kostnad ≈ 3 USD/døgn *(anslag, tolkingen
+  kommer i tillegg)*.
 - Log Analytics med daglig tak på 0,15 GB og 30 dagers oppbevaring (inkludert i prisen).
   Application Insights med 10 % sampling, i tillegg til adaptiv sampling i `host.json`.
 - Budsjett med e-postvarsel ved 80 % faktisk og 100 % prognose (standard 10 USD/mnd).
@@ -203,8 +207,8 @@ az functionapp config appsettings set -g $RG -n $FUNKSJON --settings MIDDAGSKOS_
 az functionapp restart -g $RG -n $FUNKSJON
 ```
 Sett også `kiLeverandor = 'typesafe'` i `infra/main.bicepparam`, slik at neste utrulling ikke stiller den
-tilbake til `mock`. Uten hemmeligheten i Key Vault svarer KI-modus med en tydelig feilmelding, og
-regelmodus virker som normalt.
+tilbake til `mock`. Uten hemmeligheten i Key Vault svarer «Velg middager med KI» med en tydelig feilmelding,
+og «Velg selv» virker som normalt.
 
 ### 3.6 GitHub → Azure uten passord (OIDC)
 Opprett en app-registrering med en «federated credential» som bare stoler på arbeidsflyter i
@@ -444,22 +448,47 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 | Metode og sti | Beskrivelse |
 |---|---|
 | `GET /api/helse` | Status, versjoner, hvilken KI-leverandør som er satt |
-| `GET /api/uker` | `indeks.json`: uker per leverandør og hvilken som er «neste» |
+| `GET /api/uker` | `indeks.json`: uker per leverandør og hvilken som er «neste». Bare leverandører API-et har adapter for (Godtlevert, HelloFresh og Oda) tas med, så gamle oppføringer i den publiserte indeksen vises ikke |
 | `GET /api/meny/{leverandor}/{uke}` | Ukemenyen. `uke` = `2026-W45` eller `neste` |
-| `POST /api/velg` | Regelmodus. Kropp: `{leverandor, uke?, porsjoner?, regler_toml? \| regler?}`. Uten regler brukes `eksempler/regler.toml` |
-| `POST /api/velg-ki` | KI-modus. Kropp: `{leverandor, uke?, porsjoner?, onsker, bruker}`. 429 når kvoten er brukt opp |
+| `POST /api/velg` | «Velg selv»: alltid gratis, uten modellkall og uten kvote. Kropp: `{leverandor, uke?, porsjoner?, profil? \| regler_toml? \| regler?}`. Uten regler brukes `eksempler/regler.toml` |
+| `POST /api/velg-ki` | «Velg middager med KI», hele flyten i ett kall. Kropp: `{leverandor, uke?, onsker, bruker, tolk?, porsjoner?, antall_retter?, unnga_tillegg?, logg?}`, se under. 429 når kvoten er brukt opp |
 | `GET /api/innstillinger` | Versjonert skjema, nøytral standardprofil og tillatte valg for nettsiden |
-| `POST /api/tolk-onsker` | `{leverandor, uke?, onsker, bruker, profil?}` → foreslått profil, regelkonfigurasjon, oppsummering og advarsler. Ett forsøk bruker KI-kvote |
+| `POST /api/tolk-onsker` | `{leverandor, uke?, onsker, bruker, profil?}` → foreslått profil, regelkonfigurasjon, oppsummering og advarsler. Ett forsøk bruker KI-kvote. Støttes fortsatt, men nettsiden bruker `tolk` på `/velg-ki` i stedet |
 | `GET /api/kvote?bruker=…` | Gjenstående gratis KI-valg denne uka |
 | `POST /api/oppdater` | Kjører oppdateringen nå (krever funksjonsnøkkel) |
 
-`/velg` og `/velg-ki` støtter også `profil`, det versjonerte objektet fra `/innstillinger`.
+**`POST /api/velg-ki`** gjør hele KI-flyten i ett kall (flyt, buffer og kvote: [KI.md](KI.md)):
+
+- **Kropp:** `tolk` (`true`/`false`) slår på ett-klikksflyten. KI gjør da først teksten om til et validert
+  filter og vurderer så rettene som slipper gjennom det. Filteret er harde krav og tak, og KI-vurderingen
+  avgjør utvalget. `porsjoner` (1–6), `antall_retter` (1–7) og `unnga_tillegg` er grunnvalg som gjelder der
+  teksten ikke sier noe annet. `logg: true` legger modellkallene ved svaret.
+- **Svar:** det samme som fra `/velg`, pluss `filter` = `{profil, oppsummering, advarsler, tomt}` og
+  `info.ki` = `{modell, input_tokens, output_tokens, kostnad_usd, varighet_s, fra_buffer, antall_sporsmal,
+  gjenstaende_gratis}`, summert over begge modellkallene (`fra_buffer` er bare `true` når alle kom fra
+  bufferen). `filter.profil` kan sendes rett til `/velg`; `tomt: true` betyr at ingen sikre innstillinger ble
+  funnet, så det er ingenting å lagre. Med `logg: true` har `info.ki` også `logg`, se
+  [Sporing av modellkall](KI.md#sporing-av-modellkall). Loggen viser det som ble sendt til modellen og det
+  den svarte, aldri URL, headere eller nøkler.
+- **Kvote:** sjekkes rett før det første *ekte* modellkallet, og ett valg registreres bare hvis minst ett
+  ekte kall ble gjort og svaret ble levert. Et identisk klikk på nytt kommer fra bufferen og koster
+  ingenting. Brukt opp kvote gir 429 før modellen kalles, og feil i vurderingen gir 502 uten å bruke kvote.
+- **Feil og tomme utfall:** feiler tolkingen, brukes grunnvalgene (`filter.tomt` er `true`, med en advarsel).
+  Slipper filteret ikke gjennom noen retter, svarer API-et 200 med tom `valgt` og en advarsel i stedet for å
+  be KI vurdere ingenting. `tolk: true` sammen med `profil`, `regler` eller `regler_toml` gir 400, og det
+  samme gjør ugyldige verdier. Uten `tolk` er oppførselen som før.
+
+`/velg` og (uten `tolk`) `/velg-ki` støtter også `profil`, det versjonerte objektet fra `/innstillinger`.
 Profilen valideres og oversettes deterministisk til regelmotoren. Ikke send `profil` sammen med
-`regler`/`regler_toml`. Eldre API-kall uten profil beholder tidligere standardoppførsel; den nye
-nettsiden sender alltid en eksplisitt profil og bruker ikke familiens eksempelregler.
+`regler`/`regler_toml`. Pristillegg er et av/på-valg: `unnga_tillegg` (standard `true`, retter med
+pristillegg velges bort; `false`, tillegg er greit). Den gamle kronegrensen `maks_tillegg_kr` finnes ikke
+lenger i profilen og avvises. Eldre API-kall uten profil beholder tidligere standardoppførsel. Nettsiden
+sender en eksplisitt profil under «Velg selv», bruker `tolk` under «Velg middager med KI» og bruker ikke
+familiens eksempelregler.
 
 Frontend-workflowen versjonerer JS/CSS-lenker med commit-SHA og venter på et kompatibelt
-`/api/innstillinger` før publisering. HTML, JS og CSS revalideres i nettleseren for å unngå
+`/api/innstillinger` (profilversjon 1 med `unnga_tillegg`) før publisering, slik at den nye nettsiden aldri
+publiseres mot et gammelt API. HTML, JS og CSS revalideres i nettleseren for å unngå
 gamle filer etter utrulling. Ingen infrastruktur- eller modellendring er nødvendig for denne UX-en.
 Veiledning og lokal lagring: [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md).
 
@@ -509,8 +538,10 @@ Produksjonskontroll 01.11.2026, etter UX-utgaven med API `b3b9361` og nettside `
 |---|---|---|---|
 | Godtlevert | 2026-W46–W48 | 150 | 5 |
 | HelloFresh | 2026-W46–W48 | 58 | 5 |
-| Kokkeløren | 2026-W46–W48 | 3 | 3 |
 | Oda | 2026-W44 (inneværende tips) | 4 | 4 |
+
+Kokkeløren var også med i kontrollen (3 retter per uke, ingenting å velge mellom). Den er fjernet etter
+kontrollen og vises ikke lenger.
 
 Nettsiden starter nå uten de gamle familiespesifikke filtrene. Små menyer kan fortsatt gi færre
 enn fem forslag, og personlige filtre kan redusere antallet videre. Nettsiden varsler om dette.
@@ -518,7 +549,7 @@ Oda har ikke de samme salgsukene som matkassene.
 
 En ekte Edge/Chromium-nettleser mot produksjon bekreftet følgende:
 
-- Alle fire leverandørene ga menykontrollerte retter uten pristillegg i regelmodus.
+- Alle leverandørene i kontrollen ga menykontrollerte retter uten pristillegg med nettsidens nøytrale valg.
 - Ett av de 24 teksteksemplene ble tolket av Decision-1 til to personer, tre middager, uten svin,
   og preferanse for supper/gryter. Ingen uomtalt utelukkelse av storfe ble lagt til.
 - Forslaget krevde uttrykkelig gjennomlesing før bruk. Egen lagring, sideomlasting og nytt
@@ -534,11 +565,16 @@ En ekte Edge/Chromium-nettleser mot produksjon bekreftet følgende:
 - Publiserte nettleserfiler hadde commit-versjonerte adresser og `Cache-Control: no-cache`.
   `POST /api/oppdater` uten nøkkel svarte 401.
 
+Endret etter denne kontrollen: Kokkeløren er fjernet, pristillegg er et av/på-valg (`unnga_tillegg`) i
+stedet for en kronegrense, og «Velg middager med KI» gjør tolking og vurdering i ett kall (`/velg-ki` med
+`tolk`). Punktene over om å godta et forslag og «maks 50 kr tillegg» beskriver utgaven før dette, og
+kontrollen er ikke gjentatt.
+
 CI kjørte **151 tester**: 103 for kjernen, 42 for API-et og 6 nettlesertester, i tillegg til
 JavaScript-syntaks, JSON-kontroll og Bicep-bygg/lint. Nettlesertestene dekker også manglende treff,
 feil/kvote, blokkert eller skadet lokal lagring, sletting og tastaturnavigasjon.
-Konvertering er fortsatt begrenset til synlige innstillinger; usikre eller ustøttede ønsker må
-kontrolleres, og blir ikke automatisk håndhevet uten KI. Se [brukerveiledningen](BRUKERVEILEDNING.md).
+Tolkingen er fortsatt begrenset til synlige innstillinger; usikre eller ustøttede ønsker gir en advarsel og
+blir ikke håndhevet av filteret. Se [brukerveiledningen](BRUKERVEILEDNING.md).
 
 Sporbare, vellykkede kjøringer:
 [CI](https://github.com/webmaxru/middagskos/actions/runs/41261121341),

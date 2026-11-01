@@ -43,8 +43,8 @@ def rett(id_="X-1", **kw) -> Rett:
 
 
 class TestRegister(unittest.TestCase):
-    def test_alle_fire_leverandorer_er_registrert(self):
-        self.assertEqual(set(LEVERANDORER), {"godtlevert", "hellofresh", "kokkeloren", "oda"})
+    def test_alle_tre_leverandorer_er_registrert(self):
+        self.assertEqual(set(LEVERANDORER), {"godtlevert", "hellofresh", "oda"})
 
     def test_stabile_symboler(self):
         for navn in ("oppdater", "hent_meny", "EKSEMPEL_REGLER"):
@@ -75,8 +75,7 @@ class TestAlleOgSmaaMenyer(unittest.TestCase):
         self.assertEqual(kode, 0, feil)
         self.assertIn("Advarsel: hopper over Oda", feil)
         lev = {d["leverandor"] for d in json.loads(ut)["per_leverandor"]}
-        self.assertLessEqual({"godtlevert", "hellofresh", "kokkeloren"}, lev)
-        self.assertNotIn("oda", lev)
+        self.assertEqual(lev, {"godtlevert", "hellofresh"})
 
     def test_alle_hopper_over_tom_meny(self):
         tom = Ukemeny("oda", IsoUke(2026, 45), [], merknader=[])
@@ -89,9 +88,13 @@ class TestAlleOgSmaaMenyer(unittest.TestCase):
         kode, _, feil = kjor("velg", *self.felles, "-l", "oda", "-r", str(ROT / "eksempler/regler.toml"))
         self.assertNotEqual(kode, 0)
 
-    def test_kokkeloren_med_tre_retter_sier_fra(self):
-        kode, ut, _ = kjor("velg", *self.felles, "-l", "kokkeloren", "-r", str(ROT / "eksempler/regler.toml"))
-        self.assertIn("Kokkeløren har bare 3 retter denne uken – du ønsket 5", ut)
+    def test_oda_med_fire_tips_sier_fra(self):
+        from tests.test_oda import UKE, adapter_med_buffer
+
+        fire_tips = adapter_med_buffer().ukemeny(UKE)
+        with mock.patch("middagskos.leverandorer.oda.Oda.ukemeny", return_value=fire_tips):
+            kode, ut, _ = kjor("velg", *self.felles, "-l", "oda", "-r", str(ROT / "eksempler/regler.toml"))
+        self.assertIn("Oda har bare 4 retter denne uken – du ønsket 5", ut)
         self.assertEqual(kode, 2)  # bare én leverandør, og den kan ikke gi fem
 
     def test_motoren_velger_det_som_passer_fra_liten_meny(self):
@@ -169,7 +172,7 @@ class TestMatvaretabellen(unittest.TestCase):
         self.assertEqual(self.tabell.finn("Kyllinglårfilet").navn, "Kylling, lår (overlår og lårklubbe), uten skinn, rå")
         self.assertEqual(self.tabell.finn("basmatiris").navn, "Ris, polert, basmatiris, tørr")
         self.assertEqual(self.tabell.finn("Hvitløk").navn, "Hvitløk, rå")
-        self.assertIsNone(self.tabell.finn("Kokkelørens hemmelige blanding"))
+        self.assertIsNone(self.tabell.finn("Kjøkkensjefens hemmelige blanding"))
 
     def test_beregning_per_porsjon(self):
         mengder = [
@@ -208,9 +211,11 @@ class TestMatvaretabellen(unittest.TestCase):
         self.assertAlmostEqual(r2.naering["protein"], 600 / 4 * self.tabell.finn("laks").per_100g["protein"] / 100,
                                places=0)
 
-    def test_kokkeloren_retter_faar_beregnet_naering(self):
+    def test_oda_retter_faar_beregnet_naering(self):
         # ukemeny() beregner næring automatisk for retter uten leverandørdata.
-        retter = meny("kokkeloren").retter
+        from tests.test_oda import UKE, adapter_med_buffer
+
+        retter = adapter_med_buffer().ukemeny(UKE).retter
         self.assertTrue(all(r.ingrediens_mengder for r in retter))
         beregnet = [r for r in retter if r.naering_kilde == "beregnet"]
         self.assertGreaterEqual(len(beregnet), 1)

@@ -11,9 +11,10 @@ og har ikke kontaktet noen.
 
 ## Kort oppsummert
 
-* **Ekte matkasser med ukemeny:** HelloFresh, Godtlevert og Kokkeløren. Alle tre
-  sammenligningstjenestene matkasse.guide, matkasser.no og matkassetorget.no
-  lister de samme tre (lest). Kokkeløren selges også i MENY.
+* **Ekte matkasser der kunden velger retter selv:** HelloFresh og Godtlevert.
+  Sammenligningstjenestene matkasse.guide, matkasser.no og matkassetorget.no
+  lister i tillegg Kokkeløren (lest), men den har fast meny og er ikke med
+  (se «Fjernet: Kokkeløren» under).
 * **Matkasse uten abonnement:** Oda har «Ukens middagstips», der du kjøper alle
   varene til en oppskrift med ett klikk.
 * **Ferdigretter levert på døren** er en annen kategori (oppvarming, ikke
@@ -22,8 +23,8 @@ og har ikke kontaktet noen.
 * **Butikkonsepter** som Extra Middagsdisken, Obs «Ukas middag» og MENY «Ukens
   middag» er oppskrifter og tilbud i butikk. De har ingen fast pose og ingen
   maskinlesbar ukemeny.
-* **Adaptere:** `hellofresh` og `godtlevert` fantes fra før. Nye i denne runden
-  er `kokkeloren` og `oda`.
+* **Adaptere:** `godtlevert`, `hellofresh` og `oda`. Kokkeløren fikk også en
+  adapter 27.10.2026, men den er fjernet igjen.
 
 ## Tabell
 
@@ -31,7 +32,6 @@ og har ikke kontaktet noen.
 |---|---|---|---|---|---|---|
 | **HelloFresh** (hellofresh.no) | Aktiv | Ukentlig abonnement, du velger retter | 58 retter i uke 45, åpen uten innlogging | Gateway-API `gw/menus-service` med anonymt token; `__NEXT_DATA__` som reserve | `hellofresh` (fantes) | Adtraction «HelloFresh NO», 30 dagers cookie (lest, se middagskos-partnere.md) |
 | **Godtlevert** (godtlevert.no, Cheffelo) | Aktiv. Har også Roedekassen | Ukentlig abonnement, du velger retter | 150 retter i uke 45, åpen | Cheffelos GraphQL `graph.cheffelo.com/graphql` (`pickAndMix`, `recipesByIds`) | `godtlevert` (fantes) | Adtraction «Godtlevert NO» (lest) |
-| **Kokkeløren** (kokkeloren.no), også i MENY | Aktiv | Ukentlig abonnement med **fast meny**: 3 middager, kunden velger ikke. 1049 / 1249 / 1449 kr per uke for 2 voksne / 2 voksne + 2 barn / 4 voksne (lest på forsiden) | 3 retter per uke, åpen. Publiseres flere uker fram: uke 45–48 lå ute 27.10 | **Offentlig Sanity-datasett** (prosjekt `4n8l0ce9`, `production`), spurt med GROQ via API-CDN (lest) | **`kokkeloren` (ny)** | Ikke funnet. Har «verv en venn» for kunder (dokumenttypene `referralLandingPage`/`referralAccountPage` finnes i datasettet). Lenkene på sammenligningssidene er vanlige, ikke affiliate (lest) |
 | **Oda** (oda.com) | Aktiv | Nettbutikk. «Ukens middagstips» har 4 oppskrifter, og alle varene kjøpes med ett klikk. Ingen abonnement | 4 tips per uke på oppskriftsforsiden, åpen. Bare inneværende uke | HTML-seksjonen «Ukens middagstips» + åpent JSON-API `oda.com/api/v1/recipes/<id>/` med ingredienser, varer og pris per porsjon (lest) | **`oda` (ny)** | Ikke funnet. Kundeverving på 100 kr, men vilkårene forbyr verving «i profesjonell skala eller til kommersielle formål» (lest, se middagskos-partnere.md) |
 | **Rågo** (raago.no), Trondheim | Aktiv | Kasse med lokale grønnsaker og lokalmat. «RÅGO Middag» koster 815 kr og har 3 fisk- eller kjøttprodukter + 10–15 grønnsaker (lest) | Ingen ukemeny med retter, bare et fast oppskriftsbibliotek (229 oppskrifter) | Åpent JSON-API: `POST raago.no/api/front-office/<Handler>/handle`, f.eks. `CrateCatalogQueryHandler` og `RecipeQueryHandler` (lest) | Hoppet over: ingen ukentlige middager å velge mellom | Ikke funnet |
 | **Fisketorget Stavanger** | Aktiv | Helgekasse «Fiks ferdig fisk» med 2–3 retter, hentes fredag. 550–675 kr (lest) | Én helgemeny som HTML (WooCommerce-produkt) | HTML / WooCommerce | Hoppet over: lokal henting, ikke en ukentlig middagsmeny | Ikke funnet |
@@ -52,27 +52,12 @@ og har ikke kontaktet noen.
 | **SPAR Middagspose** | Lansert 2015 (pressemelding, lest). Om den finnes i dag er ukjent | – | – | – | – | – |
 | **REMA 1000, KIWI, Joker, Bunnpris** | Ingen matkasse eller middagspose funnet. Bare oppskrifter og «billig middag»-tips. Jokers kategori «Middag kit» er nudler (søk (ubekreftet)) | – | – | – | – | – |
 
-Fast meny eller fritt valg har mye å si for Middagskos. Hos Kokkeløren og Oda
-er det ingenting å velge *innenfor* kassen. Der kan Middagskos bare si om ukens
-retter passer reglene, eller foreslå leverandøren som et alternativ for uka.
+Fast meny eller fritt valg har mye å si for Middagskos. Der kunden ikke velger
+selv, er det lite å hjelpe med: Kokkeløren (fast kasse) er derfor fjernet, og
+hos Oda kan Middagskos bare si om ukens tips passer reglene, eller foreslå Oda
+som et alternativ for uka.
 
 ## Adapterne
-
-### `kokkeloren`
-* Kilde: `https://4n8l0ce9.apicdn.sanity.io/v2023-05-03/data/query/production`
-  med én GROQ-spørring per uke. Spørringen henter uka, de tre oppskriftene og
-  ingrediensnavn og enheter i samme kall.
-* Ukenummeret er Kokkelørens eget. Bestillingsfristen er søndag 23.59 uken før,
-  og levering skjer fredag–tirsdag. Vi bruker ukenummeret som ISO-uke.
-* Retter har `tillegg={0: 0}` (fast ukepris), `porsjoner=[2, 4]` og lenke til
-  `kokkeloren.no/recipes/<slug>`. Ingredienser som kunden har hjemme
-  (`home=true`) står sist og i en merknad. Næring og allergener finnes ikke i
-  dataene.
-* Navn som «Fish Stew» og «Fiskegryte» gir bare «annen fisk». Adapteret leser da
-  ingredienslisten og finner f.eks. laks.
-* Uker som ikke er publisert gir en tom meny med merknad.
-* Tester: `tests/test_kokkeloren.py`, fixturer i `tests/fixtures/kokkeloren/`
-  (uke 45 og 48).
 
 ### `oda`
 * Kilde: oppskriftsforsiden `https://oda.com/no/recipes/` (seksjonen «Ukens
@@ -88,12 +73,29 @@ retter passer reglene, eller foreslå leverandøren som et alternativ for uka.
 * Tester: `tests/test_oda.py`, fixturer i `tests/fixtures/oda/` (HTML-utdrag og
   fire API-svar fra 27.10.2026).
 
+### Fjernet: Kokkeløren
+Kokkeløren (kokkeloren.no, også i MENY) selger en fast kasse med tre retter per
+uke, kunden velger ikke selv, og det er derfor ingen utvalg å hjelpe med.
+Adapteren er fjernet; undersøkelsen 27.10.2026 er beholdt kort for ettertiden
+(koden ligger i git-historikken: `git show 478e0f5:middagskos/leverandorer/kokkeloren.py`):
+* Åpent Sanity-datasett (prosjekt `4n8l0ce9`, `production`), spurt med GROQ via
+  API-CDN. Tre oppskrifter per uke, publisert flere uker fram (uke 45–48 lå ute
+  27.10).
+* Fast ukepris 1049 / 1249 / 1449 kr for 2 voksne / 2 voksne + 2 barn / 4 voksne,
+  uten tillegg. Næring og allergener finnes ikke i dataene.
+* Eget ukenummer: bestilling søndag 23.59 uken før, levering fredag–tirsdag.
+* Ingen affiliate funnet, bare «verv en venn» for kunder.
+* Oppdateringsjobben tar leverandøren ut av `indeks.json`. Gamle menyfiler og
+  databaserader slettes ikke (se [OPPDATERING.md](OPPDATERING.md)).
+
 ### Registrering
-Alle fire adaptere er registrert i `LEVERANDORER` (`middagskos/leverandorer/__init__.py`) fra
-27.10.2026. `velg`/`meny`/`ki` med «alle» hopper over en leverandør som feiler eller har tom meny
-(med en advarsel på norsk), så en Kokkeløren- eller Oda-feil stopper ikke resten. Menyer med færre
-retter enn ønsket (Kokkeløren 3, Oda 4) gir advarselen «… har bare N retter denne uken – du ønsket 5»,
-og motoren velger det som består reglene.
+`godtlevert`, `hellofresh` og `oda` er registrert i `LEVERANDORER`
+(`middagskos/leverandorer/__init__.py`). Nye adaptere legges inn der, så plukker
+CLI, API og nettside dem opp. `velg`/`meny`/`ki` med «alle» hopper over en
+leverandør som feiler eller har tom meny (med en advarsel på norsk), så en
+Oda-feil stopper ikke resten. Menyer med færre retter enn ønsket (Oda har fire
+tips) gir advarselen «… har bare N retter denne uken – du ønsket 5», og motoren
+velger det som består reglene.
 
 ### Næring og historikk per leverandør (27.10.2026)
 
@@ -101,22 +103,21 @@ og motoren velger det som består reglene.
 |---|---|---|---|---|
 | Godtlevert | fra leverandør: kcal, protein, fett, karbo, fiber, salt | ja | ja (per porsjonsstørrelse) | fra 2024-W01 (testet også 2023-W40) |
 | HelloFresh | fra leverandør (menysvaret) | når oppskriften er publisert (detaljkall per oppskrift) | ja (detaljkall) | fra 2024-W40 |
-| Kokkeløren | beregnet (Matvaretabellen) | nei | ja (2 og 4 voksne) | fra 2025-W50 |
 | Oda | beregnet (Matvaretabellen) | nei | ja (oppskriftens standard 4 porsjoner) | nei – bare inneværende uke |
 
 ## Partnerprogram, kort
 * Bare **HelloFresh NO** og **Godtlevert NO** har affiliate, begge via
   Adtraction. Lenkene hos matkassetorget.no og matkasser.no går til
   Adtraction-program 1618121356 (HelloFresh) og 1480341328 (Godtlevert), mens
-  Kokkeløren og Spisriktig har vanlige lenker (lest).
+  Spisriktig har vanlige lenker (lest).
 * «Kokkeglede NO» på Adtraction er en nettbutikk for kjøkkenutstyr, ikke
   matkasse (lest).
 * Detaljer, vilkår og merkeregler («annonselenke») står i
   `middagskos-partnere.md`.
 
 ## Juridisk og etikk
-* Kokkelørens Sanity-datasett og Odas oppskrifts-API er åpne uten innlogging,
-  men ikke dokumenterte offentlige API-er. Hent sjelden: én gang i uka holder,
-  og bufferen sørger for det. Be om tillatelse når Middagskos får trafikk.
+* Odas oppskrifts-API er åpent uten innlogging, men ikke et dokumentert
+  offentlig API. Hent sjelden: én gang i uka holder, og bufferen sørger for det.
+  Be om tillatelse når Middagskos får trafikk.
 * Bilder og oppskriftstekster tilhører leverandørene. Vis lenke og kort
   beskrivelse, ikke kopier hele oppskrifter.

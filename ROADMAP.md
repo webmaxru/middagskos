@@ -24,12 +24,25 @@ for hele Norge.
 
 | Område | Finnes nå | Gap før bred bruk |
 |---|---|---|
-| Leverandører | Godtlevert, HelloFresh, Kokkeløren og Oda | Avtaler om databruk, leveringsdekning og tydelig skille mellom fritt valg, fast kasse og middagstips |
-| Middagsvalg | Forklarbar regelmotor og verifisert Decision-1 i produksjon | Enkle preferansevalg, bytt/lås rett og brukerbekreftet plan |
-| Nettside | Én leverandør/uke om gangen, enkle nøytrale valg, 24 KI-eksempler, godkjennbar tekst-til-profil og lokal lagring | Brukerinnsikt fra pilot, deling og historikk er fortsatt neste steg |
+| Leverandører | Godtlevert, HelloFresh og Oda (middagstips). Kokkeløren er tatt ut: fast meny med tre retter, så det er ingenting å velge mellom | Avtaler om databruk, leveringsdekning og tydelig skille mellom fritt valg og middagstips |
+| Middagsvalg | **Velg selv** (forklarbar regelmotor, gratis) og **Beskriv hva dere liker** (verifisert Decision-1, bruker KI) med ett klikk og lagret filter | Bytt/lås rett, brukerbekreftet plan og bedre støtte for ønsker som ikke kan bli faste valg |
+| Nettside | Planleggeren på første skjermbilde, én leverandør/uke om gangen, avkrysning for pristillegg, 24 eksempeltekster, lagret filter i nettleseren, innsynspanel for utviklere og nytt, lyst design i lyst og mørkt tema | Brukerinnsikt fra pilot, deling og historikk er fortsatt neste steg |
 | Sammenligning | `alle` i kommandolinjen gir forslag per leverandør | Finnes ikke i nettsiden/API-et; pristillegg er ikke total kassepris |
 | Historikk | SQLite-menyhistorikk og oppdateringsjobb | Ikke husholdningens spisehistorikk; stabil rettsidentitet på tvers av uker mangler |
 | Drift og KI-kvote | Azure, menydata i Blob, kvote i Table Storage, nettlesertester og versjonerte nettsidefiler | Lastbevis, målbar datakvalitet og prøvd gjenoppretting |
+
+**Levert i nettsideutgaven 01.11.2026:**
+
+- Planleggeren ligger på første skjermbilde, uten hero.
+- To veier: ✨ **Beskriv hva dere liker** (bruker KI, og sier det åpent) og **Velg selv** (alltid gratis).
+- Ett klikk på **Velg middager med KI**: teksten gjøres samtidig om til et vanlig filter som
+  nettleseren kan lagre (aldri teksten). Neste gang viser **Ditt lagrede filter** at KI ikke trengs,
+  og **Slett filter** fjerner det. Samme klikk på nytt er gratis takket være bufferen.
+- Pristillegg er en avkrysning, **Unngå retter med pristillegg** (på fra start), ikke en kronegrense.
+- Innsynspanel for utviklere med JSON til og fra beslutningsmodellen og antall tokens.
+- Nytt, lysere og mer fargerikt design som fungerer i lyst og mørkt tema.
+- Kokkeløren er tatt ut som leverandør: kassen har en fast meny med tre retter, så brukeren har
+  ingenting å velge mellom.
 
 Se [BACKLOG.md](BACKLOG.md) for tekniske detaljer og [MONETISERING.md](MONETISERING.md) for
 inntektsideer og tidligere kostnadsanslag. Roadmapen styrer rekkefølgen; backloggen konkretiserer
@@ -37,12 +50,14 @@ arbeidet. Eldre priser og anslag må oppdateres før økonomiske beslutninger.
 
 ## Prinsipper for et landsdekkende produkt
 
-- **Gratis og nyttig uten KI og konto.** Behold gratis regelvalg og en kostnadsstyrt KI-kvote.
-  Ingen abonnement for sluttbrukeren, i tråd med monetiseringsplanen.
+- **Gratis og nyttig uten konto.** **Velg selv** og et lagret filter er gratis for alltid; KI-valg
+  holdes innenfor en kostnadsstyrt kvote. Ingen abonnement for sluttbrukeren, i tråd med
+  monetiseringsplanen.
 - **Ingen skjult familieprofil.** Nye brukere velger selv kosthold, budsjett, porsjoner og antall
   middager. Dagens eksempel beholdes som en navngitt demo, ikke en universell preferanse.
 - **Tilliten kommer først.** Vis kilde, hentetid, usikkerhet, pristillegg og hva som mangler.
-  Ukjent allergeninformasjon betyr ikke allergenfritt; KI skal aldri overstyre harde filtre.
+  Ukjent allergeninformasjon betyr ikke allergenfritt; KI skal aldri overstyre harde filtre. Si
+  tydelig fra når et valg bruker KI, og vis hva som sendes til modellen.
 - **Tilgjengelig for ulike husholdninger.** Små og store familier, enslige, eldre, vegetarianere,
   folk med lite tid og folk med ulike språk- og tilgjengelighetsbehov skal kunne bruke tjenesten.
   Vis leverandørens faktiske porsjonsvalg, ikke størrelser som ikke kan bestilles.
@@ -98,7 +113,7 @@ produktkapasitet. **Utgangskriterier, ikke kalenderen, avgjør når vi går vide
 |---|---|---|
 | P0-1 | Forutsigbar oppdatering av nettsiden | Versjonerte statiske filer eller egnet revalidering gjør at eksisterende nettlesere får kompatibel HTML, JS og konfigurasjon uten Ctrl+F5. Gammel → ny versjon inngår i utrullingstesten |
 | P0-2 | Synlig datakvalitet og leverandørstatus | Menyene viser hentetid, leverings-/salgsuke og foreløpig/utdatert status; frister bruker Europe/Oslo. Feilet oppdatering varsles, siste gyldige meny merkes tydelig, og Oda vises som nåværende tips |
-| P0-3 | Robust leveranse og gjenoppretting | Automatiske nettlesertester dekker alle fire leverandører, regel/KI-modus, kvote, tom/feilet meny og mobil. Tilbakerulling og gjenoppretting av data er prøvd; en navngitt person mottar driftsvarsler |
+| P0-3 | Robust leveranse og gjenoppretting | Automatiske nettlesertester dekker alle tre leverandørene, **Velg selv** og KI-valg, kvote, tom/feilet meny og mobil. Tilbakerulling og gjenoppretting av data er prøvd; en navngitt person mottar driftsvarsler |
 | P0-4 | Rettferdig førstegangsopplevelse | Nye nettbrukere får nøytrale, synlige standardvalg i stedet for automatisk bruk av familiens eksempelregler. Demoprofil og eksisterende TOML-bruk beholdes; brukeren ser hvorfor færre retter kan passe |
 | P0-5 | Pilot, personvern og rettighetsavklaring | Kontakt-/feilrapporteringsvei, forståelig personverninfo og minimal måleplan er klare. 20 intervjuer dekker ulike husholdninger og alle støttede leverandører; datatillatelse og begrensninger er avklart før piloten utvides utover tillatt bruk |
 
@@ -108,24 +123,33 @@ Hvis tilgang ikke tillates, begrens eller fjern kilden – ikke omgå innlogging
 
 ### Fase 1: alle kan velge – P1
 
-- **En kort veiviser:** leverandør, tilgjengelige porsjonsstørrelser, antall middager, maks tillegg,
-  tidsbruk og liker/liker ikke. Vanlige kostholdsvalg som kontroller, med TOML under «avansert».
-  Brukeren skiller mellom absolutte krav og ønsker som kan nedprioriteres.
+- **En kort veiviser:** leverandør, tilgjengelige porsjonsstørrelser, antall middager, pristillegg
+  (unngå eller greit), tidsbruk og liker/liker ikke. Vanlige kostholdsvalg som kontroller, med TOML
+  under «avansert». Brukeren skiller mellom absolutte krav og ønsker som kan nedprioriteres.
+  *Delvis levert 01.11.2026: leverandør, porsjoner, antall middager, avkrysningen for pristillegg og
+  kostholdsvalgene under **Velg selv** finnes; tidsbruk gjenstår.*
 - **Redigerbar plan:** lås en favoritt, bytt én rett, se alternativer og bekreft planen. Forklar
   hvilke ønsker som ikke kan oppfylles; ikke opphev harde begrensninger for å fylle opp.
-- **Korrekt behandling av faste kasser:** vis om hele Kokkeløren-kassen passer, ikke antyd at
-  brukeren kan bestille bare den ene retten som bestod filtrene. Oda får en egen tips-/vareflyt.
+- **Korrekt behandling av faste kasser:** parkert. Kokkeløren er tatt ut, siden kassen har en fast
+  meny med tre retter og brukeren ikke har noe å velge mellom. Kommer en fast kasse tilbake, skal
+  resultatet vise om hele kassen passer, ikke antyde at brukeren kan bestille bare den ene retten
+  som bestod filtrene. Oda får en egen tips-/vareflyt.
 - **Gjenbruk uten innlogging:** lagre frivillige preferanser lokalt, med tydelig slett/nullstill,
   og la brukeren lagre eller skrive ut planen. Kosthold kan være sensitivt også i lokal lagring.
+  *Delvis levert 01.11.2026: det lagrede filteret (bare valgene, aldri teksten) ligger i nettleseren,
+  med **Slett filter**. Bekreftet og lagret plan gjenstår.*
 - **Bedre forklaringer:** vis tilberedningstid, relevante allergen-/næringsdata og datakilde der
   dette finnes. Behandle «ukjent» eksplisitt; «uten svin» skal ikke omtales som sertifisert halal.
 - **Universell utforming og språk:** mobil først, tastatur, skjermleser, god kontrast, zoom og
   forståelige feilmeldinger. WCAG 2.2 AA er kvalitetsmålet, ikke en påstand om sertifisering.
   Start med klarspråk på bokmål; lever nynorsk og engelsk for hele kjerneflyten, kvalitetssikret
   med brukere. Flere språk prioriteres etter faktisk behov.
-- **Kontrollert KI:** samme synlige harde krav som regelmodus, testsett for norske ønsker,
-  konflikter og manglende data. Gi en tydelig vei tilbake til gratis regelvalg ved feil eller
-  brukt kvote, uten å påstå at alle fritekstønsker automatisk er overført.
+- **Kontrollert KI:** samme synlige harde krav som **Velg selv**, testsett for norske ønsker,
+  konflikter og manglende data. Gi en tydelig vei tilbake til **Velg selv**, som alltid er gratis,
+  ved feil eller brukt kvote, uten å påstå at alle fritekstønsker automatisk er overført.
+  *Delvis levert 01.11.2026: ett klikk gjør teksten om til et vanlig filter, KI-feil og brukt kvote
+  viser veien til **Velg selv**, og innsynspanelet viser hva som sendes til modellen. Resten av
+  punktet gjelder fortsatt.*
 
 ### Fase 2: bli en ukentlig vane – P1/P2
 
