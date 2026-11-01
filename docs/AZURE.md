@@ -124,7 +124,14 @@ brukere, 27–64 USD ved 10 000 og 270–640 USD ved 100 000, hvis *alle* valg b
 
 Du trenger: Azure CLI ≥ 2.60 (`az version`), en konto med **Owner** på abonnementet (eller
 Contributor + User Access Administrator), og GitHub CLI (`gh`) for å legge inn hemmeligheter.
-Alle kommandoene kjøres fra roten av repoet.
+Alle kommandoene kjøres fra roten av repoet, i bash (Linux, macOS, WSL eller Git Bash på Windows).
+
+- Variablene (`SUB`, `RG`, `APP_ID` …) finnes bare i terminalvinduet der de ble satt. Åpner du et nytt
+  vindu, må du kjøre kommandoene som setter dem på nytt (3.1, 3.3, 3.4 og 3.6).
+- **Git Bash på Windows** gjør om argumenter som begynner med `/` til Windows-stier: `/subscriptions/…`
+  blir `C:/Program Files/Git/subscriptions/…`, og Azure svarer `MissingSubscription`. Derfor står
+  `MSYS_NO_PATHCONV=1` foran kommandoene som tar en ressurs-ID. Andre steder gjør det ingenting. Ikke sett
+  variabelen globalt med `export`, for da finner ikke `az` lenger `/tmp/fic.json` i 3.6.
 
 ### 3.1 Logg inn og velg abonnement
 ```bash
@@ -147,7 +154,7 @@ done
 ### 3.3 Sjekk region og opprett ressursgruppe
 ```bash
 az functionapp list-flexconsumption-locations --query "[].name" -o tsv | grep -i -E "sweden|norway|europe"
-RG=rg-middagskos-prod
+RG=rg-middagskos
 az group create --name $RG --location swedencentral
 ```
 
@@ -186,29 +193,94 @@ regelmodus virker som normalt.
 
 ### 3.6 GitHub → Azure uten passord (OIDC)
 Opprett en app-registrering med en «federated credential» som bare stoler på arbeidsflyter i
-GitHub-miljøet `produksjon` i ditt repo:
+GitHub-miljøet `produksjon` i ditt repo. `subject` må samsvare **nøyaktig** med det GitHub sender.
+Ikke bygg den som `repo:${REPO}:environment:produksjon` uten å sjekke repoets OIDC-innstillinger:
+repoer med **immutable subject** har også eier- og repo-ID i prefikset. Behold dette formatet når
+det er aktivert; ID-ene hindrer at et nytt repo med samme navn arver tilliten.
+
+**Finn først riktig subject** (krever innlogget `gh` med tilgang til repoets OIDC-innstillinger):
 ```bash
 REPO="<github-bruker-eller-org>/middagskos"
-APP_ID=$(az ad app create --display-name middagskos-github --query appId -o tsv)
-az ad sp create --id $APP_ID -o none
+OIDC_PREFIX=$(gh api "repos/$REPO/actions/oidc/customization/sub" \
+  --jq 'select(.use_default == true) | .sub_claim_prefix // empty')
+: "${OIDC_PREFIX:?Fant ikke standard OIDC-prefiks. Stopp og se feilsøkingen nedenfor.}"
+OIDC_SUBJECT="${OIDC_PREFIX}:environment:produksjon"
+printf 'Azure subject: %s\n' "$OIDC_SUBJECT"
+```
+Dette bruker GitHubs faktiske prefiks, både med og uten immutable ID-er, uten å endre
+OIDC-innstillingene. Ved API-feil, manglende prefiks eller en tilpasset subject-mal (`use_default: false`)
+skal du stoppe og finne hele `subject claim` i arbeidsflytloggen, ikke gjette formatet.
+For `webmaxru/middagskos` er subject per 01.11.2026:
+`repo:webmaxru@1560278/middagskos@1441312203:environment:produksjon`.
+Andre repoer/forker får sitt eget prefiks; ikke kopier denne verdien dit.
 
+**Bare ved nytt oppsett:** opprett appen og tjenestekontoen. Finnes appen allerede, bruk samme `APP_ID`
+som GitHub-hemmeligheten `AZURE_CLIENT_ID` og følg feilsøkingen nedenfor, ikke opprett en ny app.
+```bash
+APP_ID=$(az ad app create --display-name middagskos-github --query appId -o tsv)
+SP_ID=$(az ad sp create --id $APP_ID --query id -o tsv)
+# Finnes tjenestekontoen fra før: SP_ID=$(az ad sp show --id $APP_ID --query id -o tsv)
+FIC_NAME=github-produksjon
+```
+
+**Opprett credentialen** med subject fra oppslaget:
+```bash
+: "${APP_ID:?mangler}" "${OIDC_SUBJECT:?mangler}" "${FIC_NAME:?mangler}"
 cat > /tmp/fic.json <<EOF
 {
-  "name": "github-produksjon",
+  "name": "$FIC_NAME",
   "issuer": "https://token.actions.githubusercontent.com",
-  "subject": "repo:${REPO}:environment:produksjon",
+  "subject": "$OIDC_SUBJECT",
   "audiences": ["api://AzureADTokenExchange"]
 }
 EOF
 az ad app federated-credential create --id $APP_ID --parameters /tmp/fic.json
+az ad app federated-credential list --id "$APP_ID" \
+  --query "[].{navn:name,subject:subject,issuer:issuer,audiences:audiences}" -o json
+```
 
-# Rettigheter: bare på ressursgruppen
-az role assignment create --assignee $APP_ID --role Contributor \
+**Ved nytt oppsett:** gi tjenestekontoen rettigheter:
+```bash
+# Rettigheter: bare på ressursgruppen. Stopper med en melding hvis en variabel er tom.
+: "${SUB:?mangler, se 3.1}" "${RG:?mangler, se 3.3}" "${SP_ID:?mangler, se over}"
+MSYS_NO_PATHCONV=1 az role assignment create --assignee-object-id $SP_ID \
+  --assignee-principal-type ServicePrincipal --role Contributor \
   --scope /subscriptions/$SUB/resourceGroups/$RG
 # Bare hvis du vil rulle ut Bicep fra GitHub (infra.yml): rollen kan opprette rolletildelinger
-az role assignment create --assignee $APP_ID --role "Role Based Access Control Administrator" \
+MSYS_NO_PATHCONV=1 az role assignment create --assignee-object-id $SP_ID \
+  --assignee-principal-type ServicePrincipal --role "Role Based Access Control Administrator" \
   --scope /subscriptions/$SUB/resourceGroups/$RG
 ```
+`--assignee-object-id` med `--assignee-principal-type` hopper over oppslaget i Microsoft Graph. Ellers kan
+tildelingen feile med «Cannot find user or service principal» de første minuttene etter at
+tjenestekontoen er opprettet.
+
+#### Feilsøking: `AADSTS700213` / «No matching federated identity record»
+
+Feilen gjelder OIDC-tilliten, ikke appkoden eller rollene på ressursgruppen. I det feilede
+`azure/login@v2`-steget står **Federated token details** med `subject claim`, `issuer` og `audience`.
+Sammenlign alle tre med credentialene på appen som `AZURE_CLIENT_ID` peker på:
+```bash
+APP_ID="<samme verdi som AZURE_CLIENT_ID i GitHub-miljøet produksjon>"
+az ad app federated-credential list --id "$APP_ID" \
+  --query "[].{navn:name,subject:subject,issuer:issuer,audiences:audiences}" -o json
+```
+Mangler det en match: kjør subject-oppslaget øverst i 3.6, sett
+`FIC_NAME=github-produksjon-immutable-subject` (eller et annet ubrukt navn), og kjør bare blokken
+**Opprett credentialen**. Ved en tilpasset subject-mal setter du i stedet `OIDC_SUBJECT` til hele
+verdien fra loggen. Behold eksisterende credentialer under overgangen; ikke endre klient-ID,
+gi flere roller eller slå av immutable subject for å omgå feilen. Finnes en eksakt match allerede,
+skal du ikke opprette en kopi.
+
+`issuer` skal være `https://token.actions.githubusercontent.com` og `audiences` skal inneholde
+`api://AzureADTokenExchange`. Vent noen minutter på spredning av en ny credential før du prøver
+arbeidsflyten igjen. **Oppdater menyer nå** oppdaterer faktisk menydata ved en vellykket omkjøring.
+`deploy-api.yml`, `infra.yml` og `oppdater.yml` bruker allerede `id-token: write` og
+`environment: produksjon`; de trenger ingen endring for immutable subject. Endres miljønavnet,
+repoets navn/eier eller subject-malen, må Azure-tilliten tilpasses igjen.
+
+Se [GitHubs OIDC-referanse](https://docs.github.com/en/actions/reference/security/oidc) og
+[REST-API-et for subject-innstillinger](https://docs.github.com/en/rest/actions/oidc#get-the-customization-template-for-an-oidc-subject-claim-for-a-repository).
 
 ### 3.7 Hemmeligheter og variabler i GitHub
 ```bash
@@ -226,16 +298,94 @@ gh variable set MIDDAGSKOS_API_URL       --env produksjon --body "$API_URL"
 ```
 
 ### 3.8 Første deploy og første oppdatering
+Bicep oppretter ressursene, men laster **ikke** opp API-koden. En funksjonsapp med status `Running`
+kan derfor fortsatt være tom.
+
 1. Push til `main`, eller kjør arbeidsflytene **Deploy API** og **Deploy nettside** manuelt i Actions-fanen.
-2. Kjør **Oppdater menyer nå** (henter neste uker fra leverandørene og publiserer JSON).
-3. Åpne `frontendUrl` fra utdataene. `GET $API_URL/helse` skal svare `{"status":"ok", …}`.
+   Vent til **Deploy API**, inkludert røyktesten, har lykkes. Har den feilet ved innlogging, rett
+   hemmelighetene/OIDC-oppsettet (3.6–3.7) og kjør **Deploy API** på nytt, ikke bare oppdateringsjobben.
+2. Kontroller at `GET $API_URL/helse` svarer `{"status":"ok", …}` og at `admin_oppdater` er registrert
+   i funksjonsappen (kommandoer nedenfor).
+3. Kjør **Oppdater menyer nå** (henter neste uker fra leverandørene og publiserer JSON).
+4. Åpne `frontendUrl` fra utdataene.
+
+```bash
+: "${RG:?mangler, se 3.3}" "${FUNKSJON:?mangler, se 3.4}"
+az functionapp function list -g "$RG" -n "$FUNKSJON" --query "[].name" -o tsv
+VERT=$(az functionapp show -g "$RG" -n "$FUNKSJON" \
+  --query "properties.defaultHostName || defaultHostName" -o tsv)
+: "${VERT:?Fant ikke vertsnavnet til funksjonsappen}"
+curl --fail --show-error "https://$VERT/api/helse"
+```
+Hostname-oppslaget støtter både Azure CLI 2.91 (`properties.defaultHostName`) og eldre CLI-utgaver
+(`defaultHostName`). Bare det gamle oppslaget kan gi et tomt vertsnavn.
+
+**`NotFound: Error retrieving function keys` etter vellykket Azure-login:** dette er en annen feil
+enn OIDC-feilen i 3.6. En tom funksjonsliste og 404 fra `/api/helse` betyr at API-et ennå ikke er
+tilgjengelig. Kontroller at **Deploy API** har lykkes for riktig funksjonsapp. Har deployen lykkes,
+men funksjonene fortsatt mangler, sjekk oppstarts-/indekseringsfeil i Application Insights.
+Ikke bytt til en host-/master-nøkkel for å omgå problemet; `admin_oppdater` må være registrert først.
+
+Endringer i arbeidsflytfilene må pushes før de gjelder i Actions. **Re-run jobs** bruker den
+opprinnelige commit-en; for å bruke en rettet arbeidsflyt, start en ny kjøring fra oppdatert `main`.
 
 ### 3.9 Eget domene (valgfritt)
-Static Web Apps Free tillater 2 egne domener med gratis sertifikat:
-```bash
-az staticwebapp hostname set -n $WEB -g $RG --hostname middagskos.no
-```
-Legg domenet i `ekstraCorsOpphav` i `main.bicepparam` (f.eks. `['https://middagskos.no']`) og rull ut på nytt.
+Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Her brukes begge, `middagskos.no` og
+`www.middagskos.no`, med DNS i Cloudflare. Proxy, SSL-innstillinger og `api.middagskos.no` står i
+[DOMENE.md](DOMENE.md).
+
+Rotdomenet (`middagskos.no`) må valideres med en **TXT-post**. Standardvalget i `az` er CNAME-validering, og
+det virker bare for underdomener som `www`. På rotdomenet gir det feilen `CNAME Record is invalid`, også når
+CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME flattening).
+
+1. Finn standardadressen og start TXT-validering av rotdomenet:
+   ```bash
+   : "${WEB:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
+   az staticwebapp show -n "$WEB" -g "$RG" --query defaultHostname -o tsv
+   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname middagskos.no \
+     --validation-method dns-txt-token --no-wait
+   # Tokenet kan bruke et par minutter på å dukke opp. Er svaret tomt, gjenta bare show-kommandoen.
+   az staticwebapp hostname show -n "$WEB" -g "$RG" --hostname middagskos.no --query validationToken -o tsv
+   ```
+   Uten `--no-wait` venter kommandoen på en TXT-post som ikke finnes ennå. `Validating` betyr at Azure
+   venter på DNS-validering, ikke at domenet er klart.
+2. Legg inn disse postene i Cloudflare (*DNS → Records*):
+
+   | Type | Navn | Innhold | Proxy |
+   |---|---|---|---|
+   | CNAME | `@` | standardadressen fra steg 1, uten `https://` eller sti | **DNS only** (grå sky) |
+   | TXT | `@` | valideringstokenet fra steg 1 | – |
+
+   Behold TXT-posten etter validering. Ikke erstatt andre TXT-poster, f.eks. SPF.
+   Cloudflare flater automatisk ut CNAME på `@`; Azure bruker TXT-posten for å bekrefte eierskapet.
+   Bare å kjøre Azure-kommandoen oppretter **ikke** disse DNS-postene.
+3. Følg med til rotdomenet står som `Ready`, og kontroller HTTPS:
+   ```bash
+   az staticwebapp hostname list -n "$WEB" -g "$RG" --query "[].{domene:domainName, status:status, feil:errorMessage}" -o table
+   curl --head --fail https://middagskos.no
+   ```
+   DNS og sertifikatutstedelse kan ta tid; Azure oppgir opptil 72 timer for DNS-spredning.
+   Ved `Failed`: les `errorMessage` og kontroller DNS-postene før du prøver på nytt.
+   Se [Azures veiledning for rotdomener](https://learn.microsoft.com/azure/static-web-apps/apex-domain-external).
+4. Legg til `www` etter at rotdomenet er klart (Azure behandler ett domene om gangen).
+   I Cloudflare: opprett eller endre `CNAME www` til standardadressen fra steg 1, med **DNS only**.
+   Den må peke rett på standardadressen, ikke på `middagskos.no`; ellers kan CNAME-valideringen feile.
+   ```bash
+   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname www.middagskos.no --validation-method cname-delegation
+   az staticwebapp hostname list -n "$WEB" -g "$RG" --query "[].{domene:domainName, status:status, feil:errorMessage}" -o table
+   curl --head --fail https://www.middagskos.no
+   ```
+5. Sett `egetDomene = 'middagskos.no'` i `infra/main.bicepparam` og rull ut på nytt (3.4) når begge domenene
+   er `Ready`. Da får API-et CORS for begge adressene; uten det kan ikke nettsiden på de nye domenene kalle
+   API-et. Bicep forvalter begge domenene når `egetDomene` er satt, så CNAME for `www` må også være på plass.
+   Vil du legge til CORS uten å rulle ut andre parameterendringer nå, bruk:
+   ```bash
+   : "${FUNKSJON:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
+   az functionapp cors add -n "$FUNKSJON" -g "$RG" --allowed-origins https://middagskos.no https://www.middagskos.no
+   az functionapp cors show -n "$FUNKSJON" -g "$RG"
+   ```
+   Dette beholder eksisterende CORS-opphav. Behold også `egetDomene` i parameterfilen, så neste utrulling
+   ikke fjerner de nye opphavene.
 
 ---
 
@@ -297,11 +447,17 @@ den med `curl -X POST http://localhost:7071/api/admin/oppdater`.
 To måter:
 1. **Opprett deploymenten i portalen** (ai.azure.com → modellkatalogen → Microsoft-Decision-1 → Deploy,
    type *Data Zone Standard*). Sett så `foundryEndepunkt` (`https://<ressurs>.services.ai.azure.com`),
-   `foundryDeployment` og `kiLeverandor = 'azure'` i `main.bicepparam`, og gi appens identitet tilgang:
+   `foundryDeployment` og `kiLeverandor = 'azure'` i `main.bicepparam`, og gi appens identitet tilgang.
+   `--scope` må være den fulle ressurs-ID-en (`/subscriptions/…/providers/Microsoft.CognitiveServices/accounts/<navn>`).
+   Bare navnet gir feilen `MissingSubscription`. Kommandoene under finner ID-en ut fra navnet:
    ```bash
+   # Navnet på Foundry-ressursen, ikke prosjektet. Ser du ikke navnet: az cognitiveservices account list -o table
+   FOUNDRY=<navnet på Foundry-ressursen>
+   FOUNDRY_ID=$(az resource list --name $FOUNDRY --resource-type Microsoft.CognitiveServices/accounts --query "[0].id" -o tsv)
    PRINCIPAL=$(az identity show -g $RG -n middagskos-prod-id --query principalId -o tsv)
-   az role assignment create --assignee-object-id $PRINCIPAL --assignee-principal-type ServicePrincipal \
-     --role "Cognitive Services User" --scope <Foundry-ressursens id>
+   : "${FOUNDRY_ID:?fant ikke Foundry-ressursen}" "${PRINCIPAL:?mangler, se 3.3}"
+   MSYS_NO_PATHCONV=1 az role assignment create --assignee-object-id $PRINCIPAL --assignee-principal-type ServicePrincipal \
+     --role "Cognitive Services User" --scope "$FOUNDRY_ID"
    ```
    Appen henter da et Entra ID-token med den administrerte identiteten, uten nøkkel. Alternativt kan du
    sende `foundryApiNokkel` som parameter. Den havner i Key Vault.

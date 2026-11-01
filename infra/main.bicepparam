@@ -10,13 +10,13 @@ param instansMinneMB = 512
 param maksInstanser = 10
 
 // Eget domene: la stå tomt til DNS er satt opp i Cloudflare (se docs/DOMENE.md), deretter 'middagskos.no'.
-param egetDomene = ''
+param egetDomene = 'middagskos.no'
 
 // Kontaktadresse i User-Agent (Odas robots.txt krever kontaktinfo). Fyll inn før publisering.
-param kontakt = ''
+param kontakt = 'salnikov@gmail.com'
 
 // typesafe | azure | mock – start med mock til nøkkelen ligger i Key Vault.
-param kiLeverandor = 'mock'
+param kiLeverandor = 'azure'
 param kiGratisPerUke = 3
 param kiMaksPerIpPerUke = 20
 param kiMaksPerDogn = 5000
@@ -25,8 +25,8 @@ param kiMaksPerDogn = 5000
 param oppdaterCron = '0 0 5 * * 3'
 
 param opprettFoundry = false
-param foundryEndepunkt = ''
-param foundryDeployment = 'microsoft-decision-1'
+param foundryEndepunkt = 'https://proj-middagskos-resource.services.ai.azure.com'
+param foundryDeployment = 'dep-decision-1'
 
 param telemetriSamplingProsent = 10
 param loggDagligTakGb = '0.15'

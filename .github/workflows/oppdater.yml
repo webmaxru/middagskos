@@ -21,9 +21,27 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Kall /api/admin/oppdater
+        shell: bash
+        env:
+          RG: ${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}
+          APP: ${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}
         run: |
-          RG="${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}"; APP="${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}"
-          VERT=$(az functionapp show -g "$RG" -n "$APP" --query defaultHostName -o tsv)
-          NOKKEL=$(az functionapp function keys list -g "$RG" -n "$APP" --function-name admin_oppdater --query default -o tsv)
+          : "${RG:?Sett MIDDAGSKOS_RESSURSGRUPPE i GitHub-miljøet produksjon}"
+          : "${APP:?Sett MIDDAGSKOS_FUNKSJONSAPP i GitHub-miljøet produksjon}"
+          VERT=$(az functionapp show -g "$RG" -n "$APP" --query "properties.defaultHostName || defaultHostName" -o tsv)
+          if [ -z "$VERT" ]; then
+            echo "::error::Fant ikke vertsnavnet til funksjonsappen. Kontroller MIDDAGSKOS_FUNKSJONSAPP og MIDDAGSKOS_RESSURSGRUPPE."
+            exit 1
+          fi
+          FUNKSJON=$(az functionapp function list -g "$RG" -n "$APP" --query "[?ends_with(name, '/admin_oppdater')].name | [0]" -o tsv)
+          if [ -z "$FUNKSJON" ]; then
+            echo "::error::admin_oppdater er ikke registrert i Azure. Kjør Deploy API og vent på vellykket deploy og /api/helse før Oppdater menyer nå. Se docs/AZURE.md, 3.8."
+            exit 1
+          fi
+          NOKKEL=$(az functionapp function keys list -g "$RG" -n "$APP" --function-name admin_oppdater --query "properties.default || default" -o tsv)
+          if [ -z "$NOKKEL" ]; then
+            echo "::error::admin_oppdater mangler funksjonsnøkkelen default. Kontroller funksjonsnøklene i Azure."
+            exit 1
+          fi
           echo "::add-mask::$NOKKEL"
           curl -fsS -X POST --max-time 230 "https://$VERT/api/admin/oppdater?code=$NOKKEL" | python3 -m json.tool

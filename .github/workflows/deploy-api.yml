@@ -63,7 +63,11 @@ jobs:
 
       - name: Røyktest /api/helse
         run: |
-          VERT=$(az functionapp show -g "${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}" -n "${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}" --query defaultHostName -o tsv)
+          VERT=$(az functionapp show -g "${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}" -n "${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}" --query "properties.defaultHostName || defaultHostName" -o tsv)
+          if [ -z "$VERT" ]; then
+            echo "::error::Fant ikke vertsnavnet til funksjonsappen"
+            exit 1
+          fi
           for i in 1 2 3 4 5 6; do
             if curl -fsS "https://$VERT/api/helse"; then exit 0; fi
             echo "Venter på oppstart ($i) …"; sleep 15
