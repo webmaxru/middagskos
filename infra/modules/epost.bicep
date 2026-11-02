@@ -41,35 +41,17 @@ resource avsender 'Microsoft.Communication/emailServices/domains/senderUsernames
   }
 }
 
-// ACS krever Read/Write for Entra-basert sending. Ikke ListKeys, sletting eller tilgang til andre ressurser.
-resource senderRolle 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
-  name: guid(resourceGroup().id, navn, 'epost-sender')
-  properties: {
-    roleName: '${navn} e-postsender'
-    description: 'Sender e-post via ACS med administrert identitet, uten lagrede nøkler.'
-    type: 'CustomRole'
-    assignableScopes: [resourceGroup().id]
-    permissions: [
-      {
-        actions: [
-          'Microsoft.Communication/CommunicationServices/Read'
-          'Microsoft.Communication/CommunicationServices/Write'
-        ]
-        notActions: []
-        dataActions: []
-        notDataActions: []
-      }
-    ]
-  }
-}
+// Innebygd «Communication and Email Service Owner». ACS støtter ikke egendefinerte roller pålitelig,
+// og utrullingsidentiteten kan tildele, men ikke opprette roller. Avgrenset til bare senderressursen.
+var senderRolleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '09976791-48a7-449e-bb21-39d1a415f350')
 
 resource tildeling 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: kommunikasjon
-  name: guid(kommunikasjon.id, identitetPrincipalId, senderRolle.id)
+  name: guid(kommunikasjon.id, identitetPrincipalId, senderRolleId)
   properties: {
     principalId: identitetPrincipalId
     principalType: 'ServicePrincipal'
-    roleDefinitionId: senderRolle.id
+    roleDefinitionId: senderRolleId
   }
 }
 

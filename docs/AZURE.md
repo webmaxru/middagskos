@@ -25,8 +25,10 @@ Lokale filtre og serverlagret abonnement holdes adskilt; ingen automatisk oversk
   `epost.middagskos.no`, avsender `middager@epost.middagskos.no`.
 - **Lagring:** tabellen `epost` i eksisterende lagringskonto i Norway East. Abonnementer,
   hash av private lenker, kortvarige sendeoperasjoner og misbruksgrenser. Ingen ny databaseplan.
-- **Identitet:** eksisterende administrert identitet. Egen rolle med ACS Read/Write på bare
-  senderressursen; ingen tilgang til nøkler, sletting eller andre ressurser.
+- **Identitet:** eksisterende administrert identitet med den innebygde rollen
+  **Communication and Email Service Owner**, avgrenset til bare `middagskos-prod-kommunikasjon`.
+  ACS støtter ikke egendefinerte roller pålitelig. Rollen gir også nøkkeltilgang på denne ene
+  ressursen, men appen bruker aldri nøkler eller tilkoblingsstrenger; ingen tilgang til andre ressurser.
 - **Planlegger:** eksisterende Functions Flex, hvert tiende minutt. Mandagsbrev sendes bare
   mandag kl. 08–21 i `Europe/Oslo`, med automatisk sommer-/vintertid. Andre dager ryddes
   utløpte data og utsatte bekreftelser behandles. Ingen «Always ready»-instanser.
@@ -93,11 +95,9 @@ men krever fortsatt eksplisitt godkjenning før **Infrastruktur / create** kjør
 1. Kjør **Infrastruktur** med `modus=what-if`. Kontroller at eksisterende ressurser ikke
    slettes eller flyttes. Etter godkjenning: kjør samme arbeidsflyt med `modus=create`.
    Dette oppretter `middagskos-prod-epost`, `middagskos-prod-kommunikasjon`, domenet,
-   tabellen og rollen. Påmelding er fortsatt avslått, og domenet er ikke koblet for sending.
-   Arbeidsflytens identitet må også kunne opprette den egendefinerte rollen
-   (`Microsoft.Authorization/roleDefinitions/write`). Contributor og Role Based Access Control
-   Administrator alene gir ikke denne retten. Manglende rettighet må godkjennes og ordnes av
-   administrator; appen trenger ikke utvidet tilgang, og vi endrer ikke rettigheter automatisk.
+   tabellen og rolletildelingen. Påmelding er fortsatt avslått, og domenet er ikke koblet for sending.
+   Arbeidsflytens eksisterende Contributor og Role Based Access Control Administrator på
+   ressursgruppen er nok: malen tildeler en innebygd rolle og oppretter ingen egendefinert rolle.
 2. Åpne **Azure Portal → middagskos-prod-epost → Provision domains → epost.middagskos.no**.
    Kopier Azure-genererte **Domain verification**, **SPF**, **DKIM** og **DKIM2**.
    De faktiske postene finnes også i ARM-utrullingens utdata `epostDns`.
