@@ -5,6 +5,7 @@ using 'main.bicep'
 param prefiks = 'middagskos'
 param miljo = 'prod'
 param swaLokasjon = 'westeurope'
+param swaRepoUrl = 'https://github.com/webmaxru/middagskos'
 param pythonVersjon = '3.12'
 param instansMinneMB = 512
 param maksInstanser = 10

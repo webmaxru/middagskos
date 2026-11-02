@@ -92,6 +92,17 @@ skjuler påmeldingen, avviser e-postkall med 503 og gjør timeren til en tom kj�
 `opprettEpost = true`, `epostAktiv = false` i `main.bicepparam` forbereder ressursene,
 men krever fortsatt eksplisitt godkjenning før **Infrastruktur / create** kjøres.
 
+Før utrulling må `swaRepoUrl` samsvare med nettsidens eksisterende GitHub-kilde.
+Produksjonsparametrene bevarer `repositoryUrl`, `branch = main` og `provider = GitHub`;
+Azure kan avvise ny utrulling hvis disse utelates etter at innhold er publisert
+([Azure/static-web-apps#516](https://github.com/Azure/static-web-apps/issues/516)).
+Dette gir ikke ny GitHub-tilgang og bruker ingen `repositoryToken`.
+`deploymentAuthPolicy`, `stableInboundIP` og `trafficSplitting` kan fortsatt vises som
+fjernet i forhåndsvisningen selv om de er tjenestestyrte felt
+([Azure/arm-template-whatif#390](https://github.com/Azure/arm-template-whatif/issues/390)).
+Ikke legg slike felt inn i malen for å skjule varselet. Kontroller de faktiske verdiene
+for CORS/TLS og lagringspolicyer, og skill dem fra reelle endringer før godkjenning.
+
 1. Kjør **Infrastruktur** med `modus=what-if`. Kontroller at eksisterende ressurser ikke
    slettes eller flyttes. Etter godkjenning: kjør samme arbeidsflyt med `modus=create`.
    Dette oppretter `middagskos-prod-epost`, `middagskos-prod-kommunikasjon`, domenet,

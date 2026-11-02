@@ -34,6 +34,9 @@ param lokasjon string = resourceGroup().location
 @allowed([ 'westeurope', 'eastus2', 'centralus', 'westus2', 'eastasia' ])
 param swaLokasjon string = 'westeurope'
 
+@description('GitHub-repo som allerede publiserer nettsiden fra main. Bevarer kildemetadata ved ny utrulling; tomt for en ny, frakoblet nettside.')
+param swaRepoUrl string = ''
+
 @description('Python-versjon for funksjonsappen.')
 @allowed([ '3.11', '3.12', '3.13' ])
 param pythonVersjon string = '3.12'
@@ -388,11 +391,15 @@ resource frontend 'Microsoft.Web/staticSites@2024-04-01' = {
   location: swaLokasjon
   tags: tagger
   sku: { name: 'Free', tier: 'Free' }
-  properties: {
-    // Ingen repo-kobling her: GitHub Actions deployer med deploy-token (se docs/AZURE.md).
+  properties: union({
     allowConfigFileUpdates: true
     stagingEnvironmentPolicy: 'Enabled'
-  }
+  }, empty(swaRepoUrl) ? {} : {
+    // Bevar metadata fra forrige publisering. Actions bruker fortsatt deploy-token, ikke repositoryToken.
+    repositoryUrl: swaRepoUrl
+    branch: 'main'
+    provider: 'GitHub'
+  })
 }
 
 // ---------------------------------------------------------------- Functions Flex Consumption
