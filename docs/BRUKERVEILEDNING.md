@@ -112,6 +112,46 @@ bruke filtrene nå. Ikke lagre følsomme valg på en delt enhet.
 Eldre filtre med en kronegrense migreres: 0 kr blir «unngå pristillegg», andre
 grenser slår av avkrysningen. Kontroller valgene etter flyttingen.
 
+## Valgfritt: e-post på mandager
+
+Når e-post er aktivert av den som drifter tjenesten, finner du **E-post på mandager**
+under middagslisten og i bunnteksten. Det er ikke en konto, og du trenger ikke passord.
+
+1. Still inn leverandøren og matvalgene under **Velg selv**. Kontroller oppsummeringen i e-postfeltet.
+2. Skriv e-postadressen, samtykk til lagring av adressen og matvalgene, og be om en bekreftelseslenke.
+3. Åpne e-posten og trykk **Bekreft påmelding** på nettsiden innen 48 timer. Først da blir brevet aktivert.
+
+Vi sender nye forslag **mandager fra kl. 08, norsk tid**, fordelt utover dagen.
+Matkasser gjelder neste leveringsuke; Oda gjelder inneværende uke. Valgt menyuke
+låses ikke i abonnementet. Forslagene bruker regelmotoren, ikke KI eller KI-kvoten.
+Teksten du skrev til KI følger ikke med. Vil du bruke et KI-tolket filter, lagre det
+først og kontroller valgene under **Velg selv** før påmelding.
+
+Brevet viser retter, pristillegg, begrunnelser og leverandørlenker. Mangler passende
+retter, sier vi det uten å svekke filtrene. Manglende eller foreldet ukemeny utsetter
+brevet; vi sender ikke en gammel uke som om den var ny. Sending kan bli forsinket
+av leverandørfeil eller tjenestens kostnads- og sendegrenser.
+
+**Endre matvalg eller ta pause** i brevet åpner abonnementet uten innlogging.
+**Endre matvalg** fyller inn filtrene; **Lagre i mandagsbrevet** lagrer på serveren.
+Vanlig **Lagre filteret** lagrer fortsatt bare i nettleseren. Endringer på nettsiden
+oppdaterer aldri abonnementet automatisk. Du kan pause i 2 eller 4 uker, eller
+til du selv trykker **Start igjen**.
+
+**Meld meg av og slett** stopper abonnementet og sletter adressen og matvalgene.
+Å åpne lenken alene melder deg ikke av; du bekrefter med knappen på siden. Dette
+hindrer e-postskannere i å endre abonnementet. En allerede sendt e-post kan ikke
+trekkes tilbake. Lokalt lagrede filtre slettes separat.
+
+Mistet lenken? Åpne **Allerede påmeldt? Hent en ny lenke**. Den nye lenken varer
+én time. Lenker i mandagsbrev varer 90 dager for administrasjon, ett år for avmelding.
+Del dem ikke: de gir tilgang til abonnementet. Lenken fjernes fra adressefeltet
+etter åpning og lagres ikke i nettleserens lokale lagring.
+
+Vi lagrer bare adressen, leverandøren, filtrene og samtykke-/bekreftelsestidspunkt.
+Ingen åpningstracking, sporingsbilder eller KI-tekst. Full informasjon står under
+**Personvern for mandagsbrevet** på nettsiden.
+
 ## Valgfritt: skriv ønsker med KI
 
 Velg **Skriv ønsker · KI**. Skriv opptil 2 000 tegn i **Beskriv hva dere liker**,

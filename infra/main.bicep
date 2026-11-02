@@ -72,6 +72,23 @@ param kiMaksPerDogn int = 5000
 @description('CRON (NCRONTAB, UTC) for ukentlig oppdatering. Standard: onsdag 05:00 UTC.')
 param oppdaterCron string = '0 0 5 * * 3'
 
+@description('Opprett ACS Email og eget avsenderdomene. Krever eksplisitt godkjenning før utrulling.')
+param opprettEpost bool = false
+
+@description('Åpne påmelding og sending først etter verifisering av domene, SPF og begge DKIM-poster.')
+param epostAktiv bool = false
+
+@description('Eget avsenderdomene; bruk et underdomene for å skille fra vanlig e-post.')
+param epostDomene string = ''
+
+@description('Sendetak under ACS-standardkvoten for verifiserte egne domener. Øk først etter godkjent Azure-kvote.')
+@minValue(1)
+param epostPerTime int = 90
+
+@description('Globalt døgntak for alle brev, også bekreftelser. Kostnadsbrems, ikke en leveringsgaranti.')
+@minValue(1)
+param epostPerDogn int = 500
+
 @secure()
 @description('TypeSafe API-nøkkel. Tom = ikke sett nå (kan legges inn i Key Vault senere).')
 param typesafeApiNokkel string = ''
@@ -192,6 +209,22 @@ resource tabellTjeneste 'Microsoft.Storage/storageAccounts/tableServices@2023-05
 resource kvote 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = {
   parent: tabellTjeneste
   name: kvoteTabell
+}
+
+resource epostTabell 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = if (opprettEpost) {
+  parent: tabellTjeneste
+  name: 'epost'
+}
+
+module epost 'modules/epost.bicep' = if (opprettEpost) {
+  name: 'epost'
+  params: {
+    navn: navnBase
+    domene: epostDomene
+    aktiv: epostAktiv
+    identitetPrincipalId: identitet.properties.principalId
+    tagger: tagger
+  }
 }
 
 // Livssyklus: slett gamle KI-svar-buffere etter 30 dager (ukemenyer beholdes for historikk).
@@ -407,6 +440,11 @@ var appInnstillinger = [
   { name: 'MIDDAGSKOS_KVOTE_TABELL', value: kvoteTabell }
   { name: 'MIDDAGSKOS_BUFFER', value: '/tmp/middagskos-buffer' }
   { name: 'MIDDAGSKOS_OPPDATER_CRON', value: oppdaterCron }
+  { name: 'MIDDAGSKOS_EPOST_AKTIV', value: string(opprettEpost && epostAktiv) }
+  { name: 'MIDDAGSKOS_EPOST_ENDPOINT', value: opprettEpost ? epost!.outputs.endepunkt : '' }
+  { name: 'MIDDAGSKOS_EPOST_AVSENDER', value: opprettEpost ? epost!.outputs.avsenderadresse : '' }
+  { name: 'MIDDAGSKOS_EPOST_PER_TIME', value: string(epostPerTime) }
+  { name: 'MIDDAGSKOS_EPOST_PER_DOGN', value: string(epostPerDogn) }
   { name: 'MIDDAGSKOS_KI_LEVERANDOR', value: kiLeverandor }
   { name: 'MIDDAGSKOS_KONTAKT', value: kontakt }
   { name: 'MIDDAGSKOS_KI_GRATIS_PER_UKE', value: string(kiGratisPerUke) }
@@ -515,3 +553,5 @@ output lagringskonto string = lagring.name
 output nokkelhvelv string = hvelv.name
 output identitetClientId string = identitet.properties.clientId
 output kiEndepunkt string = kiEndepunkt
+output epostDomeneId string = opprettEpost ? epost!.outputs.domeneId : ''
+output epostDns object = opprettEpost ? epost!.outputs.dns : {}

@@ -11,6 +11,152 @@ for å få alt opp å gå.
 
 ---
 
+## Mandagsbrev
+
+### UX og arkitektur
+
+Påmelding ligger ved middagslisten, ikke i en popup: kontroller eksisterende matvalg,
+skriv adresse, gi samtykke og bekreft via e-post. Ingen konto, passord eller ny profilbygger.
+Hvert brev har lenker til endring, pause/gjenopptakelse og avmelding/sletting. Et eget
+«hent ny lenke»-skjema gjør administrasjonen tilgjengelig også uten et gammelt brev.
+Lokale filtre og serverlagret abonnement holdes adskilt; ingen automatisk overskriving.
+
+- **Sending:** Azure Communication Services Email, europeisk datalokasjon, eget underdomene
+  `epost.middagskos.no`, avsender `middager@epost.middagskos.no`.
+- **Lagring:** tabellen `epost` i eksisterende lagringskonto i Norway East. Abonnementer,
+  hash av private lenker, kortvarige sendeoperasjoner og misbruksgrenser. Ingen ny databaseplan.
+- **Identitet:** eksisterende administrert identitet. Egen rolle med ACS Read/Write på bare
+  senderressursen; ingen tilgang til nøkler, sletting eller andre ressurser.
+- **Planlegger:** eksisterende Functions Flex, hvert tiende minutt. Mandagsbrev sendes bare
+  mandag kl. 08–21 i `Europe/Oslo`, med automatisk sommer-/vintertid. Andre dager ryddes
+  utløpte data og utsatte bekreftelser behandles. Ingen «Always ready»-instanser.
+- **Utvalg:** eksisterende deterministiske profilvelger, uten KI-kall. Matkasser bruker nøyaktig
+  neste ISO-uke; Oda bruker inneværende uke. Manglende/over seks dager gammel meny sendes ikke.
+  Menyjobben kjører mandag 05 UTC før brevet, i tillegg til onsdag.
+- **Kontroll:** Azure-operasjons-ID og ETag-krav hindrer parallelle arbeidere og manuelle
+  omkjøringer i å sende samme ukebrev på nytt. En eksplisitt 429 prøves senere etter minst
+  `Retry-After`. Ved tidsavbrudd, krasj eller tvetydig feil spør vi etter status; vi sender
+  aldri blindt på nytt. En uavklart levering krever oppfølging i loggen. «Succeeded» hos ACS
+  betyr sendt videre for levering, ikke at e-posten nødvendigvis kom i innboksen.
+
+### Billigste planlegger og kostnadsramme
+
+Kontrollert mot offentlige priskilder **02.11.2026**:
+
+| Alternativ | Marginalkostnad og begrensninger | Valg |
+|---|---|---|
+| Functions-timer i eksisterende Flex-app | Ingen ny fast månedspris. Omtrent 4 464 korte vedlikeholdskall/mnd, pluss faktisk sendetid og lagring. Kan inngå i abonnementsdelte gratisgrenser på 250 000 kall / 100 000 GB-s hvis tilbudet er kvalifisert | **Valgt:** eksisterende identitet, drift og overvåking |
+| GitHub Actions-cron | Private repoer bruker inkluderte minutter; utover kvoten koster vanlig Linux 2-core 0,006 USD/min, avrundet per jobb. Standardkjørere er gratis for offentlige repoer. Planlagte jobber kan forsinkes eller falle bort ved belastning; offentlige repoer deaktiveres etter 60 dagers inaktivitet | Kan være 0 USD, men ikke en bedre driftsavhengighet her |
+| Logic Apps / egen jobbplattform | Ny ressurs og egen forbruks-/driftsmodell | Ikke nødvendig for en jobb eksisterende Functions kan gjøre |
+
+GitHub Actions er tilgjengelig som **manuell reserve** i `epost.yml` («Behandle e-post nå»).
+Den bruker OIDC og en maskert funksjonsnøkkel hentet under kjøringen; ingen nye GitHub-hemmeligheter.
+Den omgår ikke mandagsvindu, samtykke, kvoter eller duplikatvern. Ikke aktiver en ekstra cron
+uten å ta stilling til om den skal erstatte, ikke duplisere, timeren.
+
+Azure Retail Prices API returnerte for Email / West Europe og Global:
+**0,00025 USD per sendt mottakere-post + 0,00012 USD/MB**.
+Med 4,33 brev/måned og **0,05 MB per brev som regneantakelse**, blir ren e-postkostnad:
+
+| Bekreftede abonnenter | Ukebrev/mnd | E-postkostnad/mnd, anslag |
+|---|---|---|
+| 100 | 433 | 0,11 USD |
+| 1 000 | 4 330 | 1,11 USD |
+| 10 000 | 43 300 | 11,08 USD |
+
+Bekreftelser og administrasjonslenker, Functions, lagringsoperasjoner og eventuell logging kommer
+i tillegg. Dette er ikke et pristilbud eller en lovnad om gratis Azure-forbruk; gratisgrenser
+avhenger også av abonnementstilbudet og annet forbruk. Ingen vedlegg eller innebygde bilder.
+
+**Kvoter er ikke gratiskvoter.** Azure-administrert domene har 5/min og **10/time**, uten økning.
+Verifisert eget domene starter på **30/min og 100/time per abonnement**. Vår grense er
+20/min, 90/time og **500/døgn totalt**, også bekreftelser. Dette er et forsiktig lanseringstak:
+1 000 abonnenter krever høyere døgntak; 10 000 krever også godkjent Azure-kvoteøkning før lansering.
+Jobben prøver senere samme mandag, men lover ikke levering hvis kapasiteten er brukt opp.
+Øk gradvis og følg leveringsfeil/sperringer i ACS; ikke bare skru opp appens tall.
+
+Kilder:
+[Azure Retail Prices API](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Email%27),
+[ACS-priser](https://learn.microsoft.com/en-us/azure/communication-services/concepts/email-pricing),
+[ACS-kvoter](https://learn.microsoft.com/en-us/azure/communication-services/concepts/service-limits#email),
+[Flex-priser](https://azure.microsoft.com/en-us/pricing/details/functions/),
+[Actions-priser](https://docs.github.com/en/billing/reference/actions-runner-pricing),
+[Actions schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+### To-trinns aktivering og Cloudflare
+
+**Koden kan rulles ut før infrastrukturen.** Manglende/avslått `MIDDAGSKOS_EPOST_AKTIV`
+skjuler påmeldingen, avviser e-postkall med 503 og gjør timeren til en tom kjøring.
+`opprettEpost = true`, `epostAktiv = false` i `main.bicepparam` forbereder ressursene,
+men krever fortsatt eksplisitt godkjenning før **Infrastruktur / create** kjøres.
+
+1. Kjør **Infrastruktur** med `modus=what-if`. Kontroller at eksisterende ressurser ikke
+   slettes eller flyttes. Etter godkjenning: kjør samme arbeidsflyt med `modus=create`.
+   Dette oppretter `middagskos-prod-epost`, `middagskos-prod-kommunikasjon`, domenet,
+   tabellen og rollen. Påmelding er fortsatt avslått, og domenet er ikke koblet for sending.
+   Arbeidsflytens identitet må også kunne opprette den egendefinerte rollen
+   (`Microsoft.Authorization/roleDefinitions/write`). Contributor og Role Based Access Control
+   Administrator alene gir ikke denne retten. Manglende rettighet må godkjennes og ordnes av
+   administrator; appen trenger ikke utvidet tilgang, og vi endrer ikke rettigheter automatisk.
+2. Åpne **Azure Portal → middagskos-prod-epost → Provision domains → epost.middagskos.no**.
+   Kopier Azure-genererte **Domain verification**, **SPF**, **DKIM** og **DKIM2**.
+   De faktiske postene finnes også i ARM-utrullingens utdata `epostDns`.
+   Verifiseringstoken og DKIM-mål må kopieres fra din ressurs, ikke fra et eksempel.
+3. I **Cloudflare → middagskos.no → DNS → Records → Add record**, legg inn:
+
+| Type | Name i Cloudflare | Content / Target | Proxy / TTL |
+|---|---|---|---|
+| TXT | Vertnavnet Azure viser, vanligvis `epost` | Hele Azure-genererte domain-verification-verdien | TTL Auto |
+| TXT | SPF-vertsnavnet Azure viser, vanligvis `epost` | Hele Azure-genererte `v=spf1 …`-verdien | TTL Auto |
+| CNAME | Azure-generert DKIM-selector, inkludert `._domainkey.epost` | Det første Azure-genererte DKIM-målet | **DNS only**, TTL Auto |
+| CNAME | Azure-generert DKIM2-selector, inkludert `._domainkey.epost` | Det andre Azure-genererte DKIM-målet | **DNS only**, TTL Auto |
+
+Cloudflare godtar hele vertsnavn og forkorter normalt sonesuffikset automatisk. Kontroller
+at navnet ikke ender med `middagskos.no.middagskos.no`. TXT-verdier limes inn uten ekstra
+anførselstegn. CNAME-mål er vertsnavn, ikke nettadresser med `https://`.
+**Ingen MX-post, endring av www, nameserver-bytte eller proxy på DKIM er nødvendig.**
+Dette underdomenet påvirker ikke eksisterende e-post på hoveddomenet.
+Har `epost` allerede en SPF-post, må SPF-avsenderne samles i én post; aldri to `v=spf1`-poster
+på samme navn. Ikke endre hoveddomenets SPF for dette underdomenet.
+
+4. Anbefalt DMARC-start: TXT på **`_dmarc.epost`**, verdi **`v=DMARC1; p=none`**, TTL Auto.
+   Dette er overvåkingsmodus uten avvisning, ikke endelig beskyttelse mot forfalskning.
+   Etter kontroll av autentisering og leveranser kan policy strammes til `quarantine`/`reject`.
+   Legg bare til `rua` hvis det finnes en faktisk godkjent adresse som skal motta rapportene.
+5. Vent på DNS-spredning (ofte minutter, av og til lenger). Tilbake i Azure: trykk
+   **Verify** for domenet, SPF, DKIM og DKIM2 til alle er **Verified**.
+6. Sett `epostAktiv = true` i `main.bicepparam`, commit/push, kjør **what-if** og deretter
+   godkjent **create**. Malen kobler domenet, lager avsenderen `middager` med visningsnavn
+   Middagskos og aktiverer appen. Ikke koble via en annen utrullingsmetode eller legg inn passord.
+7. Test med en adresse du eier: påmelding → bekreftelse → endring → pause → start → avmelding.
+   Kontroller i faktisk mottatt e-post at SPF/DKIM/DMARC passerer. Mandagsbrevet må også
+   kontrolleres i mandagsvinduet mot fersk meny før funksjonen regnes som fullt produksjonsverifisert.
+
+### Personvern, drift og feilhåndtering
+
+Lenker inneholder 256-bit tilfeldige verdier. Bare SHA-256 lagres i lenketabellen, og formål
+og abonnementsgenerasjon sjekkes på hvert kall. Bekreftelse gjelder 48 timer, bestilt
+administrasjonslenke én time, lenke fra ukebrev 90 dager og avmelding ett år.
+Token går i fragmentet (`#`), fjernes fra adressefeltet og sendes bare i POST-kroppen;
+det lagres ikke i localStorage eller query-parametere. Å åpne brevet/lenken endrer ingenting.
+En anonym ny påmelding kan aldri endre en eksisterende abonnents matvalg.
+
+Påmelding begrenses per adresse, hash av IP og globalt. Det globale sendetaket gjelder
+også bekreftelser. Table-ETag beskytter endringer, tellere og sendekrav.
+Ubekreftede påmeldinger slettes etter 48 timer; utgåtte lenker og grenser ryddes hvert tiende
+minutt. Sendeposter beholdes inntil åtte dager; innhold og private lenker fjernes fra dem
+så snart ACS har godtatt sending. En utsatt bekreftelse utløper etter én time.
+Avmelding sletter abonnement og tilknyttede lenker/sendeposter, men kan ikke trekke tilbake
+allerede leverte brev. Misbruksgrenser utløper innen to døgn. Pausede abonnementer beholdes.
+
+Ingen åpningstracking, sporingsbilder eller ekstra KI-behandling. Ikke slå på logging av
+HTTP-kropper i Functions, ACS-klienten eller API-gatewayen: de inneholder adresser og tokens.
+Logger bruker operasjons-ID, feilkode og telleverk, ikke e-post eller matvalg.
+Bruk ACS Email Insights/Azure Monitor for leveringsfeil og undertrykte mottakere. ACS har
+en administrert suppression-liste; appen lover ikke at en godtatt sending nådde innboksen.
+Timerfeil og `feil` i `/api/epost-kjor` er driftsavvik, ikke vellykkede leveranser.
+Uavklarte operasjoner skal undersøkes før eventuell manuell korrigering, ikke bare sendes på nytt.
+
 ## 1. Arkitektur i korte trekk
 
 ```
@@ -18,11 +164,13 @@ for å få alt opp å gå.
      │
      └──────► Azure Functions, Flex Consumption       api/  – Python 3.12, 512 MB, skalerer til null
                  │  HTTP:  /api/uker, /api/meny/…, /api/velg, /api/velg-ki, /api/kvote
-                 │  Tidsutløser: oppdater_ukentlig (onsdag 05:00 UTC)
+                 │  Tidsutløser: oppdater_ukentlig (mandag/onsdag 05:00 UTC)
+                 │  E-post: vedlikehold hvert tiende minutt, ukebrev mandag fra kl. 08 norsk tid
                  │
                  ├─► Lagringskonto (finnes uansett – Flex krever den)
                  │     Blob  data/indeks.json, data/meny/<lev>/<uke>.json, data/db/middagskos.sqlite
                  │     Table kikvote  (KI-kvote per bruker, per IP og globalt per døgn)
+                 │     Table epost  (samtykke, matvalg og sendekontroll, når aktivert)
                  ├─► Key Vault  (TYPESAFE_API_KEY, ev. Foundry-nøkkel – leses som Key Vault-referanser)
                  ├─► Application Insights + Log Analytics (10 % sampling, daglig tak 0,15 GB)
                  └─► KI: TypeSafe Jev  eller  Microsoft-Decision-1 i Microsoft Foundry (EU-datasone)
@@ -78,8 +226,8 @@ Decision-1 er ikke verifisert, se kap. 6)*. Sjekk at Flex fortsatt er tilgjengel
 Det eksisterende produksjonsoppsettet bruker **Norway East**. Ikke forsøk å endre regionen ved en
 ny utrulling; `lokasjon` arver ressursgruppens region.
 
-**Ukentlig oppdatering: tidsutløseren i funksjonsappen**, ikke GitHub Actions-cron. GitHub skrur av
-planlagte arbeidsflyter etter 60 dager uten aktivitet i repoet, kallene ville kommet fra GitHubs
+**Menyoppdatering: tidsutløseren i funksjonsappen**, mandag og onsdag, ikke GitHub Actions-cron. I offentlige repoer
+skrur GitHub av planlagte arbeidsflyter etter 60 dager uten aktivitet; repoet her er privat. Kallene ville kommet fra GitHubs
 IP-adresser, og vi måtte gitt GitHub skrivetilgang til lagringen. `oppdater.yml` finnes bare for
 manuell kjøring (f.eks. rett etter første deploy).
 

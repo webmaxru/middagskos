@@ -40,6 +40,8 @@ Ett klikk på KI-knappen bruker høyst ett av de gratis KI-valgene i uka, og nø
 er gratis. Nettsiden har nøytrale standardvalg, ikke familiens eksempelregler. Den innebygde
 veiledningen forklarer alle valg, lagring og begrensninger. Se også
 [full brukerveiledning](docs/BRUKERVEILEDNING.md). Bare filteret lagres, og bare i denne nettleseren.
+Et valgfritt **mandagsbrev** kan lagre e-post og matvalg på serveren etter samtykke og bekreftelse.
+Det åpnes først når avsenderdomenet er verifisert; se [oppsett og kostnader](docs/AZURE.md#mandagsbrev).
 Middagskos bestiller ikke for deg. **For utviklere** i bunnteksten viser JSON-en som sendes til og fra
 modellen, med antall tokens.
 

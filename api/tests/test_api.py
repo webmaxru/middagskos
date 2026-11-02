@@ -56,16 +56,17 @@ def test_helse():
     assert h["ki_leverandor"] == "mock"
 
 
-def test_oppdateringsrute_kan_registreres_og_krever_nokkel():
+def test_administrasjonsruter_kan_registreres_og_krever_nokkel():
     from azure.functions import AuthLevel, HttpMethod
     from function_app import app
 
     funksjoner = app.get_functions()
-    oppdater = next(f for f in funksjoner if f.get_function_name() == "admin_oppdater")
-    utloser = oppdater.get_trigger().get_dict_repr()
-    assert utloser["route"] == "oppdater"
-    assert utloser["authLevel"] == AuthLevel.FUNCTION
-    assert utloser["methods"] == [HttpMethod.POST]
+    for navn, rute in (("admin_oppdater", "oppdater"), ("admin_epost", "epost-kjor")):
+        funksjon = next(f for f in funksjoner if f.get_function_name() == navn)
+        utloser = funksjon.get_trigger().get_dict_repr()
+        assert utloser["route"] == rute
+        assert utloser["authLevel"] == AuthLevel.FUNCTION
+        assert utloser["methods"] == [HttpMethod.POST]
     for funksjon in funksjoner:
         binding = funksjon.get_trigger().get_dict_repr()
         if binding["type"] == "httpTrigger":

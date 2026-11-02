@@ -8,6 +8,7 @@ tolkingen av teksten og vurderingen av hver rett. Ingenting går ut på nettet, 
 from __future__ import annotations
 
 import json
+import datetime as dt
 import re
 import sys
 import threading
@@ -24,8 +25,9 @@ for _sti in (ROOT, ROOT / "api"):
 
 from middagskos.ki.klient import Svar  # noqa: E402
 from middagskos.modell import Rett  # noqa: E402
-from middagskos_api import profil, tjenester  # noqa: E402
+from middagskos_api import epost, profil, tjenester  # noqa: E402
 from middagskos_api.datalager import INDEKS, LokaltLager, Minnecache, menynavn  # noqa: E402
+from middagskos_api.epostlager import Minnelager  # noqa: E402
 from middagskos_api.kvote import KvoteVakt, Minnetellere  # noqa: E402
 from playwright.sync_api import expect  # noqa: E402
 
@@ -127,7 +129,7 @@ def _lag_handler(nettsted: "Nettsted"):
             status = 200
             try:
                 if metode == "GET" and sti_ == "innstillinger":
-                    svar = profil.skjema()
+                    svar = {**profil.skjema(), "epost": {"aktiv": n.epost_aktiv}}
                 elif metode == "GET" and sti_ == "uker":
                     svar = tjenester.uker(n.cache)
                 elif metode == "GET" and sti_.startswith("meny/"):
@@ -140,6 +142,12 @@ def _lag_handler(nettsted: "Nettsted"):
                     svar = tjenester.velg_regler(n.cache, kropp)
                 elif metode == "POST" and sti_ == "velg-ki":
                     svar = tjenester.velg_ki(n.cache, kropp, n.vakt, lambda: Modell(n.modell))
+                elif metode == "POST" and sti_ in ("epost/pameld", "epost/lenke"):
+                    svar = n.epost.be_om_lenke(kropp, "192.0.2.1", gjenopprett=sti_.endswith("/lenke"))
+                elif metode == "POST" and sti_ == "epost/vis":
+                    svar = n.epost.vis(kropp.get("token"), kropp.get("formal", "endre"))
+                elif metode == "POST" and sti_ == "epost/administrer":
+                    svar = n.epost.administrer(kropp)
                 else:
                     status, svar = 404, {"feil": f"Ukjent endepunkt {sti.path}"}
             except tjenester.ApiFeil as feil:
@@ -166,7 +174,8 @@ class Nettsted:
                            rettstyper=[type_], porsjoner=porsjoner, tillegg={p: kr for p in porsjoner},
                            lenke=f"https://eksempel.no/{lev}/oppskrifter/{i}")
                       for i, (rett, protein, type_, kr) in enumerate(RETTER)]
-            lager.skriv_json(menynavn(lev, UKE), {"retter": [r.til_dict() for r in retter], "uke": UKE})
+            lager.skriv_json(menynavn(lev, UKE), {"retter": [r.til_dict() for r in retter], "uke": UKE,
+                                                "publisert": "2026-11-02T07:00:00+00:00"})
             oppforinger[lev] = {"navn": navn, "standard": UKE, "uker": {UKE: {}}}
         lager.skriv_json(INDEKS, {"leverandorer": oppforinger, "oppdatert": "2026-11-01T00:00:00Z"})
         self.cache = Minnecache(lager)
@@ -176,7 +185,16 @@ class Nettsted:
         self.serverfeil: list[str] = []
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), _lag_handler(self))
         self.url = f"http://127.0.0.1:{self._server.server_port}"
+        self.brev = []
+        self.epost_aktiv = True
+        self.epost = epost.Epost(Minnelager(), SimpleNamespace(send=self._send_brev), self.cache,
+                                nettsted=self.url,
+                                klokke=lambda: dt.datetime(2026, 11, 2, 8, tzinfo=epost.OSLO))
         self._traad = threading.Thread(target=self._server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+
+    def _send_brev(self, melding, operasjon):
+        self.brev.append(melding)
+        return {"id": operasjon, "status": "Succeeded"}
 
     def __enter__(self):
         self._traad.start()

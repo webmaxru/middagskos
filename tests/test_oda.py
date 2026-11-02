@@ -16,6 +16,19 @@ FIXTURER = Path(__file__).parent / "fixtures" / "oda"
 UKE = IsoUke(2026, 44)  # 27.10.2026 ligger i ISO-uke 44
 
 
+class FiksturDato(dt.date):
+    @classmethod
+    def today(cls):
+        return cls(2026, 10, 27)
+
+
+class FiksturOda(Oda):
+    def hent_raa(self, uke):
+        # Den lagrede menyen må vurderes på innhentingsdagen, ikke på dagen testen kjøres.
+        with patch("middagskos.leverandorer.oda.dt.date", FiksturDato):
+            return super().hent_raa(uke)
+
+
 def html() -> str:
     return (FIXTURER / "oppskrifter_utdrag_2026-10-27.html").read_text(encoding="utf-8")
 
@@ -36,7 +49,7 @@ def adapter_med_buffer() -> Oda:
     }
     buffer = Hurtigbuffer(Path(tempfile.mkdtemp(prefix="middagskos-test-")), ttl_timer=24 * 365 * 100)
     buffer.skriv("oda", str(UKE), "ukens_tips-v2", raa)
-    return Oda(buffer=buffer, klient=HoefligKlient(frakoblet=True))
+    return FiksturOda(buffer=buffer, klient=HoefligKlient(frakoblet=True))
 
 
 class TestOda(unittest.TestCase):

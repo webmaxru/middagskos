@@ -21,6 +21,17 @@
   let skjema, indeks, opptatt = false, menyKlar = false, menySekvens = 0, kvoteSekvens = 0;
   let midlertidigId = null, tilgjengeligePorsjoner = [], lagretFilter = null;
   let loggGen = 0, loggKo = Promise.resolve(), sesjon = [], tokenSum = { inn: 0, ut: 0 }, sisteTokens = { inn: 0, ut: 0 };
+  let epostToken = "", epostFormal = "", epostKonto = null, epostOpptatt = false;
+  let privatLenke = null;
+  function lesEpostLenke() {
+    privatLenke = new URLSearchParams(location.hash.slice(1)).get("epost");
+    if (privatLenke === null) return;
+    epostFormal = ""; epostToken = ""; epostKonto = null;
+    const treff = /^(bekreft|endre|stopp)\.([A-Za-z0-9_-]{43})$/.exec(privatLenke);
+    if (treff) [, epostFormal, epostToken] = treff;
+    history.replaceState(null, "", location.pathname + location.search + "#epost-konto");
+  }
+  lesEpostLenke();
 
   function element(tag, tekst, klasse) {
     const e = document.createElement(tag);
@@ -185,9 +196,12 @@
     if (!skjema) return;
     try {
       $("aktive-valg").replaceChildren(...lagChips(lesProfil(), skjema));
+      $("epost-valg").replaceChildren(element("li", $("leverandor").selectedOptions[0]?.textContent || "", "chip"),
+        ...lagChips(lesProfil(), skjema));
       $("filterstatus").textContent = "Bruk «Finn middager» når valgene passer dere.";
     } catch (feil) {
       $("aktive-valg").replaceChildren();
+      $("epost-valg").replaceChildren(element("li", feil.message));
       $("filterstatus").textContent = feil.message;
     }
   }
@@ -737,6 +751,122 @@
 
   function oppdaterTegn() { $("tegn").textContent = `${$("onsker").value.length} / 2000 tegn`; }
 
+  function epostMelding(id, tekst, feil = false) {
+    $(id).textContent = tekst;
+    $(id).setAttribute("role", feil ? "alert" : "status");
+  }
+
+  const epostPost = (sti, data) => hent(`/epost/${sti}`, { method: "POST", body: JSON.stringify(data) });
+
+  function visEpostKonto(data) {
+    epostKonto = data;
+    $("epost-konto").hidden = false;
+    $("epost-konto-valg").replaceChildren(...(data.oppsummering || []).map((s) => element("li", s)));
+    $("epost-konto-handlinger").hidden = data.status === "slettet";
+    const venter = epostFormal === "bekreft", stopp = data.status === "kan_avmeldes";
+    for (const id of ["epost-rediger", "epost-pause", "epost-pause-felt"]) $(id).hidden = venter || stopp || data.status === "slettet";
+    $("epost-bekreft").hidden = epostFormal !== "bekreft";
+    $("epost-start").hidden = data.status !== "pause";
+    $("epost-stopp").hidden = venter;
+    const status = data.status === "slettet" ? data.melding : stopp ? "Trykk «Meld meg av og slett» for å stoppe mandagsbrevet."
+      : venter ? `Bekreft mandagsbrevet til ${data.epost}. Se over matvalgene først.`
+      : data.status === "pause" ? `Mandagsbrevet til ${data.epost} er satt på pause${data.pause_til ? ` til ${new Date(data.pause_til * 1000).toLocaleDateString("nb-NO")}` : " til du starter igjen"}.`
+      : `Påmeldt: ${data.epost} · ${data.leverandor}. Nye forslag mandager fra kl. 08, norsk tid.`;
+    epostMelding("epost-konto-status", status);
+    $("epost-rediger").disabled = !skjema || !indeks;
+  }
+
+  async function epostHandling(handling, ekstra = {}) {
+    if (epostOpptatt) return;
+    epostOpptatt = true;
+    const knapper = [...$("epost-konto").querySelectorAll("button"), $("epost-lagre")];
+    knapper.forEach((b) => { b.disabled = true; });
+    epostMelding("epost-konto-status", "Lagrer …");
+    try {
+      const data = await epostPost("administrer", { token: epostToken, handling, revisjon: epostKonto?.revisjon, ...ekstra });
+      if (data.token) { epostToken = data.token; epostFormal = "endre"; }
+      if (data.status === "slettet") { epostToken = ""; epostFormal = ""; }
+      visEpostKonto(data);
+      $("epost-rediger-handling").hidden = true;
+      $("epost-konto").scrollIntoView({ block: "start", behavior: rulling() });
+      $("epost-konto-tittel").focus({ preventScroll: true });
+    } catch (feil) {
+      epostMelding("epost-konto-status", feil.message, true);
+      $("epost-konto").scrollIntoView({ block: "start", behavior: rulling() });
+    } finally {
+      epostOpptatt = false;
+      knapper.forEach((b) => { b.disabled = false; });
+      $("epost-rediger").disabled = !skjema || !indeks;
+    }
+  }
+
+  async function lastEpostLenke() {
+    if (privatLenke === null) return;
+    $("epost-konto").hidden = false;
+    $("epost-konto-handlinger").hidden = true;
+    $("epost-konto-valg").replaceChildren();
+    $("epost-rediger-handling").hidden = true;
+    if (!epostToken) {
+      epostMelding("epost-konto-status", "Lenken er ikke gyldig. Be om en ny lenke under «E-post på mandager».", true);
+      return;
+    }
+    try { visEpostKonto(await epostPost("vis", { token: epostToken, formal: epostFormal })); }
+    catch (feil) { epostMelding("epost-konto-status", feil.message, true); }
+  }
+
+  for (const [form, felt, status, gjenopprett] of [
+    ["epost-pamelding", "epost-adresse", "epost-status", false],
+    ["epost-lenkeskjema", "epost-lenke-adresse", "epost-lenke-status", true],
+  ]) {
+    $(form).addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const knapp = $(form).querySelector("button");
+      if (knapp.disabled) return;
+      let data = { epost: $(felt).value };
+      try {
+        if (!gjenopprett) data = { ...data, profil: lesProfil(), leverandor: $("leverandor").value,
+          samtykke: $("epost-samtykke").checked };
+      } catch (feil) { epostMelding(status, feil.message, true); return; }
+      knapp.disabled = true;
+      epostMelding(status, "Sender forespørselen …");
+      try {
+        const svar = await epostPost(gjenopprett ? "lenke" : "pameld", data);
+        epostMelding(status, svar.melding);
+      } catch (feil) { epostMelding(status, feil.message, true); }
+      finally { knapp.disabled = false; }
+    });
+  }
+  $("epost-bekreft").addEventListener("click", () => epostHandling("bekreft"));
+  $("epost-stopp").addEventListener("click", () => epostHandling("stopp"));
+  $("epost-start").addEventListener("click", () => epostHandling("start"));
+  $("epost-pause").addEventListener("click", () => epostHandling("pause", { uker: Number($("epost-pause-uker").value) }));
+  $("epost-lagre").addEventListener("click", () => {
+    try { epostHandling("lagre", { profil: lesProfil(), leverandor: $("leverandor").value }); }
+    catch (feil) { melding(feil.message, true); }
+  });
+  $("epost-avbryt").addEventListener("click", () => {
+    $("epost-rediger-handling").hidden = true;
+    epostMelding("epost-konto-status", "Redigeringen er avbrutt. Mandagsbrevet er ikke endret.");
+  });
+  $("epost-rediger").addEventListener("click", async () => {
+    if (!epostKonto || !skjema || !indeks || epostOpptatt) return;
+    if (!Object.hasOwn(indeks.leverandorer, epostKonto.leverandor)) {
+      epostMelding("epost-konto-status", "Leverandøren har ingen publisert meny nå. Du kan fortsatt pause eller melde deg av.", true);
+      return;
+    }
+    byttFane(false);
+    $("leverandor").value = epostKonto.leverandor;
+    visProfil(epostKonto.profil);
+    await lastMeny(true);
+    ugyldigResultat();
+    $("epost-rediger-handling").hidden = false;
+    melding("Matvalgene fra mandagsbrevet er fylt inn. Kontroller personer og leverandør; lagre med «Lagre i mandagsbrevet».");
+    $("kosthold").focus();
+  });
+  for (const id of ["epost", "epost-personvern"]) {
+    document.querySelectorAll(`a[href="#${id}"]`).forEach((a) => a.addEventListener("click", () => { $(id).open = true; }));
+  }
+
   $("fane-ki").addEventListener("click", () => byttFane(true));
   $("fane-regler").addEventListener("click", () => byttFane(false));
   for (const id of ["fane-ki", "fane-regler"]) $(id).addEventListener("keydown", (e) => {
@@ -810,11 +940,17 @@
     }
   }
   window.addEventListener("hashchange", apneAnker);
+  window.addEventListener("hashchange", () => {
+    if (new URLSearchParams(location.hash.slice(1)).has("epost")) {
+      lesEpostLenke(); lastEpostLenke();
+    }
+  });
   document.querySelectorAll('a[href="#inspirasjon"], a[href="#veiledning"]').forEach((a) => a.addEventListener("click", () => {
     $(a.hash.slice(1)).open = true;
   }));
 
   async function start() {
+    lastEpostLenke();
     eksempler(); ideer(); oppdaterTegn();
     if (["#inspirasjon", "#veiledning"].includes(location.hash)) apneAnker();
     if (location.hash === "#utvikler") {
@@ -835,6 +971,10 @@
       }));
       if (indeks.leverandorer.godtlevert) $("leverandor").value = "godtlevert";
       klargjorSkjema();
+      $("epost").hidden = !skjema.epost?.aktiv;
+      $("epost-snarvei").hidden = !skjema.epost?.aktiv;
+      $("epost-rediger").disabled = false;
+      if (["#epost", "#epost-personvern"].includes(location.hash)) $(location.hash.slice(1)).open = true;
       const lagret = lesLagret();
       if (lagret && lagret.feil) $("lagringsstatus").textContent = lagret.feil;
       else if (lagret) {

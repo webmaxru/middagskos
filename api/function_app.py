@@ -32,7 +32,7 @@ fjernet = konfig.rydd_uloste_kv_referanser()
 if fjernet:
     logging.warning("Key Vault-referanser ikke løst (hemmelighet mangler?): %s", ", ".join(fjernet))
 
-from middagskos_api import oppdatering, tjenester  # noqa: E402
+from middagskos_api import epost, oppdatering, tjenester  # noqa: E402
 from middagskos_api.datalager import Minnecache, standard_lager  # noqa: E402
 from middagskos_api.kvote import KvoteVakt, standard_tellere  # noqa: E402
 
@@ -141,7 +141,7 @@ def kvote(req: func.HttpRequest) -> func.HttpResponse:
 def innstillinger(req: func.HttpRequest) -> func.HttpResponse:
     from middagskos_api.profil import skjema
 
-    return _svar(skjema())
+    return _svar({**skjema(), "epost": epost.innstillinger()})
 
 
 @app.route(route="tolk-onsker", methods=["POST"])
@@ -176,3 +176,48 @@ def oppdater_ukentlig(timer: func.TimerRequest) -> None:
     logging.info("Ukentlig oppdatering: %d publisert, %d feil", len(rapport.get("publisert", [])), len(feil))
     if feil:
         logging.error("Feil under oppdatering: %s", json.dumps(feil, ensure_ascii=False))
+
+
+@app.route(route="epost/{handling}", methods=["POST"])
+def epost_api(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        if len(req.get_body()) > 12000:
+            raise tjenester.ApiFeil(413, "E-postforespørselen er for stor.")
+        kropp = _kropp(req)
+        handling = req.route_params.get("handling")
+        tjeneste = epost.standard(cache())
+        if handling in ("pameld", "lenke"):
+            data = tjeneste.be_om_lenke(kropp, _ip(req), gjenopprett=handling == "lenke")
+        elif handling == "vis":
+            data = tjeneste.vis(kropp.get("token"), kropp.get("formal", "endre"))
+        elif handling == "administrer":
+            data = tjeneste.administrer(kropp)
+        else:
+            raise tjenester.ApiFeil(404, "Ukjent e-posthandling.")
+        return _svar(data)
+    except tjenester.ApiFeil as feil:
+        return _svar({"feil": feil.melding}, feil.status)
+    except epost.Konflikt:
+        return _svar({"feil": "Abonnementet ble endret samtidig. Åpne lenken på nytt."}, 409)
+    except Exception as feil:
+        logging.error("E-postforespørsel feilet (%s); personopplysninger logges ikke.", type(feil).__name__)
+        return _svar({"feil": "Kunne ikke behandle e-postforespørselen. Prøv igjen senere."}, 503)
+
+
+@app.route(route="epost-kjor", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
+def admin_epost(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        rapport = epost.standard(cache()).kjor()
+        return _svar(rapport, 503 if rapport["feil"] else 200)
+    except tjenester.ApiFeil as feil:
+        return _svar({"feil": feil.melding}, feil.status)
+
+
+@app.timer_trigger(arg_name="timer", schedule="0 */10 * * * *", run_on_startup=False, use_monitor=True)
+def epost_vedlikehold(timer: func.TimerRequest) -> None:
+    if not epost.aktivert():
+        return
+    rapport = epost.standard(cache()).kjor()
+    logging.info("E-postvedlikehold: %s", json.dumps(rapport))
+    if rapport["feil"]:
+        raise RuntimeError("E-postvedlikehold har uavklarte feil; se operasjons-ID-er i loggen.")

@@ -78,7 +78,7 @@ nav a, .bunnlenker a, .utvikler-lenke { display: inline-flex; align-items: cente
 .feltgrid.to { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .feltgrid > label, .seksjonshode > label { display: flex; flex-direction: column; gap: .4rem; }
 label { font-size: .875rem; font-weight: 600; line-height: 1.4; }
-select, input[type="number"], textarea { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 1rem; font-weight: 400; }
+select, input[type="number"], input[type="email"], textarea { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 1rem; font-weight: 400; }
 select { padding-right: .25rem; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 textarea { margin-top: .75rem; resize: vertical; min-height: 9rem; line-height: 1.5; }
@@ -140,6 +140,18 @@ summary::marker { color: var(--muted); font-size: .8em; }
 .chip { padding: .3rem .55rem; background: var(--soft); border-radius: 3px; color: var(--text); font-size: .8125rem; }
 .chip-unnga { color: var(--accent); background: var(--selected); }
 .kildenotat { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+.epost-panel { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.epost-panel > p, .epost-panel .chips { margin-top: .75rem; }
+.epost-skjema { display: grid; gap: 1rem; margin-block: 1rem; }
+.epost-skjema > label:not(.avkrysning) { display: grid; gap: .4rem; }
+.epost-skjema button { justify-self: start; max-width: 100%; }
+.epost-konto { padding: 1.25rem; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius); }
+.epost-konto p { margin-top: .75rem; }
+.epost-konto .knapper { margin-top: 1rem; align-items: end; }
+.epost-status[role="alert"], #epost-konto-status[role="alert"] { color: var(--danger); }
+#epost-rediger-handling { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+#epost-rediger-handling .knapper { margin-top: .5rem; }
+#epost-personvern p { max-width: 72ch; margin-block: 1rem; font-size: .875rem; }
 .lagret-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: 1rem; padding: 1rem 1.25rem; background: var(--selected); border: 1px solid var(--line); border-radius: var(--radius); }
 .lagret-hode { flex: 1; min-width: min(100%, 18rem); }
 .lagret-hode h2 { font-size: 1rem; }

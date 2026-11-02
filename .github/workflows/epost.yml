@@ -1,0 +1,39 @@
+# Manuell reserve. Den vanlige planleggeren er Functions-timeren, ikke Actions-cron.
+name: Behandle e-post nå
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: epost-manuelt
+  cancel-in-progress: false
+
+jobs:
+  epost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: produksjon
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Behandle ventende e-post uten å omgå mandagsvinduet
+        shell: bash
+        env:
+          RG: ${{ vars.MIDDAGSKOS_RESSURSGRUPPE }}
+          APP: ${{ vars.MIDDAGSKOS_FUNKSJONSAPP }}
+        run: |
+          set -euo pipefail
+          : "${RG:?Mangler ressursgruppe}" "${APP:?Mangler funksjonsapp}"
+          VERT=$(az functionapp show -g "$RG" -n "$APP" --query "properties.defaultHostName || defaultHostName" -o tsv)
+          NOKKEL=$(az functionapp function keys list -g "$RG" -n "$APP" --function-name admin_epost --query "properties.default || default" -o tsv)
+          : "${VERT:?Fant ikke vertsnavn}" "${NOKKEL:?Fant ikke funksjonsnøkkel}"
+          echo "::add-mask::$NOKKEL"
+          curl --fail-with-body --silent --show-error --max-time 230 \
+            -X POST -H "x-functions-key: $NOKKEL" "https://$VERT/api/epost-kjor"

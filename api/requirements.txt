@@ -4,3 +4,5 @@ azure-functions>=1.21,<2
 azure-identity>=1.17,<2
 azure-storage-blob>=12.22,<13
 azure-data-tables>=12.5,<13
+azure-core>=1.30,<2
+tzdata>=2024.1

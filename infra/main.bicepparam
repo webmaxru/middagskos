@@ -21,8 +21,15 @@ param kiGratisPerUke = 3
 param kiMaksPerIpPerUke = 20
 param kiMaksPerDogn = 5000
 
-// Onsdag 05:00 UTC – etter at begge leverandørene har publisert neste ukes meny.
-param oppdaterCron = '0 0 5 * * 3'
+// Mandag før mandagsbrevet og onsdag etter publisering av flere kommende menyer.
+param oppdaterCron = '0 0 5 * * 1,3'
+
+// Utrulling oppretter DNS-verifisering, men åpner ikke påmelding før DNS er verifisert.
+param opprettEpost = true
+param epostDomene = 'epost.middagskos.no'
+param epostAktiv = false
+param epostPerTime = 90
+param epostPerDogn = 500
 
 param opprettFoundry = false
 param foundryEndepunkt = 'https://proj-middagskos-resource.services.ai.azure.com'

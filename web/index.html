@@ -47,6 +47,21 @@ som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
         <details class="lagret-detaljer"><summary>Se lagrede valg</summary><ul id="lagret-chips" class="chips" aria-label="Valgene i filteret"></ul></details>
       </section>
 
+      <section id="epost-konto" class="epost-konto" aria-labelledby="epost-konto-tittel" hidden>
+        <h2 id="epost-konto-tittel" tabindex="-1">Mandagsbrevet ditt</h2>
+        <p id="epost-konto-status" role="status">Henter abonnementet …</p>
+        <ul id="epost-konto-valg"></ul>
+        <div id="epost-konto-handlinger" class="knapper" hidden>
+          <button id="epost-bekreft" class="knapp primaer" type="button" hidden>Bekreft påmelding</button>
+          <button id="epost-rediger" class="knapp sekundaer" type="button" hidden>Endre matvalg</button>
+          <label id="epost-pause-felt" hidden>Ta en pause<select id="epost-pause-uker"><option value="2">2 uker</option><option value="4">4 uker</option><option value="0">Til jeg starter igjen</option></select></label>
+          <button id="epost-pause" class="knapp sekundaer" type="button" hidden>Sett på pause</button>
+          <button id="epost-start" class="knapp sekundaer" type="button" hidden>Start igjen</button>
+          <button id="epost-stopp" class="knapp diskret" type="button" hidden>Meld meg av og slett</button>
+        </div>
+        <p class="liten">Lenken er privat. Del den ikke med andre. En e-post som allerede er sendt, kan ikke trekkes tilbake.</p>
+      </section>
+
       <div class="planlegger">
         <fieldset id="arbeidsfelt" class="arbeidsfelt" disabled>
           <legend class="sr-only">Planlegg middager</legend>
@@ -107,6 +122,10 @@ som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
               <p id="kvote" class="liten" aria-live="polite"></p>
             </div>
             <div class="filterhandling">
+              <div id="epost-rediger-handling" hidden>
+                <p class="felthjelp">Du redigerer matvalgene for mandagsbrevet. De lagres ikke automatisk.</p>
+                <div class="knapper"><button id="epost-lagre" class="knapp primaer" type="button">Lagre i mandagsbrevet</button><button id="epost-avbryt" class="knapp diskret" type="button">Avbryt</button></div>
+              </div>
               <div id="handling-regler" class="handlingsrad">
                 <button class="knapp primaer" id="knapp-regler" type="button">Finn middager <span aria-hidden="true">→</span></button>
                 <span class="felthjelp">Alltid gratis. Ingen KI.</span>
@@ -134,6 +153,27 @@ som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
           </section>
           <section id="resultat" aria-labelledby="resultat-tittel" hidden></section>
           <p class="kildenotat" id="menystatus" aria-live="polite">Henter publisert meny …</p>
+          <details id="epost" class="epost-panel" hidden>
+            <summary>E-post på mandager</summary>
+            <p>Få nye middagsforslag med disse matvalgene hver mandag fra kl. 08, norsk tid. Gratis og uten konto.</p>
+            <p class="felthjelp">Vi bruker leverandøren og filtrene under «Velg selv», ikke KI-teksten eller valgt menyuke. Matkasser: neste uke. Oda: inneværende uke.</p>
+            <ul id="epost-valg" class="chips" aria-label="Matvalgene i mandagsbrevet"></ul>
+            <form id="epost-pamelding" class="epost-skjema">
+              <label for="epost-adresse">E-postadresse<input id="epost-adresse" type="email" autocomplete="email" maxlength="254" required></label>
+              <label class="avkrysning"><input id="epost-samtykke" type="checkbox" required><span>Jeg samtykker til at Middagskos lagrer e-postadressen og matvalgene mine for å sende mandagsbrevet. <a href="#epost-personvern">Om personvern</a>.</span></label>
+              <button id="epost-send" class="knapp sekundaer" type="submit">Send meg en bekreftelseslenke</button>
+            </form>
+            <p id="epost-status" class="epost-status liten" role="status"></p>
+            <p class="felthjelp">Du er ikke påmeldt før du har bekreftet. Endre, ta pause eller meld deg av via lenken i hver e-post.</p>
+            <details id="epost-hent-lenke">
+              <summary>Allerede påmeldt? Hent en ny lenke</summary>
+              <form id="epost-lenkeskjema" class="epost-skjema">
+                <label for="epost-lenke-adresse">E-postadressen du meldte på<input id="epost-lenke-adresse" type="email" autocomplete="email" maxlength="254" required></label>
+                <button class="knapp sekundaer" type="submit">Send administrasjonslenke</button>
+              </form>
+              <p id="epost-lenke-status" class="epost-status liten" role="status"></p>
+            </details>
+          </details>
         </div>
       </div>
     </section>
@@ -168,6 +208,14 @@ som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
           <details><summary>Noe virker ikke</summary><p>Ved nettverksfeil: prøv igjen om litt. Ved tom meny: bytt leverandør eller uke. Ved lagringsfeil: du kan fortsatt bruke filtrene nå. Ved brukt KI-kvote: velg «Velg selv». Last siden på nytt hvis innstillingene ikke lastes.</p></details>
         </div>
       </details>
+      <details id="epost-personvern" class="veiledning">
+        <summary>Personvern for mandagsbrevet</summary>
+        <p>Påmelding er valgfritt og krever bekreftelse på e-post. Vi lagrer adressen, leverandøren, de valgte filtrene og tidspunktet for samtykke og bekreftelse i privat Azure-lagring i Norge. Filtrene kan si noe om kostholdsbehov; velg bare det du vil lagre. KI-teksten lagres ikke i abonnementet.</p>
+        <p>Azure Communication Services behandler adressen og brevet for å levere e-post, med europeisk datalokasjon. Brevet har ingen sporingsbilder eller åpningsmåling. Leverandørene får ikke adressen eller profilen fra oss. Du bestiller selv.</p>
+        <p>Ubekreftede påmeldinger slettes etter 48 timer. Administrasjonslenker utløper etter én time ved bestilling, eller 90 dager fra et mandagsbrev. Avmeldingslenker gjelder i ett år. Tekniske sendeposter slettes senest etter åtte dager; utgåtte lenker og misbruksgrenser ryddes hvert tiende minutt.</p>
+        <p>«Meld meg av og slett» fjerner abonnementet, matvalgene og tilknyttede lenker og sendeposter fra tjenesten. Korte, hash-baserte misbruksgrenser utløper innen to døgn. Pausing beholder valgene til du starter igjen eller melder deg av. Et lokalt lagret filter i nettleseren slettes separat. Vi kan ikke slette allerede leverte brev fra innboksen din eller leverandørens tekniske leveringslogger.</p>
+        <p>Behandlingsansvarlig: Middagskos. Kontakt <a href="mailto:salnikov@gmail.com">salnikov@gmail.com</a> for innsyn, retting eller sletting. Du kan trekke samtykket tilbake når som helst og klage til Datatilsynet.</p>
+      </details>
       <details id="inspirasjon" class="inspirasjon">
         <summary>Eksempeltekster for KI</summary>
         <div class="seksjonshode"><p>Lån en tekst og gjør den til deres. Ingenting sendes før du trykker «Velg middager med KI».</p><label for="eksempel-filter">Vis eksempler<select id="eksempel-filter"><option value="alle">Alle 24 eksempler</option></select></label></div>
@@ -177,7 +225,7 @@ som innstilling og belegg, ikke som et galleri med leverandøranbefalinger.
   </main>
   <footer class="bunn">
     <p>Uavhengig middagsvalg. Du bestiller hos leverandøren.</p>
-    <div class="bunnlenker"><a href="mailto:salnikov@gmail.com">Kontakt</a><button id="utvikler-lenke" class="utvikler-lenke" type="button" aria-expanded="false" aria-controls="utvikler">For utviklere</button></div>
+    <div class="bunnlenker"><a href="mailto:salnikov@gmail.com">Kontakt</a><a id="epost-snarvei" href="#epost" hidden>E-post på mandager</a><button id="utvikler-lenke" class="utvikler-lenke" type="button" aria-expanded="false" aria-controls="utvikler">For utviklere</button></div>
     <p class="liten">Menyer og bilder kommer fra leverandørene. Sjekk pris, innhold og tilgjengelighet før du bestiller. Eventuelle annonselenker merkes tydelig og påvirker ikke valgene.</p>
   </footer>
 </body>
