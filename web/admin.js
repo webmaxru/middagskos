@@ -81,7 +81,7 @@
     melding("Henter abonnementer …");
     try {
       const query = new URLSearchParams({ sok: $("sok").value.trim(), status: $("status").value, side: String(side) });
-      const res = await fetch(`/api/admin/abonnement?${query}`, { cache: "no-store", signal: AbortSignal.timeout(50000) });
+      const res = await fetch(`/api/oversikt/abonnement?${query}`, { cache: "no-store", signal: AbortSignal.timeout(50000) });
       if (!res.ok) {
         if (res.status === 401) {
           $("oversikt").hidden = true; $("innlogging").hidden = false;

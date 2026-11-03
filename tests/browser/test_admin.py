@@ -8,7 +8,7 @@ def apne(nettleser, nettsted, *, bruker=None, bredde=1280, status=200, data=None
     kontekst = nettleser.new_context(viewport={"width": bredde, "height": 900}, locale="nb-NO")
     side = kontekst.new_page()
     side.route("**/.auth/me", lambda r: r.fulfill(json={"clientPrincipal": bruker}))
-    side.route("**/api/admin/abonnement?*", lambda r: r.fulfill(status=status, json=data or {
+    side.route("**/api/oversikt/abonnement?*", lambda r: r.fulfill(status=status, json=data or {
         "antall": 1, "telling": {"aktiv": 1, "venter": 0, "pause": 0}, "treff": 1,
         "side": 1, "sidestorrelse": 50, "hentet": 1793696400,
         "abonnementer": [{
@@ -47,7 +47,7 @@ def test_admin_detaljer_og_sok(nettleser, nettsted, bredde):
         side.get_by_text("Alle lagrede matvalg", exact=True).click()
         expect(side.locator("pre")).to_contain_text("unnga_protein")
         side.locator("#sok").fill("test@example.com")
-        with side.expect_request(lambda r: "/api/admin/abonnement?" in r.url and "sok=test" in r.url):
+        with side.expect_request(lambda r: "/api/oversikt/abonnement?" in r.url and "sok=test" in r.url):
             side.get_by_role("button", name="Søk", exact=True).click()
         expect(side.locator("#melding")).to_be_hidden()
         assert side.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -73,7 +73,7 @@ def test_admin_tom_liste_og_feil(nettleser, nettsted):
     try:
         expect(side.get_by_text("Ingen abonnenter ennå.")).to_be_visible()
         expect(side.locator(".sider")).to_be_hidden()
-        side.route("**/api/admin/abonnement?*", lambda r: r.fulfill(status=503, json={"feil": "Forsinket"}))
+        side.route("**/api/oversikt/abonnement?*", lambda r: r.fulfill(status=503, json={"feil": "Forsinket"}))
         side.get_by_role("button", name="Oppdater", exact=True).click()
         expect(side.get_by_role("alert")).to_contain_text("Forsinket (HTTP 503)")
         expect(side.get_by_role("button", name="Oppdater", exact=True)).to_be_enabled()

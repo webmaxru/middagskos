@@ -170,7 +170,7 @@ den legges ikke i nettleserkode, repo eller GitHub-hemmeligheter. Ingen endring 
 `produksjon` er nødvendig. `deploy-web.yml` setter også backendadressen og
 `MIDDAGSKOS_ADMIN_GITHUB`; endre sistnevnte kontrollert ved bytte av eier.
 
-Feilsøking: oversikten viser feilteksten og HTTP-statusen fra proxyen. `GET /api/admin-status`
+Feilsøking: oversikten viser feilteksten og HTTP-statusen fra proxyen. `GET /api/oversikt/status`
 (uten innlogging) viser bare Node-versjon, om `fetch` finnes og om innstillingene er satt –
 aldri verdier eller abonnementsdata. Proxyen venter opptil 40 sekunder på kald start av API-et.
 

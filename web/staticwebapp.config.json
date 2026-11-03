@@ -10,7 +10,8 @@
     "Referrer-Policy": "strict-origin-when-cross-origin"
   },
   "routes": [
-    { "route": "/api/admin/*", "allowedRoles": ["authenticated"], "headers": { "Cache-Control": "no-store" } },
+    { "route": "/api/oversikt/status", "headers": { "Cache-Control": "no-store" } },
+    { "route": "/api/oversikt/*", "allowedRoles": ["authenticated"], "headers": { "Cache-Control": "no-store" } },
     { "route": "/admin", "rewrite": "/admin.html", "headers": { "Cache-Control": "no-store" } },
     { "route": "/admin.html", "headers": { "Cache-Control": "no-store" } },
     { "route": "/config.js", "headers": { "Cache-Control": "no-cache" } },

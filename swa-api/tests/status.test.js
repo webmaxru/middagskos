@@ -16,3 +16,16 @@ test("driftssjekk viser bare om proxyen er konfigurert", async () => {
   await handler(context, {});
   assert.equal(context.res.body.konfigurert, false);
 });
+
+test("ingen administrerte funksjonsruter starter med det reserverte «admin»", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const rot = path.join(__dirname, "..");
+  for (const mappe of fs.readdirSync(rot)) {
+    const fil = path.join(rot, mappe, "function.json");
+    if (!fs.existsSync(fil)) continue;
+    for (const b of JSON.parse(fs.readFileSync(fil, "utf8")).bindings) {
+      if (b.route) assert.ok(!/^admin/i.test(b.route), `${mappe}: ${b.route}`);
+    }
+  }
+});
