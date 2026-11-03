@@ -28,7 +28,7 @@ param oppdaterCron = '0 0 5 * * 1,3'
 // Utrulling oppretter DNS-verifisering, men åpner ikke påmelding før DNS er verifisert.
 param opprettEpost = true
 param epostDomene = 'epost.middagskos.no'
-param epostAktiv = false
+param epostAktiv = true
 param epostPerTime = 90
 param epostPerDogn = 500
 
