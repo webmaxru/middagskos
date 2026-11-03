@@ -27,7 +27,7 @@ UGYLDIG_LENKE = "Lenken er utløpt eller ikke gyldig. Be om en ny lenke under «
 
 
 def aktivert():
-    return konfig.tekst("MIDDAGSKOS_EPOST_AKTIV") == "true"
+    return konfig.tekst("MIDDAGSKOS_EPOST_AKTIV").lower() == "true"
 
 
 def innstillinger():

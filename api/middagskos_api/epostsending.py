@@ -19,7 +19,7 @@ class AzureEpost:
         from azure.core.pipeline.transport import RequestsTransport
         from azure.identity import DefaultAzureCredential
 
-        if not re.fullmatch(r"https://[a-zA-Z0-9-]+\.communication\.azure\.com/?", endepunkt):
+        if not re.fullmatch(r"https://[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)?\.communication\.azure\.com/?", endepunkt):
             raise ValueError("Ugyldig ACS-endepunkt.")
         self.avsender = avsender
         self.klient = PipelineClient(

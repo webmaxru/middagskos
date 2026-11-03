@@ -38,6 +38,38 @@ class Sender:
         return {"id": operasjon, "status": self.resultat}
 
 
+@pytest.mark.parametrize("verdi, aktiv", [
+    ("true", True), ("True", True), ("TRUE", True),
+    ("false", False), ("False", False), ("", False), ("1", False),
+])
+def test_azure_aktiveringsverdi(monkeypatch, verdi, aktiv):
+    monkeypatch.setenv("MIDDAGSKOS_EPOST_AKTIV", verdi)
+    assert epost.innstillinger()["aktiv"] is aktiv
+
+
+@pytest.mark.parametrize("endepunkt", [
+    "https://sender.communication.azure.com",
+    "https://middagskos-prod-kommunikasjon.europe.communication.azure.com",
+    "https://sender.europe.communication.azure.com/",
+])
+def test_azure_regionale_endepunkter(endepunkt):
+    sender = AzureEpost(endepunkt, "middager@epost.middagskos.no")
+    assert sender.endepunkt == endepunkt.rstrip("/")
+    sender.klient.close()
+
+
+@pytest.mark.parametrize("endepunkt", [
+    "http://sender.europe.communication.azure.com",
+    "https://sender.europe.communication.azure.com.example.org",
+    "https://sender.europe.communication.azure.com/path",
+    "https://example.org",
+    "https://user@sender.europe.communication.azure.com",
+])
+def test_azure_endepunkt_avviser_andre_verter(endepunkt):
+    with pytest.raises(ValueError, match="ACS-endepunkt"):
+        AzureEpost(endepunkt, "middager@epost.middagskos.no")
+
+
 def lenketoken(brev, formal):
     return re.search(r"#epost=" + formal + r"\.([A-Za-z0-9_-]{43})", brev["content"]["plainText"])[1]
 
