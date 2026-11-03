@@ -31,7 +31,7 @@ module.exports = async function (context, req) {
   }
   try {
     const response = await fetch(url, { headers: { "x-functions-key": key },
-      signal: AbortSignal.timeout(20000), redirect: "error" });
+      signal: AbortSignal.timeout(40000), redirect: "error" });
     if (!response.ok) {
       return svar(response.status === 400 ? 400 : 503,
         { feil: response.status === 400 ? "Ugyldig søk eller sidenummer." : "Kunne ikke hente abonnementer. Prøv igjen senere." });

@@ -38,8 +38,9 @@ def test_admin_detaljer_og_sok(nettleser, nettsted, bredde):
     kontekst, side = apne(nettleser, nettsted, bruker={"identityProvider": "github", "userDetails": "webmaxru"},
                          bredde=bredde)
     try:
-        expect(side.locator("#melding")).to_have_text("Oversikten er oppdatert.")
+        expect(side.locator("#melding")).to_be_hidden()
         expect(side.locator("#identitet")).to_contain_text("webmaxru")
+        expect(side.locator(".sider")).to_be_hidden()
         side.locator("#abonnementer > details > summary").click()
         expect(side.get_by_text("mandagsbrev-v1", exact=True)).to_be_visible()
         expect(side.get_by_text("test-operasjon", exact=True)).to_be_visible()
@@ -48,7 +49,7 @@ def test_admin_detaljer_og_sok(nettleser, nettsted, bredde):
         side.locator("#sok").fill("test@example.com")
         with side.expect_request(lambda r: "/api/admin/abonnement?" in r.url and "sok=test" in r.url):
             side.get_by_role("button", name="Søk", exact=True).click()
-        expect(side.locator("#melding")).to_have_text("Oversikten er oppdatert.")
+        expect(side.locator("#melding")).to_be_hidden()
         assert side.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     finally:
         kontekst.close()
@@ -70,11 +71,11 @@ def test_admin_tom_liste_og_feil(nettleser, nettsted):
         data={"antall": 0, "telling": {"aktiv": 0, "venter": 0, "pause": 0}, "treff": 0,
               "side": 1, "sidestorrelse": 50, "hentet": 1793696400, "abonnementer": []})
     try:
-        expect(side.get_by_text("Ingen abonnementer passer søket.")).to_be_visible()
-        expect(side.locator("#neste")).to_be_disabled()
+        expect(side.get_by_text("Ingen abonnenter ennå.")).to_be_visible()
+        expect(side.locator(".sider")).to_be_hidden()
         side.route("**/api/admin/abonnement?*", lambda r: r.fulfill(status=503, json={"feil": "Forsinket"}))
         side.get_by_role("button", name="Oppdater", exact=True).click()
-        expect(side.get_by_role("alert")).to_contain_text("Kunne ikke hente abonnementer")
+        expect(side.get_by_role("alert")).to_contain_text("Forsinket (HTTP 503)")
         expect(side.get_by_role("button", name="Oppdater", exact=True)).to_be_enabled()
         expect(side.locator("#telling")).to_be_empty()
     finally:

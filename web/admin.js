@@ -29,9 +29,12 @@
     $("resultat").textContent = `${data.treff} treff · oppdatert ${dato(data.hentet)} (norsk tid)`;
     const rader = data.abonnementer.map(a => {
       const el = node("details", undefined, "kort");
-      const summary = node("summary", a.epost);
-      summary.append(node("span", statuser[a.status] || a.status, "status"));
-      el.append(summary, node("p", `${a.leverandor} · ${a.oppsummering.join(" · ")}`));
+      const summary = node("summary");
+      summary.append(node("span", a.epost, "epost"), node("span", a.leverandor, "leverandor"),
+        node("span", statuser[a.status] || a.status, `status ${a.status}`));
+      const innhold = node("div", undefined, "detaljer");
+      el.append(summary, innhold);
+      innhold.append(node("p", a.oppsummering.join(" · ")));
       const dl = node("dl");
       for (const [navn, verdi] of [
         ["Leverandør", a.leverandor], ["Status", statuser[a.status] || a.status],
@@ -39,11 +42,11 @@
         ["Samtykkeversjon", a.samtykke], ["Pause til", a.status === "pause" && !a.pause_til ? "Til abonnenten starter igjen" : dato(a.pause_til)],
         ["Påmelding utløper", dato(a.utloper)]
       ]) dl.append(node("dt", navn), node("dd", verdi));
-      el.append(dl);
+      innhold.append(dl);
       const profil = node("details");
       profil.append(node("summary", "Alle lagrede matvalg"), node("pre", JSON.stringify(a.profil, null, 2)));
-      el.append(profil, node("h3", "Leveringslogg"));
-      if (!a.leveranser.length) el.append(node("p", "Ingen leveranser i den gjenværende loggen.", "dempet"));
+      innhold.append(profil, node("h3", "Leveringslogg"));
+      if (!a.leveranser.length) innhold.append(node("p", "Ingen leveranser i den gjenværende loggen.", "dempet"));
       else {
         const table = node("table");
         const head = node("tr");
@@ -58,12 +61,14 @@
             node("td", l.operasjon || "–")); body.append(tr);
         }
         table.append(body);
-        const wrapper = node("div", undefined, "tabell"); wrapper.append(table); el.append(wrapper);
+        const wrapper = node("div", undefined, "tabell"); wrapper.append(table); innhold.append(wrapper);
       }
       return el;
     });
-    $("abonnementer").replaceChildren(...(rader.length ? rader : [node("p", "Ingen abonnementer passer søket.", "kort")]));
-    $("side").textContent = `Side ${data.side} av ${Math.max(1, Math.ceil(data.treff / data.sidestorrelse))}`;
+    $("abonnementer").replaceChildren(...(rader.length ? rader : [node("p", data.antall ? "Ingen abonnementer passer søket." : "Ingen abonnenter ennå.", "kort tom")]));
+    const sider = Math.max(1, Math.ceil(data.treff / data.sidestorrelse));
+    $("side").textContent = `Side ${data.side} av ${sider}`;
+    document.querySelector(".sider").hidden = sider <= 1;
     $("forrige").disabled = side <= 1;
     $("neste").disabled = side * data.sidestorrelse >= data.treff;
   }
@@ -76,7 +81,7 @@
     melding("Henter abonnementer …");
     try {
       const query = new URLSearchParams({ sok: $("sok").value.trim(), status: $("status").value, side: String(side) });
-      const res = await fetch(`/api/admin/abonnement?${query}`, { cache: "no-store", signal: AbortSignal.timeout(30000) });
+      const res = await fetch(`/api/admin/abonnement?${query}`, { cache: "no-store", signal: AbortSignal.timeout(50000) });
       if (!res.ok) {
         if (res.status === 401) {
           $("oversikt").hidden = true; $("innlogging").hidden = false;
@@ -86,14 +91,17 @@
           $("oversikt").hidden = true;
           throw new Error("GitHub-kontoen din har ikke administratortilgang.");
         }
-        throw new Error("Kunne ikke hente abonnementer. Prøv «Oppdater» igjen.");
+        let tekst = "Kunne ikke hente abonnementer.";
+        try { const body = await res.json(); if (typeof body.feil === "string") tekst = body.feil; } catch { /* ikke JSON */ }
+        throw new Error(`${tekst} (HTTP ${res.status})`);
       }
       vis(await res.json());
-      melding("Oversikten er oppdatert.");
+      melding("");
     } catch (feil) {
       $("abonnementer").replaceChildren();
       $("telling").replaceChildren();
       $("resultat").textContent = ""; $("side").textContent = "";
+      document.querySelector(".sider").hidden = true;
       melding(feil.name === "TimeoutError" ? "Tjenesten brukte for lang tid. Prøv «Oppdater» igjen." : feil.message, true);
     } finally {
       opptatt = false;
@@ -115,7 +123,7 @@
       if (bruker.identityProvider !== "github") {
         $("innlogging").hidden = false; melding("Bruk GitHub for administratortilgang.", true); return;
       }
-      $("identitet").textContent = `Logget inn som ${bruker.userDetails} via GitHub`;
+      $("identitet").textContent = `${bruker.userDetails} · GitHub`;
       $("oversikt").hidden = false;
       await last();
     } catch (feil) { melding(feil.message, true); }
