@@ -361,6 +361,39 @@ class Epost:
             raise tjenester.ApiFeil(503, "E-posttjenesten avviste testbrevet.")
         return {"test": True, "status": data["status"], "operasjon": data["operasjon"]}
 
+    def oversikt(self, sok="", status="", side=1):
+        if status not in ("", "aktiv", "venter", "pause") or type(side) is not int or side < 1:
+            raise tjenester.ApiFeil(400, "Ugyldig status eller sidenummer.")
+        if not isinstance(sok, str) or len(sok) > 254:
+            raise tjenester.ApiFeil(400, "Søket er for langt.")
+        abonnementer = [a for _, a, _ in self.lager.alle("abonnement")]
+        telling = {"aktiv": 0, "venter": 0, "pause": 0}
+        leveranser = {}
+        for _, data, _ in self.lager.alle("utboks"):
+            # Bare driftsmetadata; aldri meldingsinnhold eller private lenker.
+            leveranser.setdefault((data["abonnement"], data["generasjon"]), []).append({
+                k: data[k] for k in ("status", "opprettet", "utloper", "operasjon") if k in data
+            })
+        treff = []
+        for abon in abonnementer:
+            tilstand = "aktiv" if self._aktiv(abon) else abon["status"]
+            telling[tilstand] += 1
+            if status and status != tilstand:
+                continue
+            if sok.strip().lower() not in abon["epost"].lower():
+                continue
+            data = {k: abon[k] for k in (
+                "epost", "leverandor", "profil", "samtykke", "opprettet", "bekreftet", "pause_til", "utloper"
+            ) if k in abon}
+            data.update(status=tilstand, oppsummering=profil.oppsummer(abon["profil"]),
+                        leveranser=sorted(leveranser.get((abon["id"], abon["generasjon"]), []),
+                                          key=lambda l: l["opprettet"], reverse=True))
+            treff.append(data)
+        treff.sort(key=lambda a: (-a["opprettet"], a["epost"]))
+        return {"antall": len(abonnementer), "telling": telling, "treff": len(treff),
+                "side": side, "sidestorrelse": 50, "abonnementer": treff[(side - 1) * 50:side * 50],
+                "hentet": self.naa()}
+
     def kjor(self):
         self.rydd()
         rapport = {"sendt": 0, "venter": 0, "feil": 0, "utenfor_mandag": False}

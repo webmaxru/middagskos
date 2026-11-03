@@ -173,6 +173,67 @@ def test_http_testbrev(tjeneste, monkeypatch):
     assert json.loads(svar.get_body())["status"] == "sendt"
 
 
+def test_adminoversikt_viser_matvalg_men_ikke_lenker_eller_innhold(tjeneste):
+    t = tjeneste
+    konto = bekreft(t)
+    t.kjor()
+    data = t.oversikt()
+    assert data["antall"] == 1
+    assert data["telling"] == {"aktiv": 1, "venter": 0, "pause": 0}
+    abon = data["abonnementer"][0]
+    assert abon["epost"] == "test@example.com"
+    assert abon["profil"]["unnga_protein"] == ["svin"]
+    assert abon["samtykke"] == epost.SAMTYKKE
+    assert abon["bekreftet"] > 0
+    assert len(abon["leveranser"]) == 2
+    tekst = json.dumps(data)
+    for privat in (konto["token"], "generasjon", "revisjon", "melding", "plainText"):
+        assert privat not in tekst
+    assert t.oversikt(sok="TEST@EXAMPLE")["treff"] == 1
+    assert t.oversikt(sok="ukjent")["treff"] == 0
+    handling(t, konto, "pause", uker=2)
+    assert t.oversikt(status="aktiv")["treff"] == 0
+    assert t.oversikt(status="pause")["treff"] == 1
+    t.tid[0] += dt.timedelta(days=15)
+    assert t.oversikt(status="aktiv")["treff"] == 1
+
+
+def test_adminoversikt_sideinndeling_og_sletting(tjeneste):
+    t = tjeneste
+    konto = bekreft(t)
+    abon, _ = t.lager.hent("abonnement", epost._hash("test@example.com"))
+    for i in range(55):
+        ny = {**abon, "id": str(i), "epost": f"{i}@example.com", "generasjon": str(i)}
+        t.lager.skriv("abonnement", str(i), ny)
+    assert len(t.oversikt()["abonnementer"]) == 50
+    assert len(t.oversikt(side=2)["abonnementer"]) == 6
+    assert not t.oversikt(side=3)["abonnementer"]
+    handling(t, konto, "stopp")
+    assert t.oversikt()["antall"] == 55
+
+
+@pytest.mark.parametrize("valg", [{"status": "slettet"}, {"side": 0}, {"side": True}, {"sok": "x" * 255}])
+def test_adminoversikt_validerer_filter(tjeneste, valg):
+    with pytest.raises(tjenester.ApiFeil):
+        tjeneste.oversikt(**valg)
+
+
+def test_http_adminoversikt(tjeneste, monkeypatch):
+    from azure.functions import HttpRequest
+    import function_app
+
+    bekreft(tjeneste)
+    monkeypatch.setattr(function_app, "_cache", tjeneste.cache)
+    monkeypatch.setattr(epost, "standard", lambda cache: tjeneste)
+    req = HttpRequest("GET", "https://eksempel/api/abonnement-admin", body=b"", params={"side": "1"})
+    svar = function_app.admin_abonnement(req)
+    assert svar.status_code == 200
+    assert svar.headers["Cache-Control"] == "no-store"
+    assert json.loads(svar.get_body())["antall"] == 1
+    req = HttpRequest("GET", "https://eksempel/api/abonnement-admin", body=b"", params={"side": "ugyldig"})
+    assert function_app.admin_abonnement(req).status_code == 400
+
+
 @pytest.mark.parametrize("adresse", ["x", "x\r\nBcc: other@example.com", "x@@example.com", ".x@example.com",
                                    "x..y@example.com", "x@-example.com", "x@ex ample.com", ["x"]])
 def test_adresse_valideres(tjeneste, adresse):

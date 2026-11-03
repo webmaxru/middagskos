@@ -67,6 +67,11 @@ def test_administrasjonsruter_kan_registreres_og_krever_nokkel():
         assert utloser["route"] == rute
         assert utloser["authLevel"] == AuthLevel.FUNCTION
         assert utloser["methods"] == [HttpMethod.POST]
+    admin = next(f for f in funksjoner if f.get_function_name() == "admin_abonnement")
+    utloser = admin.get_trigger().get_dict_repr()
+    assert utloser["route"] == "abonnement-admin"
+    assert utloser["authLevel"] == AuthLevel.FUNCTION
+    assert utloser["methods"] == [HttpMethod.GET]
     for funksjon in funksjoner:
         binding = funksjon.get_trigger().get_dict_repr()
         if binding["type"] == "httpTrigger":

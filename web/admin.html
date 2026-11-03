@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Abonnementer · Middagskos</title>
+  <link rel="stylesheet" href="/stil.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header><a href="/">Middagskos</a><span>Administrasjon</span></header>
+  <main>
+    <div class="topp"><div><p class="etikett">MANDAGSBREVET</p><h1>Abonnementer</h1>
+      <p>Matvalg, samtykke og leveranser – samlet på ett sted.</p></div>
+      <a id="logg-ut" href="/.auth/logout?post_logout_redirect_uri=/admin" hidden>Logg ut</a></div>
+    <p id="melding" role="status" aria-live="polite">Kontrollerer innlogging …</p>
+    <section id="innlogging" class="kort" hidden>
+      <h2>Din private oversikt</h2>
+      <p>Logg inn med GitHub-kontoen din. Bare administratoren har tilgang til abonnementsdata.</p>
+      <a class="knapp" href="/.auth/login/github?post_login_redirect_uri=/admin">Logg inn med GitHub</a>
+    </section>
+    <section id="oversikt" hidden aria-label="Abonnementsoversikt">
+      <p id="identitet" class="dempet"></p>
+      <div id="telling" class="tall" aria-label="Antall abonnementer"></div>
+      <form id="filter" class="kort filter">
+        <label>Søk etter e-post<input id="sok" type="search" maxlength="254" autocomplete="off"></label>
+        <label>Status<select id="status"><option value="">Alle statuser</option>
+          <option value="aktiv">Aktive</option><option value="venter">Venter på bekreftelse</option>
+          <option value="pause">På pause</option></select></label>
+        <button type="submit">Søk</button><button type="button" id="oppdater">Oppdater</button>
+      </form>
+      <div class="topp"><h2>Abonnenter</h2><p id="resultat" class="dempet"></p></div>
+      <div id="abonnementer"></div>
+      <nav class="sider" aria-label="Sider"><button id="forrige" type="button">Forrige</button>
+        <span id="side"></span><button id="neste" type="button">Neste</button></nav>
+      <p class="dempet merknad">Skrivebeskyttet oversikt. Avmeldte abonnementer slettes og vises ikke.
+        Leveringsloggen ryddes automatisk; «sendt» betyr fullført sending hos Azure, ikke bekreftet lesing i innboksen.
+        Ingen sporingsbilder eller private administrasjonslenker vises her.</p>
+    </section>
+  </main>
+</body>
+</html>

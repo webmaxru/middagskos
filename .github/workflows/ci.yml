@@ -59,6 +59,8 @@ jobs:
           node --check web/app.js
           node --check web/eksempler.js
           node --check web/tema.js
+          node --check web/admin.js
+          node --test swa-api/tests/*.test.js
           python3 -m json.tool web/staticwebapp.config.json > /dev/null
       - uses: actions/setup-python@v5
         with:

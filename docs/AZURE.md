@@ -152,6 +152,32 @@ på samme navn. Ikke endre hoveddomenets SPF for dette underdomenet.
 
 ### Personvern, drift og feilhåndtering
 
+#### Privat abonnementsoversikt
+
+Åpne `https://www.middagskos.no/admin` og velg **Logg inn med GitHub**.
+Oversikten er skrivebeskyttet og viser e-postadresse, status, alle matvalg, samtykkeversjon,
+påmeldings-/bekreftelsestid, pause, utløp og gjenværende leveringslogg. Søk på adresse,
+filtrer status og bla mellom sider med 50 abonnementer. Avmeldte abonnementer slettes;
+leveringsloggen er ikke et permanent arkiv. «Sendt» er Azures operasjonsstatus, ikke lesebekreftelse.
+
+SWA Free beholder sin innebygde GitHub-innlogging. Den administrerte Node.js 22-funksjonen
+i `swa-api/` godtar bare en SWA-autentisert GitHub-identitet med brukernavn `webmaxru`.
+Andre innloggede brukere får 403. Identitetshodet stoles bare på inne i den administrerte
+SWA-funksjonen, aldri på det offentlig tilgjengelige Functions-API-et.
+Dette API-et krever en egen funksjonsnøkkel for `admin_abonnement`, også ved direkte kall.
+Nøkkelen hentes under utrulling via OIDC og lagres bare som serverinnstilling i SWA;
+den legges ikke i nettleserkode, repo eller GitHub-hemmeligheter. Ingen endring av miljøet
+`produksjon` er nødvendig. `deploy-web.yml` setter også backendadressen og
+`MIDDAGSKOS_ADMIN_GITHUB`; endre sistnevnte kontrollert ved bytte av eier.
+
+Ingen Standard-oppgradering, ekstra identitetsleverandør eller OAuth-klient kreves.
+Den lille SWA-administrerte API-funksjonen inngår i Free-tilbudet; data leses fra samme
+Table Storage via den eksisterende API-identiteten. Oversikten skanner gjeldende abonnementer
+og leveringsmetadata per oppdatering, egnet for dagens lille abonnentbase. Ved stor vekst
+bør filtrering og sideinndeling flyttes til indekserte lagringsspørringer.
+Alle datasvar har `Cache-Control: no-store`; token, IP-kvoter og brevinnhold utleveres ikke.
+
+
 Lenker inneholder 256-bit tilfeldige verdier. Bare SHA-256 lagres i lenketabellen, og formål
 og abonnementsgenerasjon sjekkes på hvert kall. Bekreftelse gjelder 48 timer, bestilt
 administrasjonslenke én time, lenke fra ukebrev 90 dager og avmelding ett år.

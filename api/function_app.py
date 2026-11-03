@@ -225,3 +225,19 @@ def epost_vedlikehold(timer: func.TimerRequest) -> None:
     logging.info("E-postvedlikehold: %s", json.dumps(rapport))
     if rapport["feil"]:
         raise RuntimeError("E-postvedlikehold har uavklarte feil; se operasjons-ID-er i loggen.")
+
+
+@app.route(route="abonnement-admin", methods=["GET"], auth_level=func.AuthLevel.FUNCTION)
+def admin_abonnement(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        try:
+            side = int(req.params.get("side", "1"))
+        except ValueError:
+            raise tjenester.ApiFeil(400, "Ugyldig sidenummer.") from None
+        return _svar(epost.standard(cache()).oversikt(
+            req.params.get("sok", ""), req.params.get("status", ""), side))
+    except tjenester.ApiFeil as feil:
+        return _svar({"feil": feil.melding}, feil.status)
+    except Exception as feil:
+        logging.error("Abonnementsoversikt feilet (%s); personopplysninger logges ikke.", type(feil).__name__)
+        return _svar({"feil": "Kunne ikke hente abonnementer. Prøv igjen senere."}, 503)
