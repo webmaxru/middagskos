@@ -56,6 +56,13 @@ Den bruker OIDC og en maskert funksjonsnøkkel hentet under kjøringen; ingen ny
 Den omgår ikke mandagsvindu, samtykke, kvoter eller duplikatvern. Ikke aktiver en ekstra cron
 uten å ta stilling til om den skal erstatte, ikke duplisere, timeren.
 
+Et enkelt testbrev kan sendes med funksjonsnøkkel til `POST /api/epost-kjor` med
+`{"testadresse":"<bekreftet adresse>","testid":"<UUID>"}`. Bruk samme test-ID ved nytt forsøk
+for å unngå dobbel sending. Testen bruker lagrede matvalg, fersk tilgjengelig meny og den vanlige
+brevmalen med «Test» i emnet. Den kan kjøres utenom mandag, men endrer ikke abonnementet
+eller ukebrevets duplikatvern. Den viser tilgjengelig meny nå, ikke nødvendigvis menyen som
+blir tilgjengelig neste mandag. Mottakeren må ha et bekreftet, aktivt abonnement; kvotene gjelder.
+
 Azure Retail Prices API returnerte for Email / West Europe og Global:
 **0,00025 USD per sendt mottakere-post + 0,00012 USD/MB**.
 Med 4,33 brev/måned og **0,05 MB per brev som regneantakelse**, blir ren e-postkostnad:

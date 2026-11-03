@@ -207,7 +207,11 @@ def epost_api(req: func.HttpRequest) -> func.HttpResponse:
 @app.route(route="epost-kjor", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
 def admin_epost(req: func.HttpRequest) -> func.HttpResponse:
     try:
-        rapport = epost.standard(cache()).kjor()
+        kropp = _kropp(req) if req.get_body() else {}
+        tjeneste = epost.standard(cache())
+        if "testadresse" in kropp:
+            return _svar(tjeneste.testbrev(kropp["testadresse"], kropp.get("testid")))
+        rapport = tjeneste.kjor()
         return _svar(rapport, 503 if rapport["feil"] else 200)
     except tjenester.ApiFeil as feil:
         return _svar({"feil": feil.melding}, feil.status)

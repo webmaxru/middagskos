@@ -126,6 +126,53 @@ def test_samtykke_bekreftelse_og_mandag(tjeneste):
     assert not any("melding" in rad for _, rad, _ in t.lager.alle("utboks"))
 
 
+def test_testbrev_utenfor_mandag_bevarer_abonnement_og_ukebrev(tjeneste):
+    t = tjeneste
+    bekreft(t)
+    t.tid[0] += dt.timedelta(days=1)
+    for_ = list(t.lager.alle("abonnement"))
+    testid = "593b284e-1111-4444-8888-0123456789ab"
+    svar = t.testbrev("test@example.com", testid)
+    assert svar["status"] == "sendt"
+    assert len(t.sender.brev) == 2
+    brev = t.sender.brev[-1][0]
+    assert brev["content"]["subject"] == "Test – Middagskos: dine middager for uke 46"
+    assert "Kyllinggryte" in brev["content"]["plainText"]
+    assert "Svinekotelett" not in brev["content"]["plainText"]
+    assert t.testbrev("test@example.com", testid) == svar
+    assert len(t.sender.brev) == 2
+    assert list(t.lager.alle("abonnement")) == for_
+    assert not any(k.startswith("uke-") for k, _, _ in t.lager.alle("utboks"))
+    t.tid[0] -= dt.timedelta(days=1)
+    assert t.kjor()["sendt"] == 1
+
+
+def test_testbrev_krever_bekreftelse_og_testid(tjeneste):
+    t = tjeneste
+    pameld(t)
+    testid = "593b284e-1111-4444-8888-0123456789ab"
+    with pytest.raises(tjenester.ApiFeil, match="bekreftet"):
+        t.testbrev("test@example.com", testid)
+    with pytest.raises(tjenester.ApiFeil, match="test-ID"):
+        t.testbrev("test@example.com", None)
+    assert len(t.sender.brev) == 1
+
+
+def test_http_testbrev(tjeneste, monkeypatch):
+    from azure.functions import HttpRequest
+    import function_app
+
+    bekreft(tjeneste)
+    monkeypatch.setattr(function_app, "_cache", tjeneste.cache)
+    monkeypatch.setattr(epost, "standard", lambda cache: tjeneste)
+    kropp = {"testadresse": "test@example.com", "testid": "593b284e-1111-4444-8888-0123456789ab"}
+    req = HttpRequest("POST", "https://eksempel/api/epost-kjor",
+                      body=json.dumps(kropp).encode())
+    svar = function_app.admin_epost(req)
+    assert svar.status_code == 200
+    assert json.loads(svar.get_body())["status"] == "sendt"
+
+
 @pytest.mark.parametrize("adresse", ["x", "x\r\nBcc: other@example.com", "x@@example.com", ".x@example.com",
                                    "x..y@example.com", "x@-example.com", "x@ex ample.com", ["x"]])
 def test_adresse_valideres(tjeneste, adresse):

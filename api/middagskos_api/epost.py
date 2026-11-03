@@ -334,6 +334,33 @@ class Epost:
         lenker.extend([("Endre matvalg eller ta pause", endre), ("Meld meg av og slett matvalgene", stopp)])
         return _innhold(f"Middagskos: dine middager for uke {uke.uke}", avsnitt, lenker)
 
+    def testbrev(self, adresse, testid):
+        adresse = _adresse(adresse)
+        try:
+            testid = str(uuid.UUID(testid))
+        except (ValueError, TypeError, AttributeError):
+            raise tjenester.ApiFeil(400, "Testbrevet krever en gyldig test-ID (UUID).") from None
+        rad = self.lager.hent("abonnement", _hash(adresse))
+        if not rad or not self._aktiv(rad[0]):
+            raise tjenester.ApiFeil(409, "Testbrev krever et bekreftet, aktivt abonnement.")
+        abon = rad[0]
+        nokkel = "test-" + _hash(abon["generasjon"] + testid)
+        if not self.lager.hent("utboks", nokkel):
+            innhold = self._mandagsinnhold(abon, self.klokke().astimezone(OSLO))
+            innhold["subject"] = "Test – " + innhold["subject"]
+            try:
+                self._utboks(abon, innhold, nokkel)
+            except Konflikt:
+                pass  # Samme test-ID er allerede opprettet av en samtidig forespørsel.
+        try:
+            self._send(nokkel)
+        except Konflikt:
+            raise tjenester.ApiFeil(409, "Testbrevet behandles allerede. Bruk samme test-ID ved nytt forsøk.") from None
+        data, _ = self.lager.hent("utboks", nokkel)
+        if data["status"] == "feil":
+            raise tjenester.ApiFeil(503, "E-posttjenesten avviste testbrevet.")
+        return {"test": True, "status": data["status"], "operasjon": data["operasjon"]}
+
     def kjor(self):
         self.rydd()
         rapport = {"sendt": 0, "venter": 0, "feil": 0, "utenfor_mandag": False}
