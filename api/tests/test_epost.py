@@ -70,6 +70,12 @@ def test_azure_endepunkt_avviser_andre_verter(endepunkt):
         AzureEpost(endepunkt, "middager@epost.middagskos.no")
 
 
+def test_lenker_peker_paa_velg_domenet():
+    t = epost.Epost(Minnelager(), Sender(), None)
+    _, url = t._lenke({"id": "abon-1", "generasjon": 1}, "endre", 60)
+    assert url.startswith("https://velg.middagskos.no/#epost=endre.")
+
+
 def lenketoken(brev, formal):
     return re.search(r"#epost=" + formal + r"\.([A-Za-z0-9_-]{43})", brev["content"]["plainText"])[1]
 

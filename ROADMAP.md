@@ -18,7 +18,7 @@ middagsplan. Antall norske matkassehusholdninger, dagens aktive brukere og marke
 
 ## Utgangspunktet
 
-Produksjon er tilgjengelig på [middagskos.no](https://middagskos.no). Teknisk driftsbevis finnes i
+Produksjon er tilgjengelig på [velg.middagskos.no](https://velg.middagskos.no). Teknisk driftsbevis finnes i
 [Azure-dokumentasjonen](docs/AZURE.md); det er ikke bevis på produktetterspørsel eller kapasitet
 for hele Norge.
 

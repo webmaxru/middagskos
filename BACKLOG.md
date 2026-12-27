@@ -95,6 +95,8 @@ fra leverandøren, 0,3 % beregnet, 0,3 % mangler (historiske tall som også omfa
       (blir `MIDDAGSKOS_KONTAKT` i User-Agent; Odas robots.txt krever kontaktinfo).
 - [x] Koble middagskos.no og www.middagskos.no til produksjon (01.11.2026), se [docs/DOMENE.md](docs/DOMENE.md).
       Valgfritt api.middagskos.no er ikke satt opp og er ikke nødvendig for dagens løsning.
+- [ ] Flytt verktøyet til velg.middagskos.no og gi middagskos.no til spillet, i rekkefølgen i
+      [docs/DOMENE.md](docs/DOMENE.md).
 
 - [ ] Sjekk regler for samtykke til informasjonskapsler (ekomloven, nye regler fra 2025) før annonser og
       partnerlenker tas i bruk.

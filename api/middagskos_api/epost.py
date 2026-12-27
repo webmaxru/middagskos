@@ -73,7 +73,7 @@ def _innhold(tittel, avsnitt, lenker=()):
 
 
 class Epost:
-    def __init__(self, lager, sender, cache, *, nettsted="https://www.middagskos.no",
+    def __init__(self, lager, sender, cache, *, nettsted="https://velg.middagskos.no",
                  klokke=None, per_minutt=20, per_time=90, per_dogn=500):
         self.lager, self.sender, self.cache = lager, sender, cache
         self.nettsted = nettsted.rstrip("/")
@@ -479,6 +479,7 @@ def standard(cache):
         if not endepunkt or not avsender or not konfig.lagringskonto():
             raise tjenester.ApiFeil(503, "E-postoppsettet er ikke klart. Prøv igjen senere.")
         _standard = Epost(Tabellager(konfig.lagringskonto()), AzureEpost(endepunkt, avsender), cache,
+                          nettsted=konfig.tekst("MIDDAGSKOS_EPOST_NETTSTED") or "https://velg.middagskos.no",
                           per_minutt=konfig.heltall("MIDDAGSKOS_EPOST_PER_MINUTT", 20),
                           per_time=konfig.heltall("MIDDAGSKOS_EPOST_PER_TIME", 90),
                           per_dogn=konfig.heltall("MIDDAGSKOS_EPOST_PER_DOGN", 500))

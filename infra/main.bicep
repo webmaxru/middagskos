@@ -50,14 +50,17 @@ param instansMinneMB int = 512
 @maxValue(1000)
 param maksInstanser int = 10
 
-@description('Ekstra tillatte CORS-opphav, f.eks. eget domene: [ \'https://middagskos.no\' ].')
+@description('Ekstra tillatte CORS-opphav, f.eks. eget domene: [ \'https://velg.middagskos.no\' ].')
 param ekstraCorsOpphav array = []
 
 @description('Kontaktadresse (e-post eller URL) som sendes i User-Agent mot leverandørene. Fyll inn før publisering.')
 param kontakt string = ''
 
-@description('Eget domene for nettsiden, f.eks. «middagskos.no». Tomt = bare standardadressen (*.azurestaticapps.net). Se docs/DOMENE.md: sett opp DNS i Cloudflare FØR du fyller inn denne, ellers feiler valideringen av www.')
+@description('Eget domene for nettsiden, f.eks. «velg.middagskos.no». Tomt = bare standardadressen (*.azurestaticapps.net). Se docs/DOMENE.md: sett opp DNS i Cloudflare FØR du fyller inn denne, ellers feiler valideringen.')
 param egetDomene string = ''
+
+@description('Koble også www.<egetDomene> til nettsiden. Slå av når egetDomene er et underdomene uten www, som velg.middagskos.no.')
+param egetDomeneMedWww bool = true
 
 @description('KI-leverandør: typesafe (Jev), azure (Microsoft-Decision-1 i Foundry) eller mock (ingen kall).')
 @allowed([ 'typesafe', 'azure', 'mock' ])
@@ -405,10 +408,11 @@ resource frontend 'Microsoft.Web/staticSites@2024-04-01' = {
 // ---------------------------------------------------------------- Functions Flex Consumption
 
 // Eget domene (valgfritt, se docs/DOMENE.md):
-// * www.<domene> valideres med CNAME (www → <navn>.azurestaticapps.net må finnes i DNS først).
-// * <domene> (apex) valideres med TXT-token: tokenet kommer ut som «apexValideringstoken»
-//   og legges inn som TXT-post på @ i Cloudflare. Gratis sertifikater lages automatisk.
-resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene)) {
+// * <domene> valideres med TXT-token: tokenet kommer ut som «apexValideringstoken» og legges inn som
+//   TXT-post på _dnsauth.<navn> i Cloudflare (underdomene) eller _dnsauth.www.<domene> (rotdomene).
+// * www.<domene> valideres med CNAME og lages bare når egetDomeneMedWww er sann
+//   (www → <navn>.azurestaticapps.net må finnes i DNS først). Gratis sertifikater lages automatisk.
+resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene) && egetDomeneMedWww) {
   parent: frontend
   name: 'www.${egetDomene}'
   properties: { validationMethod: 'cname-delegation' }
@@ -418,10 +422,10 @@ resource domeneApex 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!
   parent: frontend
   name: egetDomene
   properties: { validationMethod: 'dns-txt-token' }
-  dependsOn: [ domeneWww ] // SWA tar ett domene om gangen
+  dependsOn: egetDomeneMedWww ? [ domeneWww ] : [] // SWA tar ett domene om gangen
 }
 
-var domeneOpphav = empty(egetDomene) ? [] : [ 'https://${egetDomene}', 'https://www.${egetDomene}' ]
+var domeneOpphav = empty(egetDomene) ? [] : (egetDomeneMedWww ? [ 'https://${egetDomene}', 'https://www.${egetDomene}' ] : [ 'https://${egetDomene}' ])
 
 resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
   name: '${navnBase}-plan'
@@ -450,6 +454,8 @@ var appInnstillinger = [
   { name: 'MIDDAGSKOS_EPOST_AKTIV', value: string(opprettEpost && epostAktiv) }
   { name: 'MIDDAGSKOS_EPOST_ENDPOINT', value: opprettEpost ? epost!.outputs.endepunkt : '' }
   { name: 'MIDDAGSKOS_EPOST_AVSENDER', value: opprettEpost ? epost!.outputs.avsenderadresse : '' }
+  // Lenkebasen i utgående e-post. Eget domene når det er satt, ellers standardadressen (koden har samme fallback).
+  { name: 'MIDDAGSKOS_EPOST_NETTSTED', value: empty(egetDomene) ? '' : 'https://${egetDomene}' }
   { name: 'MIDDAGSKOS_EPOST_PER_TIME', value: string(epostPerTime) }
   { name: 'MIDDAGSKOS_EPOST_PER_DOGN', value: string(epostPerDogn) }
   { name: 'MIDDAGSKOS_KI_LEVERANDOR', value: kiLeverandor }
