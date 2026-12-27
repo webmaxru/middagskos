@@ -10,8 +10,10 @@ param pythonVersjon = '3.12'
 param instansMinneMB = 512
 param maksInstanser = 10
 
-// Eget domene: la stå tomt til DNS er satt opp i Cloudflare (se docs/DOMENE.md), deretter 'middagskos.no'.
-param egetDomene = 'middagskos.no'
+// Eget domene: la stå tomt til DNS er satt opp i Cloudflare (se docs/DOMENE.md), deretter 'velg.middagskos.no'.
+// Verktøyet bor på velg.middagskos.no; middagskos.no og www.middagskos.no brukes av spillet.
+param egetDomene = 'velg.middagskos.no'
+param egetDomeneMedWww = false
 
 // Kontaktadresse i User-Agent (Odas robots.txt krever kontaktinfo). Fyll inn før publisering.
 param kontakt = 'salnikov@gmail.com'

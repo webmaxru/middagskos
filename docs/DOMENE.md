@@ -1,16 +1,17 @@
-# Eget domene: middagskos.no med Cloudflare
+# Eget domene: velg.middagskos.no med Cloudflare
 
-Steg for steg for å koble **middagskos.no** til nettsiden (Azure Static Web Apps) og eventuelt
+Steg for steg for å koble **velg.middagskos.no** til nettsiden (Azure Static Web Apps) og eventuelt
 **api.middagskos.no** til API-et (Azure Functions Flex Consumption), med DNS hos Cloudflare.
-Opprinnelig skrevet 27.10.2026; produksjonsstatus oppdatert 01.11.2026.
+Opprinnelig skrevet 27.10.2026 for `middagskos.no`; oppdatert 27.12.2026 da verktøyet flyttet til
+`velg.middagskos.no` og `middagskos.no` ble frigjort til spillet (se kapittel 5).
 «Ikke verifisert» betyr at det bygger på søkeresultater eller erfaring og bør sjekkes.
 
 ## 0. Status for domenet
 
 | Sjekk | Resultat |
 |---|---|
-| `https://middagskos.no` | Registrert, Azure-domene `Ready`, HTTPS 200 og nettsiden kjører |
-| `https://www.middagskos.no` | Azure-domene `Ready`, CNAME til `delightful-river-01069b003.1.azurestaticapps.net`, HTTPS 200 |
+| `https://velg.middagskos.no` | Verktøyets adresse: CNAME til nettsidens standardadresse, TXT-validering på `_dnsauth.velg` |
+| `https://middagskos.no` og `https://www.middagskos.no` | Spillet, ikke verktøyet. Overføres i rekkefølgen i kapittel 5 |
 | API | Standardadresse: `https://middagskos-prod-api-uhu77n.azurewebsites.net/api` |
 
 Domenet er allerede satt opp; ikke registrer det på nytt. Resten av veiledningen beskriver
@@ -73,16 +74,17 @@ Rekkefølgen som unngår at Norid avviser navnetjenerne (de må fungere når sø
 > Har du allerede kjøpt domenet hos en forhandler med deres egne navnetjenere: legg først inn sonen i
 > Cloudflare, kopier eventuelle eksisterende poster, og bytt deretter navnetjenere hos forhandleren.
 
-## 2. Nettsiden: middagskos.no og www.middagskos.no → Static Web Apps
+## 2. Nettsiden: velg.middagskos.no → Static Web Apps
 
 Kilder: [Custom domains with Azure Static Web Apps](https://learn.microsoft.com/en-us/azure/static-web-apps/custom-domain)
-og [Set up an apex domain](https://learn.microsoft.com/en-us/azure/static-web-apps/apex-domain-external)
-(begge lest), [Cloudflare CNAME flattening](https://developers.cloudflare.com/dns/cname-flattening/).
+(lest 27.12.2026), [Set up an apex domain](https://learn.microsoft.com/en-us/azure/static-web-apps/apex-domain-external),
+[Cloudflare CNAME flattening](https://developers.cloudflare.com/dns/cname-flattening/).
 
-SWA lager **gratis TLS-sertifikater** automatisk for egne domener (også på Free-planen). Apex-domenet
-(`middagskos.no` uten www) valideres med en **TXT-post**; `www` valideres med **CNAME**.
-Cloudflare tillater CNAME på apex og «flater den ut» automatisk (CNAME flattening), så vi slipper A-post
-mot én region.
+SWA lager **gratis TLS-sertifikater** automatisk for egne domener (også på Free-planen), og Free-planen
+gir plass til **to egne domener per nettside**. Verktøyet bruker ett: `velg.middagskos.no`. Underdomener
+valideres med en **TXT-post på `_dnsauth.<navn>`** (`_dnsauth.velg`); et rotdomene valideres med TXT på
+`_dnsauth.www.<domene>`. `www.velg.middagskos.no` er ikke i bruk, og `egetDomeneMedWww = false` hindrer at
+Bicep prøver å opprette det.
 
 Finn standardadressen til nettsiden (output fra Bicep-utrullingen, eller):
 
@@ -95,24 +97,23 @@ az staticwebapp show -g <ressursgruppe> -n <navn>-web --query defaultHostname -o
 
 | Type | Navn | Innhold | Proxy |
 |---|---|---|---|
-| CNAME | `www` | `<standardadresse>.azurestaticapps.net` | **DNS only** (grå sky) |
-| CNAME | `@` | `<standardadresse>.azurestaticapps.net` | **DNS only** (grå sky) |
-| TXT | `@` | valideringstokenet fra Azure (se 2b) | – |
+| CNAME | `velg` | `<standardadresse>.azurestaticapps.net` | **DNS only** (grå sky) |
+| TXT | `_dnsauth.velg` | valideringstokenet fra Azure (se 2b) | – |
 
 ### 2b. Legg til domenene i Azure
 
-**Alternativ A – Bicep (anbefalt, alt i kode):** sett `param egetDomene = 'middagskos.no'` i
-`infra/main.bicepparam` (først når CNAME for www finnes i DNS) og kjør utrullingen på nytt
-(`az deployment group create …`, se [AZURE.md](AZURE.md)). Den lager begge domenene på nettsiden og
-legger dem til i CORS for API-et. Outputen `apexValideringstoken` er TXT-verdien du legger inn på `@`.
+**Alternativ A – Bicep (anbefalt, alt i kode):** sett `param egetDomene = 'velg.middagskos.no'` og
+`param egetDomeneMedWww = false` i `infra/main.bicepparam` (først når CNAME og TXT finnes i DNS) og kjør
+utrullingen på nytt (`az deployment group create …`, se [AZURE.md](AZURE.md)). Den lager domenet på
+nettsiden, legger det til i CORS for API-et og setter `MIDDAGSKOS_EPOST_NETTSTED`. Outputen
+`apexValideringstoken` er TXT-verdien du legger inn på `_dnsauth.velg`.
 
 **Alternativ B – kommandolinje:**
 
 ```bash
 RG=<ressursgruppe>; SWA=<navn>-web
-az staticwebapp hostname set -g $RG -n $SWA --hostname www.middagskos.no
-az staticwebapp hostname set -g $RG -n $SWA --hostname middagskos.no --validation-method dns-txt-token --no-wait
-az staticwebapp hostname show -g $RG -n $SWA --hostname middagskos.no --query validationToken -o tsv
+az staticwebapp hostname set -g $RG -n $SWA --hostname velg.middagskos.no --validation-method dns-txt-token --no-wait
+az staticwebapp hostname show -g $RG -n $SWA --hostname velg.middagskos.no --query validationToken -o tsv
 ```
 
 Valideringen tar fra noen minutter til noen timer. Status: Azure-portalen → nettsiden → *Custom domains*.
@@ -147,8 +148,7 @@ deploy-arbeidsflyten fra repo-variabelen `MIDDAGSKOS_API_URL`).
 
 **Anbefaling: behold standardadressen** `https://<funksjonsapp>.azurewebsites.net/api` til å begynne med.
 Den virker med en gang, har gyldig sertifikat og krever ingen DNS. Brukerne ser den ikke (nettsiden kaller
-den i bakgrunnen). CORS for `middagskos.no` og `www.middagskos.no` legges til automatisk når `egetDomene`
-er satt i Bicep.
+den i bakgrunnen). CORS for `velg.middagskos.no` legges til automatisk når `egetDomene` er satt i Bicep.
 
 Vil dere ha **api.middagskos.no** (penere, og lett å flytte API-et senere):
 
@@ -168,13 +168,43 @@ finnes først og må gjøres i to omganger. *Ikke testet mot ekte Azure.*
 
 ## 4. Sjekkliste
 
-- [x] `middagskos.no` registrert og peker til produksjonsnettsiden
+- [x] `middagskos.no` registrert, med DNS i Cloudflare
 - [ ] DNSSEC: DS-post fra Cloudflare lagt inn hos forhandleren
-- [x] `www` peker til SWA-standardadressen; apex løses til SWA
-- [x] `egetDomene = 'middagskos.no'` i `main.bicepparam`; gjentatt utrulling lykkes
-- [x] Begge domener «Ready» i Azure; https://middagskos.no og https://www.middagskos.no virker
+- [x] `egetDomene = 'velg.middagskos.no'` og `egetDomeneMedWww = false` i `main.bicepparam`
+- [ ] CNAME `velg` og TXT `_dnsauth.velg` i Cloudflare; `velg.middagskos.no` «Ready» i Azure med HTTPS 200
+- [ ] `middagskos.no` og `www.middagskos.no` flyttet til spillet og fjernet fra nettsiden (kapittel 5)
 - [ ] SSL/TLS «Full (strict)» i Cloudflare
 - [ ] (Valgfritt) api.middagskos.no + `MIDDAGSKOS_API_URL`
 - [x] Kontaktadressen er satt i README, parameterfil og appinnstillinger
 
 DNSSEC og Cloudflare-kontoens SSL-/proxy-innstillinger er ikke kontrollert i denne utrullingen.
+
+## 5. Bytte av domene: verktøyet til velg.middagskos.no, spillet til middagskos.no
+
+Free-planen har plass til to egne domener, og et domene kan bare være bundet til én nettside om gangen.
+Rekkefølgen under flytter begge uten at noen av sidene blir borte, bortsett fra noen minutter på `www`
+dersom spillets nettside havner i samme Azure-slice som denne (se fotnoten).
+
+1. **Spillet på plass først.** Publiser spillet til sin egen nettside og kontroller at den svarer på sin
+   standardadresse (`<navn>.azurestaticapps.net` eller tilsvarende).
+2. **Valider eierskapet i spillets nettside, uten å røre DNS-trafikken.** Legg til `middagskos.no` og
+   `www.middagskos.no` som egne domener der med TXT-validering, og legg inn
+   `TXT _dnsauth.middagskos.no` og `TXT _dnsauth.www.middagskos.no` med tokenene Azure gir.
+   Trafikken går fortsatt til verktøyet.
+3. **Pek DNS om når begge står som `Ready` hos spillet:** `CNAME @` og `CNAME www` i Cloudflare skal peke på
+   spillets standardadresse, fortsatt **DNS only**. Nå svarer `middagskos.no` med spillet.
+4. **Fjern `middagskos.no` og `www.middagskos.no` fra verktøyets nettside** (*Settings → Custom domains*).
+   Trafikken er allerede flyttet, så dette gir ingen nedetid. TXT-posten på `@` fra den gamle valideringen
+   kan stå eller slettes; den brukes ikke lenger.
+5. **Legg `velg.middagskos.no` til verktøyets nettside** (kapittel 2): CNAME `velg` og TXT `_dnsauth.velg`,
+   deretter `Ready`.
+6. **Rull ut infrastrukturen** med `egetDomene = 'velg.middagskos.no'` (se [AZURE.md](AZURE.md) 3.9). Det
+   setter CORS for det nye domenet og `MIDDAGSKOS_EPOST_NETTSTED`, slik at lenker i utgående e-post peker
+   på `velg.middagskos.no` og ikke på spillet.
+7. **Oppdater repo-variabelen** `MIDDAGSKOS_NETTSIDE_URL` til `https://velg.middagskos.no`, ellers feiler
+   sluttkontrollen i *Deploy nettside* fordi den leter etter commit-SHA-en på det gamle domenet.
+
+> Samme Azure-slice: to Static Web Apps i samme slice kan ikke ha samme domene samtidig. Sjekk tallet i
+> standardadressene (`<navn>.<slice>.azurestaticapps.net`). Er de like, må domenet fjernes fra verktøyet
+> (steg 4) før det kan legges til hos spillet – da er `middagskos.no` nede i noen minutter, og bare den
+> rekkefølgen virker.

@@ -4,7 +4,8 @@ Dette dokumentet beskriver hvordan Middagskos kjøres på Azure til **lavest mul
 hva det koster ved 1 000 / 10 000 / 100 000 brukere, og nøyaktig hva som må gjøres én gang
 for å få alt opp å gå.
 
-> Status 01.11.2026: Produksjon er rullet ut på https://middagskos.no og https://www.middagskos.no.
+> Status 27.12.2026: Produksjon er rullet ut på https://velg.middagskos.no (tidligere https://middagskos.no,
+> som nå er frigjort til spillet).
 > Ny brukerflate, lokale middagsvalg, KI-til-regler, menyoppdatering og ekte Decision-1-valg er verifisert.
 > Eksisterende backend/lagring/Foundry ligger i **Norway East**, nettsiden i **West Europe**.
 > Prisene nedenfor er fortsatt anslag hentet 27.10.2026, ikke målt produksjonsforbruk.
@@ -154,7 +155,7 @@ på samme navn. Ikke endre hoveddomenets SPF for dette underdomenet.
 
 #### Privat abonnementsoversikt
 
-Åpne `https://www.middagskos.no/admin` og velg **Logg inn med GitHub**.
+Åpne `https://velg.middagskos.no/admin` og velg **Logg inn med GitHub**.
 Oversikten er skrivebeskyttet og viser e-postadresse, status, alle matvalg, samtykkeversjon,
 påmeldings-/bekreftelsestid, pause, utløp og gjenværende leveringslogg. Søk på adresse,
 filtrer status og bla mellom sider med 50 abonnementer. Avmeldte abonnementer slettes;
@@ -513,7 +514,7 @@ gh variable set MIDDAGSKOS_RESSURSGRUPPE --env produksjon --body "$RG"
 gh variable set MIDDAGSKOS_FUNKSJONSAPP  --env produksjon --body "$FUNKSJON"
 gh variable set MIDDAGSKOS_API_URL       --env produksjon --body "$API_URL"
 # Adressen brukerne bruker. Sluttkontrollen i Deploy nettside leser den; mangler den, hoppes kontrollen over.
-gh variable set MIDDAGSKOS_NETTSIDE_URL  --env produksjon --body "https://www.middagskos.no"
+gh variable set MIDDAGSKOS_NETTSIDE_URL  --env produksjon --body "https://velg.middagskos.no"
 ```
 
 ### 3.8 Første deploy og første oppdatering
@@ -556,22 +557,22 @@ Endringer i arbeidsflytfilene må pushes før de gjelder i Actions. **Re-run job
 opprinnelige commit-en; for å bruke en rettet arbeidsflyt, start en ny kjøring fra oppdatert `main`.
 
 ### 3.9 Eget domene (valgfritt)
-Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Her brukes begge, `middagskos.no` og
-`www.middagskos.no`, med DNS i Cloudflare. Proxy, SSL-innstillinger og `api.middagskos.no` står i
-[DOMENE.md](DOMENE.md).
+Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Verktøyet bruker ett,
+`velg.middagskos.no`, med DNS i Cloudflare. Proxy, SSL-innstillinger og `api.middagskos.no` står i
+[DOMENE.md](DOMENE.md). `middagskos.no` og `www.middagskos.no` er frigjort til spillet.
 
-Rotdomenet (`middagskos.no`) må valideres med en **TXT-post**. Standardvalget i `az` er CNAME-validering, og
-det virker bare for underdomener som `www`. På rotdomenet gir det feilen `CNAME Record is invalid`, også når
-CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME flattening).
+`velg.middagskos.no` er et **underdomene** og valideres med en TXT-post på `_dnsauth.velg`. Rotdomenet måtte
+valideres med TXT på selve navnet; underdomener bruker `_dnsauth.`-navnet
+([Azures veiledning](https://learn.microsoft.com/azure/static-web-apps/custom-domain), lest 27.12.2026).
 
-1. Finn standardadressen og start TXT-validering av rotdomenet:
+1. Finn standardadressen og start TXT-validering av underdomenet:
    ```bash
    : "${WEB:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
    az staticwebapp show -n "$WEB" -g "$RG" --query defaultHostname -o tsv
-   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname middagskos.no \
+   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname velg.middagskos.no \
      --validation-method dns-txt-token --no-wait
    # Tokenet kan bruke et par minutter på å dukke opp. Er svaret tomt, gjenta bare show-kommandoen.
-   az staticwebapp hostname show -n "$WEB" -g "$RG" --hostname middagskos.no --query validationToken -o tsv
+   az staticwebapp hostname show -n "$WEB" -g "$RG" --hostname velg.middagskos.no --query validationToken -o tsv
    ```
    Uten `--no-wait` venter kommandoen på en TXT-post som ikke finnes ennå. `Validating` betyr at Azure
    venter på DNS-validering, ikke at domenet er klart.
@@ -579,39 +580,34 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 
    | Type | Navn | Innhold | Proxy |
    |---|---|---|---|
-   | CNAME | `@` | standardadressen fra steg 1, uten `https://` eller sti | **DNS only** (grå sky) |
-   | TXT | `@` | valideringstokenet fra steg 1 | – |
+   | CNAME | `velg` | standardadressen fra steg 1, uten `https://` eller sti | **DNS only** (grå sky) |
+   | TXT | `_dnsauth.velg` | valideringstokenet fra steg 1 | – |
 
    Behold TXT-posten etter validering. Ikke erstatt andre TXT-poster, f.eks. SPF.
-   Cloudflare flater automatisk ut CNAME på `@`; Azure bruker TXT-posten for å bekrefte eierskapet.
    Bare å kjøre Azure-kommandoen oppretter **ikke** disse DNS-postene.
-3. Følg med til rotdomenet står som `Ready`, og kontroller HTTPS:
+3. Følg med til domenet står som `Ready`, og kontroller HTTPS:
    ```bash
    az staticwebapp hostname list -n "$WEB" -g "$RG" --query "[].{domene:domainName, status:status, feil:errorMessage}" -o table
-   curl --head --fail https://middagskos.no
+   curl --head --fail https://velg.middagskos.no
    ```
    DNS og sertifikatutstedelse kan ta tid; Azure oppgir opptil 72 timer for DNS-spredning.
    Ved `Failed`: les `errorMessage` og kontroller DNS-postene før du prøver på nytt.
-   Se [Azures veiledning for rotdomener](https://learn.microsoft.com/azure/static-web-apps/apex-domain-external).
-4. Legg til `www` etter at rotdomenet er klart (Azure behandler ett domene om gangen).
-   I Cloudflare: opprett eller endre `CNAME www` til standardadressen fra steg 1, med **DNS only**.
-   Den må peke rett på standardadressen, ikke på `middagskos.no`; ellers kan CNAME-valideringen feile.
-   ```bash
-   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname www.middagskos.no --validation-method cname-delegation
-   az staticwebapp hostname list -n "$WEB" -g "$RG" --query "[].{domene:domainName, status:status, feil:errorMessage}" -o table
-   curl --head --fail https://www.middagskos.no
-   ```
-5. Sett `egetDomene = 'middagskos.no'` i `infra/main.bicepparam` og rull ut på nytt (3.4) når begge domenene
-   er `Ready`. Da får API-et CORS for begge adressene; uten det kan ikke nettsiden på de nye domenene kalle
-   API-et. Bicep forvalter begge domenene når `egetDomene` er satt, så CNAME for `www` må også være på plass.
-   Vil du legge til CORS uten å rulle ut andre parameterendringer nå, bruk:
+4. Sett `egetDomene = 'velg.middagskos.no'` og `egetDomeneMedWww = false` i `infra/main.bicepparam`, og rull ut
+   på nytt (3.4) når domenet er `Ready`. Da får API-et CORS for `https://velg.middagskos.no`, og
+   `MIDDAGSKOS_EPOST_NETTSTED` settes slik at lenker i utgående e-post peker dit. CORS kan også legges til
+   alene, uten utrulling:
    ```bash
    : "${FUNKSJON:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
-   az functionapp cors add -n "$FUNKSJON" -g "$RG" --allowed-origins https://middagskos.no https://www.middagskos.no
+   az functionapp cors add -n "$FUNKSJON" -g "$RG" --allowed-origins https://velg.middagskos.no
    az functionapp cors show -n "$FUNKSJON" -g "$RG"
    ```
    Dette beholder eksisterende CORS-opphav. Behold også `egetDomene` i parameterfilen, så neste utrulling
    ikke fjerner de nye opphavene.
+
+**Rekkefølgen ved bytte av domene:** nettsiden svarer ikke lenger på et domene så snart det fjernes fra
+*Custom domains*, og Free-planen har plass til to. Flytt derfor `middagskos.no` og `www.middagskos.no` til
+spillet først (valider der med TXT på `_dnsauth`), pek DNS om, og fjern dem fra denne nettsiden **etterpå** –
+først da er det plass til `velg.middagskos.no`.
 
 ---
 
@@ -623,7 +619,7 @@ CNAME-en finnes i Cloudflare, fordi Cloudflare gjør den om til A-poster (CNAME 
 | Navn på GitHub-repoet (`bruker/middagskos`) | federated credential (3.6) |
 | TypeSafe API-nøkkel (eller Foundry-tilgang, se kap. 6) | Key Vault (3.5) |
 | E-post for budsjettvarsel | 3.4 |
-| (Valgfritt) domene, f.eks. middagskos.no | 3.9 |
+| (Valgfritt) domene, f.eks. velg.middagskos.no | 3.9 |
 | (Valgfritt) partnerlenker fra Adtraction | appinnstillingene `MIDDAGSKOS_PARTNERLENKE_GODTLEVERT` / `_HELLOFRESH` (malen må inneholde `{url}`) |
 
 ---

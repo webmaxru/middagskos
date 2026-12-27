@@ -1,6 +1,6 @@
 # Brukerveiledning – middager på dine vilkår
 
-Åpne [middagskos.no](https://middagskos.no). Du trenger ingen konto.
+Åpne [velg.middagskos.no](https://velg.middagskos.no). Du trenger ingen konto.
 **Velg selv** er valgt fra start: egne filtre bestemmer utvalget, ikke
 leverandørens rekkefølge eller kundevurderinger. KI er valgfritt.
 
@@ -104,8 +104,8 @@ Endre skjemaet og lagre igjen for å erstatte filteret. **Slett filter** ber om
 bekreftelse, fjerner bare filteret og setter skjemaet tilbake til standard.
 Andre nettleserdata og KI-kvoten endres ikke.
 
-Lagringen følger ikke med til andre enheter, nettlesere eller mellom
-`middagskos.no` og `www.middagskos.no`. Privat nettlesing og blokkert lagring
+Lagringen følger ikke med til andre enheter eller nettlesere, og ikke fra det gamle domenet
+`middagskos.no` til `velg.middagskos.no` – lagrede valg må legges inn på nytt der. Privat nettlesing og blokkert lagring
 kan hindre at valgene huskes. Ved feil vises en melding, men du kan fortsatt
 bruke filtrene nå. Ikke lagre følsomme valg på en delt enhet.
 
@@ -188,7 +188,7 @@ Begge måter trenger nettforbindelse.
 
 **Slik virker det** åpner kortveiledningen; den er ellers lukket.
 **For utviklere** i bunnteksten åpner modelloggen under planleggeren.
-`middagskos.no/#utvikler` åpner den direkte.
+`velg.middagskos.no/#utvikler` åpner den direkte.
 
 Åpne loggen før et KI-valg for å se forespørsler, svar, tokens, tider og bufferbruk.
 Azure Functions kan ikke strømme svar; innslag vises når serveren svarer.

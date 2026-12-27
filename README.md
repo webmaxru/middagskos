@@ -11,7 +11,7 @@ Prosjektet ble til hjemme hos en familie som brukte for mye tid hver søndag på
 retter, sjekke pristillegg for riktig porsjonsstørrelse og huske hvem som ikke spiser hva. Nå gjør
 Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 
-**Prøv nettsiden:** https://middagskos.no – **Velg selv** med tydelige, gratis filtre.
+**Prøv nettsiden:** https://velg.middagskos.no – **Velg selv** med tydelige, gratis filtre.
 **Skriv ønsker · KI** er et valgfritt alternativ (Microsoft-Decision-1).
 
 **Veien videre:** [Roadmap – Middagskos for hele Norge](ROADMAP.md) beskriver prioriterte forbedringer,
@@ -207,7 +207,7 @@ python3 -m pytest -q tests/browser
 - [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) – full veiledning for nettsiden, uten tekniske forkunnskaper
 - [docs/AZURE.md](docs/AZURE.md) – hosting på Azure (Static Web Apps + Functions Flex), kostnader og oppsett.
   Hver push til `main` testes og rulles ut automatisk (CI → API → nettside), se «Utrulling ved hver push»
-- [docs/DOMENE.md](docs/DOMENE.md) – middagskos.no med Cloudflare DNS
+- [docs/DOMENE.md](docs/DOMENE.md) – velg.middagskos.no med Cloudflare DNS
 - [docs/LEVERANDORER.md](docs/LEVERANDORER.md) – alle norske leverandører, datakilder og adapterstatus
 - [docs/API.md](docs/API.md), [docs/UKEMENY.md](docs/UKEMENY.md) – hva vi fant i leverandørenes API-er
 - [docs/REGLER.md](docs/REGLER.md), [docs/KI.md](docs/KI.md), [docs/OPPDATERING.md](docs/OPPDATERING.md)
