@@ -4,9 +4,8 @@ Dette dokumentet beskriver hvordan Middagskos kjøres på Azure til **lavest mul
 hva det koster ved 1 000 / 10 000 / 100 000 brukere, og nøyaktig hva som må gjøres én gang
 for å få alt opp å gå.
 
-> Status 28.12.2026: Produksjon kjører fortsatt på https://middagskos.no og https://www.middagskos.no.
-> Flyttingen til https://velg.middagskos.no er påbegynt: CNAME `velg` ligger i Cloudflare, men domenet er
-> ikke lagt til i Azure, og `middagskos.no` er ikke frigitt til spillet. Rekkefølgen står i
+> Status 28.12.2026: Produksjon er rullet ut på https://velg.middagskos.no. `middagskos.no` og
+> `www.middagskos.no` tilhører spillet (webmaxru/middagskos-spill). Rekkefølgen som ble brukt står i
 > [DOMENE.md](DOMENE.md) kapittel 5.
 > Ny brukerflate, lokale middagsvalg, KI-til-regler, menyoppdatering og ekte Decision-1-valg er verifisert.
 > Eksisterende backend/lagring/Foundry ligger i **Norway East**, nettsiden i **West Europe**.
@@ -559,58 +558,67 @@ Endringer i arbeidsflytfilene må pushes før de gjelder i Actions. **Re-run job
 opprinnelige commit-en; for å bruke en rettet arbeidsflyt, start en ny kjøring fra oppdatert `main`.
 
 ### 3.9 Eget domene (valgfritt)
-Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Verktøyet skal bruke ett,
-`velg.middagskos.no`, med DNS i Cloudflare. Proxy, SSL-innstillinger og `api.middagskos.no` står i
-[DOMENE.md](DOMENE.md). `middagskos.no` og `www.middagskos.no` skal frigjøres til spillet når flyttingen i
-DOMENE.md kapittel 5 er fullført; til da svarer de med dette verktøyet.
+Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Verktøyet bruker ett,
+`velg.middagskos.no`, med DNS i Cloudflare. Proxy og SSL-innstillinger står i [DOMENE.md](DOMENE.md).
+`middagskos.no` og `www.middagskos.no` tilhører spillet.
 
-`velg.middagskos.no` er et **underdomene** og valideres med en TXT-post på `_dnsauth.velg`. Rotdomenet måtte
-valideres med TXT på selve navnet; underdomener bruker `_dnsauth.`-navnet
+`velg.middagskos.no` er et **underdomene** og valideres med **CNAME** (`cname-delegation`): CNAME-en må
+finnes i DNS før utrullingen, og Azure bekrefter den. Ingen TXT-post trengs. Et rotdomene må bruke
+`dns-txt-token` og en TXT-post på `_dnsauth.www.<domene>`
 ([Azures veiledning](https://learn.microsoft.com/azure/static-web-apps/custom-domain), lest 27.12.2026).
 
-1. Finn standardadressen og start TXT-validering av underdomenet:
-   ```bash
-   : "${WEB:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
-   az staticwebapp show -n "$WEB" -g "$RG" --query defaultHostname -o tsv
-   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname velg.middagskos.no \
-     --validation-method dns-txt-token --no-wait
-   # Tokenet kan bruke et par minutter på å dukke opp. Er svaret tomt, gjenta bare show-kommandoen.
-   az staticwebapp hostname show -n "$WEB" -g "$RG" --hostname velg.middagskos.no --query validationToken -o tsv
-   ```
-   Uten `--no-wait` venter kommandoen på en TXT-post som ikke finnes ennå. `Validating` betyr at Azure
-   venter på DNS-validering, ikke at domenet er klart.
-2. Legg inn disse postene i Cloudflare (*DNS → Records*):
+1. Finn standardadressen og legg inn CNAME i Cloudflare (*DNS → Records*):
 
    | Type | Navn | Innhold | Proxy |
    |---|---|---|---|
-   | CNAME | `velg` | standardadressen fra steg 1, uten `https://` eller sti | **DNS only** (grå sky) |
-   | TXT | `_dnsauth.velg` | valideringstokenet fra steg 1 | – |
+   | CNAME | `velg` | standardadressen fra kommandoen under, uten `https://` eller sti | **DNS only** (grå sky) |
 
-   Behold TXT-posten etter validering. Ikke erstatt andre TXT-poster, f.eks. SPF.
-   Bare å kjøre Azure-kommandoen oppretter **ikke** disse DNS-postene.
+   ```bash
+   : "${WEB:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
+   az staticwebapp show -n "$WEB" -g "$RG" --query defaultHostname -o tsv
+   ```
+   Bare å rulle ut malen oppretter **ikke** DNS-posten.
+2. Sett `egetDomene = 'velg.middagskos.no'`, `egetDomeneMedWww = false` og
+   `egetDomeneValidering = 'cname-delegation'` i `infra/main.bicepparam`, og rull ut (3.4). Malen lager
+   domenet på nettsiden, legger `https://velg.middagskos.no` i CORS for API-et og setter
+   `MIDDAGSKOS_EPOST_NETTSTED`, slik at lenker i utgående e-post peker dit. Uten utrulling kan domenet
+   legges til alene:
+   ```bash
+   : "${WEB:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
+   az staticwebapp hostname set -n "$WEB" -g "$RG" --hostname velg.middagskos.no --validation-method cname-delegation
+   ```
 3. Følg med til domenet står som `Ready`, og kontroller HTTPS:
    ```bash
    az staticwebapp hostname list -n "$WEB" -g "$RG" --query "[].{domene:domainName, status:status, feil:errorMessage}" -o table
    curl --head --fail https://velg.middagskos.no
    ```
-   DNS og sertifikatutstedelse kan ta tid; Azure oppgir opptil 72 timer for DNS-spredning.
-   Ved `Failed`: les `errorMessage` og kontroller DNS-postene før du prøver på nytt.
-4. Sett `egetDomene = 'velg.middagskos.no'` og `egetDomeneMedWww = false` i `infra/main.bicepparam`, og rull ut
-   på nytt (3.4) når domenet er `Ready`. Da får API-et CORS for `https://velg.middagskos.no`, og
-   `MIDDAGSKOS_EPOST_NETTSTED` settes slik at lenker i utgående e-post peker dit. CORS kan også legges til
-   alene, uten utrulling:
+   Ved `Failed`: les `errorMessage` og kontroller CNAME-en før du prøver på nytt.
+4. Vil du legge til CORS uten å rulle ut andre parameterendringer:
    ```bash
    : "${FUNKSJON:?mangler, se 3.4}" "${RG:?mangler, se 3.3}"
    az functionapp cors add -n "$FUNKSJON" -g "$RG" --allowed-origins https://velg.middagskos.no
    az functionapp cors show -n "$FUNKSJON" -g "$RG"
    ```
-   Dette beholder eksisterende CORS-opphav. Behold også `egetDomene` i parameterfilen, så neste utrulling
-   ikke fjerner de nye opphavene.
+   CORS er en liste malen eier fullt ut: opphav som legges til for hånd, forsvinner ved neste utrulling.
+   Behold derfor `egetDomene` i parameterfilen.
 
-**Rekkefølgen ved bytte av domene:** nettsiden svarer ikke lenger på et domene så snart det fjernes fra
-*Custom domains*, og Free-planen har plass til to. Flytt derfor `middagskos.no` og `www.middagskos.no` til
-spillet først (valider der med TXT på `_dnsauth`), pek DNS om, og fjern dem fra denne nettsiden **etterpå** –
-først da er det plass til `velg.middagskos.no`.
+#### Les what-if før du ruller ut
+
+`az deployment group create` kjører **inkrementelt**: det som ikke står i malen, blir stående, men det malen
+erklærer blir sammenlignet og skrevet. På dagens produksjon skal en utrulling uten parameterendringer gi
+`Ignore` eller ingen linje for alt: lagring, identitet, rolletildelinger, Key Vault, Log Analytics,
+Application Insights, plan, funksjonsapp, Static Web App og budsjett.
+
+| I what-if | Betydning |
+|---|---|
+| `Modify` på `Microsoft.Web/sites/<app>` med `appSettings` som **fjernes** | En innstilling som er satt for hånd blir slettet. Legg den i `appInnstillinger` i malen først |
+| `Modify` på `Microsoft.Web/sites/<app>` med `cors.allowedOrigins` som fjernes | Et CORS-opphav satt for hånd forsvinner. Skal det bestå, må det stå i malen |
+| `Modify` eller `Replace` på `staticSites/customDomains/<domene>` | Domenet lages på nytt og svarer 404 mens sertifikatet utstedes på nytt. Ikke gjør det uten grunn |
+| `Delete` på `staticSites/customDomains/<domene>` | Nettsiden mister domenet og blir utilgjengelig der |
+| `Delete` på `Microsoft.Web/sites`, `storageAccounts` eller `vaults` | Feil mal eller feil modus. Stopp og les hvorfor |
+| noe som helst fra `--mode Complete` | Sletter alt i ressursgruppen som ikke står i malen. Brukes aldri her |
+
+**Rekkefølgen ved bytte av domene** står i [DOMENE.md](DOMENE.md) kapittel 5 (gjennomført 28.12.2026).
 
 ---
 
