@@ -1,6 +1,6 @@
 # Brukerveiledning – middager på dine vilkår
 
-Åpne [velg.middagskos.no](https://velg.middagskos.no). Du trenger ingen konto.
+Åpne nettsiden. Du trenger ingen konto.
 **Velg selv** er valgt fra start: egne filtre bestemmer utvalget, ikke
 leverandørens rekkefølge eller kundevurderinger. KI er valgfritt.
 
@@ -188,7 +188,7 @@ Begge måter trenger nettforbindelse.
 
 **Slik virker det** åpner kortveiledningen; den er ellers lukket.
 **For utviklere** i bunnteksten åpner modelloggen under planleggeren.
-`velg.middagskos.no/#utvikler` åpner den direkte.
+Adressen med `#utvikler` til slutt åpner den direkte.
 
 Åpne loggen før et KI-valg for å se forespørsler, svar, tokens, tider og bufferbruk.
 Azure Functions kan ikke strømme svar; innslag vises når serveren svarer.

@@ -70,10 +70,23 @@ def test_azure_endepunkt_avviser_andre_verter(endepunkt):
         AzureEpost(endepunkt, "middager@epost.middagskos.no")
 
 
-def test_lenker_peker_paa_velg_domenet():
+def test_lenker_peker_paa_standaradressen():
     t = epost.Epost(Minnelager(), Sender(), None)
     _, url = t._lenke({"id": "abon-1", "generasjon": 1}, "endre", 60)
-    assert url.startswith("https://velg.middagskos.no/#epost=endre.")
+    assert url.startswith("https://www.middagskos.no/#epost=endre.")
+
+
+def test_lenkebasen_kan_overstyres(monkeypatch):
+    monkeypatch.setenv("MIDDAGSKOS_EPOST_AKTIV", "true")
+    monkeypatch.setenv("MIDDAGSKOS_EPOST_ENDPOINT", "https://sender.europe.communication.azure.com")
+    monkeypatch.setenv("MIDDAGSKOS_EPOST_AVSENDER", "middager@epost.middagskos.no")
+    monkeypatch.setenv("MIDDAGSKOS_LAGRING_KONTO", "testkonto")
+    monkeypatch.setenv("MIDDAGSKOS_EPOST_NETTSTED", "https://velg.middagskos.no")
+    monkeypatch.setattr(epost, "_standard", None)
+    try:
+        assert epost.standard(None).nettsted == "https://velg.middagskos.no"
+    finally:
+        epost._standard = None
 
 
 def lenketoken(brev, formal):

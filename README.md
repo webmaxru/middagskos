@@ -11,7 +11,8 @@ Prosjektet ble til hjemme hos en familie som brukte for mye tid hver søndag på
 retter, sjekke pristillegg for riktig porsjonsstørrelse og huske hvem som ikke spiser hva. Nå gjør
 Middagskos grovarbeidet, og den som lager maten har fortsatt siste ord.
 
-**Prøv nettsiden:** https://velg.middagskos.no – **Velg selv** med tydelige, gratis filtre.
+**Prøv nettsiden:** https://middagskos.no – **Velg selv** med tydelige, gratis filtre. Adressen flyttes til
+https://velg.middagskos.no, se [docs/DOMENE.md](docs/DOMENE.md).
 **Skriv ønsker · KI** er et valgfritt alternativ (Microsoft-Decision-1).
 
 **Veien videre:** [Roadmap – Middagskos for hele Norge](ROADMAP.md) beskriver prioriterte forbedringer,
