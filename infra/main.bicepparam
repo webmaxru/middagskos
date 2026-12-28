@@ -14,6 +14,9 @@ param maksInstanser = 10
 // Verktøyet bor på velg.middagskos.no; middagskos.no og www.middagskos.no brukes av spillet.
 param egetDomene = 'velg.middagskos.no'
 param egetDomeneMedWww = false
+// velg.middagskos.no er et underdomene med CNAME i Cloudflare, så Azure validerer med CNAME og trenger
+// ingen TXT-post. Bruk 'dns-txt-token' bare hvis egetDomene er et rotdomene.
+param egetDomeneValidering = 'cname-delegation'
 
 // Kontaktadresse i User-Agent (Odas robots.txt krever kontaktinfo). Fyll inn før publisering.
 param kontakt = 'salnikov@gmail.com'

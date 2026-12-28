@@ -62,6 +62,10 @@ param egetDomene string = ''
 @description('Koble også www.<egetDomene> til nettsiden. Slå av når egetDomene er et underdomene uten www, som velg.middagskos.no.')
 param egetDomeneMedWww bool = true
 
+@description('Valideringsmetode for egetDomene. cname-delegation for et underdomene (CNAME må finnes i DNS før utrullingen), dns-txt-token for et rotdomene (TXT på _dnsauth.www.<domene>).')
+@allowed([ 'cname-delegation', 'dns-txt-token' ])
+param egetDomeneValidering string = 'cname-delegation'
+
 @description('KI-leverandør: typesafe (Jev), azure (Microsoft-Decision-1 i Foundry) eller mock (ingen kall).')
 @allowed([ 'typesafe', 'azure', 'mock' ])
 param kiLeverandor string = 'mock'
@@ -407,11 +411,14 @@ resource frontend 'Microsoft.Web/staticSites@2024-04-01' = {
 
 // ---------------------------------------------------------------- Functions Flex Consumption
 
-// Eget domene (valgfritt, se docs/DOMENE.md):
-// * <domene> valideres med TXT-token: tokenet kommer ut som «apexValideringstoken» og legges inn som
-//   TXT-post på _dnsauth.<navn> i Cloudflare (underdomene) eller _dnsauth.www.<domene> (rotdomene).
-// * www.<domene> valideres med CNAME og lages bare når egetDomeneMedWww er sann
-//   (www → <navn>.azurestaticapps.net må finnes i DNS først). Gratis sertifikater lages automatisk.
+// Eget domene (valgfritt, se docs/DOMENE.md). Valideringsmetoden er en parameter, fordi den må stemme med
+// domenet som faktisk er bundet: å endre den tvinger fram et nytt domenet og et nytt sertifikat.
+// * Underdomene (velg.middagskos.no): cname-delegation. CNAME → <navn>.azurestaticapps.net må ligge i DNS
+//   før utrullingen; Azure bekrefter den, og ingen TXT-post trengs.
+// * Rotdomene: dns-txt-token. Da kommer tokenet ut som «egetDomeneValideringstoken» og legges inn som
+//   TXT-post på _dnsauth.www.<domene>.
+// * www.<domene> valideres med CNAME og lages bare når egetDomeneMedWww er sann.
+// Gratis sertifikater lages automatisk for alle.
 resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene) && egetDomeneMedWww) {
   parent: frontend
   name: 'www.${egetDomene}'
@@ -421,7 +428,7 @@ resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!e
 resource domeneApex 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene)) {
   parent: frontend
   name: egetDomene
-  properties: { validationMethod: 'dns-txt-token' }
+  properties: { validationMethod: egetDomeneValidering }
   dependsOn: egetDomeneMedWww ? [ domeneWww ] : [] // SWA tar ett domene om gangen
 }
 
@@ -559,9 +566,9 @@ output frontendNavn string = frontend.name
 output frontendUrl string = 'https://${frontend.properties.defaultHostname}'
 output frontendStandardvert string = frontend.properties.defaultHostname
 output egenNettadresse string = empty(egetDomene) ? '' : 'https://${egetDomene}'
-// Azure utelater validationToken når domenet allerede er validert.
+// Azure utelater validationToken når domenet allerede er validert, og en CNAME-validert ressurs har det aldri.
 #disable-next-line outputs-should-not-contain-secrets // ikke en hemmelighet: offentlig DNS-valideringstoken
-output apexValideringstoken string = empty(egetDomene) ? '' : (domeneApex!.properties.?validationToken ?? '')
+output egetDomeneValideringstoken string = empty(egetDomene) ? '' : (domeneApex!.properties.?validationToken ?? '')
 output lagringskonto string = lagring.name
 output nokkelhvelv string = hvelv.name
 output identitetClientId string = identitet.properties.clientId
