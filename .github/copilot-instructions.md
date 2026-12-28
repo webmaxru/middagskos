@@ -21,9 +21,10 @@ API, then the web site. Never leave finished work uncommitted or unpushed. After
    `gh run watch <run-id> --exit-status` (about 5 minutes). If it fails, read `gh run view <run-id> --log-failed`.
    A transient failure (network, an Azure status glitch) is fixed with `gh run rerun <run-id> --failed`; a real
    one is fixed forward (or `git revert <sha>`) and pushed again. Do not stop at a red run.
-4. **Verify live.** `https://velg.middagskos.no/` serves your commit (the `?v=` on its script and style tags is the
+4. **Verify live.** `https://middagskos.no/` serves your commit (the `?v=` on its script and style tags is the
    commit SHA) and `https://middagskos-prod-api-uhu77n.azurewebsites.net/api/helse` returns `"status":"ok"`.
-   Exercise the changed behaviour as well when you can.
+   Exercise the changed behaviour as well when you can. The address becomes `https://velg.middagskos.no/` when
+   the move in `docs/DOMENE.md` section 5 is done.
 5. **Report** the commit SHA, the run URL and what you checked live.
 
 The work is not done until the run is green and production shows it.

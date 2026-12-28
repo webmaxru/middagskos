@@ -10,8 +10,8 @@ Opprinnelig skrevet 27.10.2026 for `middagskos.no`; oppdatert 27.12.2026 da verk
 
 | Sjekk | Resultat |
 |---|---|
-| `https://velg.middagskos.no` | Verktøyets adresse: CNAME til nettsidens standardadresse, TXT-validering på `_dnsauth.velg` |
-| `https://middagskos.no` og `https://www.middagskos.no` | Spillet, ikke verktøyet. Overføres i rekkefølgen i kapittel 5 |
+| `https://velg.middagskos.no` | Planlagt adresse. CNAME `velg` → `delightful-river-01069b003.1.azurestaticapps.net` ligger i Cloudflare (27.12.2026). Domenet er ikke lagt til i Azure og svarer 404 til kapittel 2 er gjort |
+| `https://middagskos.no` og `https://www.middagskos.no` | Verktøyet, til flyttingen i kapittel 5 er fullført. Deretter spillet |
 | API | Standardadresse: `https://middagskos-prod-api-uhu77n.azurewebsites.net/api` |
 
 Domenet er allerede satt opp; ikke registrer det på nytt. Resten av veiledningen beskriver
@@ -203,6 +203,10 @@ dersom spillets nettside havner i samme Azure-slice som denne (se fotnoten).
    på `velg.middagskos.no` og ikke på spillet.
 7. **Oppdater repo-variabelen** `MIDDAGSKOS_NETTSIDE_URL` til `https://velg.middagskos.no`, ellers feiler
    sluttkontrollen i *Deploy nettside* fordi den leter etter commit-SHA-en på det gamle domenet.
+
+> E-post: mandagsbrevet sendes mandager mellom 08 og 21 norsk tid, og bekreftelseslenker går ut hele uken.
+> Lenkebasen må peke på en adresse som svarer. Står `MIDDAGSKOS_EPOST_NETTSTED` på `velg.middagskos.no` før
+> domenet er `Ready`, får mottakerne døde lenker.
 
 > Samme Azure-slice: to Static Web Apps i samme slice kan ikke ha samme domene samtidig. Sjekk tallet i
 > standardadressene (`<navn>.<slice>.azurestaticapps.net`). Er de like, må domenet fjernes fra verktøyet

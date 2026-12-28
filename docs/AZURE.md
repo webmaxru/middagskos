@@ -4,8 +4,10 @@ Dette dokumentet beskriver hvordan Middagskos kjøres på Azure til **lavest mul
 hva det koster ved 1 000 / 10 000 / 100 000 brukere, og nøyaktig hva som må gjøres én gang
 for å få alt opp å gå.
 
-> Status 27.12.2026: Produksjon er rullet ut på https://velg.middagskos.no (tidligere https://middagskos.no,
-> som nå er frigjort til spillet).
+> Status 28.12.2026: Produksjon kjører fortsatt på https://middagskos.no og https://www.middagskos.no.
+> Flyttingen til https://velg.middagskos.no er påbegynt: CNAME `velg` ligger i Cloudflare, men domenet er
+> ikke lagt til i Azure, og `middagskos.no` er ikke frigitt til spillet. Rekkefølgen står i
+> [DOMENE.md](DOMENE.md) kapittel 5.
 > Ny brukerflate, lokale middagsvalg, KI-til-regler, menyoppdatering og ekte Decision-1-valg er verifisert.
 > Eksisterende backend/lagring/Foundry ligger i **Norway East**, nettsiden i **West Europe**.
 > Prisene nedenfor er fortsatt anslag hentet 27.10.2026, ikke målt produksjonsforbruk.
@@ -557,9 +559,10 @@ Endringer i arbeidsflytfilene må pushes før de gjelder i Actions. **Re-run job
 opprinnelige commit-en; for å bruke en rettet arbeidsflyt, start en ny kjøring fra oppdatert `main`.
 
 ### 3.9 Eget domene (valgfritt)
-Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Verktøyet bruker ett,
+Static Web Apps Free tillater 2 egne domener med gratis sertifikat. Verktøyet skal bruke ett,
 `velg.middagskos.no`, med DNS i Cloudflare. Proxy, SSL-innstillinger og `api.middagskos.no` står i
-[DOMENE.md](DOMENE.md). `middagskos.no` og `www.middagskos.no` er frigjort til spillet.
+[DOMENE.md](DOMENE.md). `middagskos.no` og `www.middagskos.no` skal frigjøres til spillet når flyttingen i
+DOMENE.md kapittel 5 er fullført; til da svarer de med dette verktøyet.
 
 `velg.middagskos.no` er et **underdomene** og valideres med en TXT-post på `_dnsauth.velg`. Rotdomenet måtte
 valideres med TXT på selve navnet; underdomener bruker `_dnsauth.`-navnet
